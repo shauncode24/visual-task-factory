@@ -50,7 +50,13 @@ FACTOR_SUBTYPES: dict[str, tuple[str, ...]] = {
     "color_similarity": ("grouped_bar", "line"),
     "degrade": ("bar", "grouped_bar", "line", "pie"),
 }
-_STYLE_KEYS: dict[str, tuple[str, ...]] = {"donut": ("off", "on")}  # pie only
+# Style keys are not minimal-pair factors: they fix how one kind of scene looks.
+_STYLE_KEYS: dict[str, tuple[str, ...]] = {
+    "donut": ("off", "on"),
+    "text_size": ("normal", "large"),  # large text is for control scenes
+}
+_STYLE_SUBTYPES: dict[str, tuple[str, ...]] = {"donut": ("pie",), "text_size": ("bar",)}
+_LARGE_TEXT_SCALE = 1.8
 
 # Both palettes are indexed by series.
 DISTINCT_PALETTE: tuple[str, ...] = ("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728")
@@ -67,14 +73,14 @@ DEGRADE_JPEG_QUALITY = 30
 def resolve_factors(spec: ChartSpec, factors: dict[str, str] | None = None) -> dict[str, str]:
     """Merge defaults, `spec.factors` and `factors`; reject anything inapplicable."""
     resolved = {name: levels[0] for name, levels in FACTORS.items()}
-    resolved["donut"] = "off"
+    resolved.update({name: levels[0] for name, levels in _STYLE_KEYS.items()})
     for name, level in {**spec.factors, **(factors or {})}.items():
         levels = FACTORS.get(name) or _STYLE_KEYS.get(name)
         if levels is None:
             raise ValueError(f"unknown factor {name!r}")
         if level not in levels:
             raise ValueError(f"unknown level {level!r} for factor {name!r}")
-        subtypes = FACTOR_SUBTYPES.get(name, ("pie",))
+        subtypes = FACTOR_SUBTYPES.get(name) or _STYLE_SUBTYPES[name]
         if spec.subtype not in subtypes and level != levels[0]:
             raise ValueError(f"factor {name!r} does not apply to {spec.subtype} charts")
         resolved[name] = level
@@ -114,28 +120,36 @@ def _palette(factors: dict[str, str]) -> tuple[str, ...]:
 # --- Figure construction ---------------------------------------------------
 
 
-def _new_figure(spec: ChartSpec, area: tuple[float, ...]) -> tuple[Figure, Axes]:
+def _text_scale(factors: dict[str, str]) -> float:
+    return _LARGE_TEXT_SCALE if factors["text_size"] == "large" else 1.0
+
+
+def _new_figure(
+    spec: ChartSpec, area: tuple[float, ...], scale: float = 1.0
+) -> tuple[Figure, Axes]:
     figure = Figure(figsize=(WIDTH_PX / DPI, HEIGHT_PX / DPI), dpi=DPI, facecolor="white")
     FigureCanvasAgg(figure)
     axes = figure.add_axes(area)
-    figure.suptitle(spec.title, y=0.975, fontsize=14)
+    figure.suptitle(spec.title, y=0.975, fontsize=14 * scale)
     return figure, axes
 
 
 def _style_axes(figure: Figure, axes: Axes, spec: ChartSpec, factors: dict[str, str]) -> None:
     count = len(spec.categories)
     rotate = count >= ROTATE_FROM_CATEGORIES
+    scale = _text_scale(factors)
     axes.set_xticks(
         range(count),
         spec.categories,
         rotation=45 if rotate else 0,
         ha="right" if rotate else "center",
         rotation_mode="anchor" if rotate else None,
-        fontsize=9,
+        fontsize=9 * scale,
     )
+    axes.tick_params(axis="y", labelsize=10 * scale)
     axes.set_ylim(*_y_limits(spec, factors))
-    axes.set_xlabel(spec.x_label)
-    axes.set_ylabel(spec.y_label)
+    axes.set_xlabel(spec.x_label, fontsize=10 * scale)
+    axes.set_ylabel(spec.y_label, fontsize=10 * scale)
     axes.set_axisbelow(True)
     if factors["gridlines"] == "on":
         axes.grid(axis="y", color="#c8c8c8", linewidth=0.8)
@@ -151,7 +165,8 @@ def _style_axes(figure: Figure, axes: Axes, spec: ChartSpec, factors: dict[str, 
 
 
 def _draw_bars(spec: ChartSpec, factors: dict[str, str]) -> Figure:
-    figure, axes = _new_figure(spec, _PLOT_AREA)
+    scale = _text_scale(factors)
+    figure, axes = _new_figure(spec, _PLOT_AREA, scale)
     palette = _palette(factors)
     positions = np.arange(len(spec.categories))
     count = len(spec.series)
@@ -175,7 +190,7 @@ def _draw_bars(spec: ChartSpec, factors: dict[str, str]) -> Figure:
                 bars,
                 labels=[_format_value(v) for v in values],
                 padding=2,
-                fontsize=8 if total_bars > 12 else 10,
+                fontsize=(8 if total_bars > 12 else 10) * scale,
                 rotation=90 if count > 1 and total_bars > 12 else 0,
             )
     if any(v < 0 for values in spec.series.values() for v in values):

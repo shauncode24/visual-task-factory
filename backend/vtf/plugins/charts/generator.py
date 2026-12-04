@@ -236,6 +236,7 @@ def has_tied_max(values: Values) -> bool:
 
 TRENDS: tuple[str, ...] = ("increasing", "decreasing", "fluctuating", "cyclic")
 _CYCLE_PERIOD = 4
+_TREND_MIN_POINTS = {"cyclic": 6, "fluctuating": 5}
 
 
 def arrange_trend(values: Values, trend: str, rng: np.random.Generator) -> Values:
@@ -557,7 +558,11 @@ def sample_spec(
 
     seed = derive_seed(seed, "chart", subtype, difficulty.value)
     rng = make_rng(seed)
-    n = int(rng.integers(level.categories[0], level.categories[1] + 1))
+    # A trend needs enough points to show (a cycle has at least two turns).
+    fewest = max([level.categories[0]] + [
+        _TREND_MIN_POINTS.get(c, 0) for c in profile.characteristics
+    ])
+    n = int(rng.integers(min(fewest, level.categories[1]), level.categories[1] + 1))
     if knobs:
         n = int(knobs.get("category_load", _KNOB_DEFAULT_CATEGORIES))
         if n < 3:
@@ -595,8 +600,8 @@ def sample_spec(
         factors["donut"] = "on" if rng.random() < 0.5 else "off"
 
     if subtype == "pie":
+        # The labels are kept for questions and the text-twin; a pie draws no axes.
         title = f"Share of {y_label.split(' (')[0].lower()} by {x_label.lower()}"
-        x_label = y_label = ""
         y_min = y_max = None
     else:
         y_min, y_max = axis_limits([v for vs in series.values() for v in vs])
@@ -611,4 +616,32 @@ def sample_spec(
         y_min=y_min,
         y_max=y_max,
         factors=factors,
+    )
+
+
+def control_spec(seed: int) -> ChartSpec:
+    """A trivially easy bar chart (spec §3.5): three bars, each well apart, large text."""
+    seed = derive_seed(seed, "chart", "control")
+    rng = make_rng(seed)
+    pool_name = str(rng.choice(["products", "regions", "departments"]))
+    categories = sample_categories(rng, 3, CATEGORY_POOLS[pool_name])
+    top = float(rng.integers(150, 201))
+    values = [
+        top,
+        float(round(top * rng.uniform(0.35, 0.45))),
+        float(round(top * rng.uniform(0.10, 0.18))),
+    ]
+    values = [float(v) for v in rng.permutation(values)]
+    title, x_label, y_label = _THEMES[pool_name]
+    y_min, y_max = axis_limits(values)
+    return ChartSpec(
+        subtype="bar",
+        title=title,
+        x_label=x_label,
+        y_label=y_label,
+        categories=categories,
+        series={y_label: values},
+        y_min=y_min,
+        y_max=y_max,
+        factors={"text_size": "large"},
     )
