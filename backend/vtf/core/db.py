@@ -121,6 +121,8 @@ class Question(Base):
     question_text: Mapped[str] = mapped_column(Text)
     answer_format: Mapped[str] = mapped_column(String(16))
     options_json: Mapped[list | None] = mapped_column(Json)
+    # Referents and parameters M3 needs to compute the answer (never shown to a model).
+    params_json: Mapped[dict] = mapped_column(Json, default=dict)
     # Ground truth is filled in by M3 after M2 has stored the question.
     expected_answer_json: Mapped[Any | None] = mapped_column(Json)
     tolerance: Mapped[float | None]
