@@ -82,7 +82,11 @@ docker-compose up
 - Add or update a pytest for every non-trivial function (generators, constraints, GT cross-check, grading, stats).
 - Keep functions small and typed. No hidden global state; pass seeds explicitly via `derive_seed`.
 - Log every pipeline stage as JSONL via `core/logging.py` (`logs/<stage>.jsonl`).
-- Commit after each phase with a clear message.
+- **Never commit on your own. Only the user commits, manually.** This also covers `git tag` and `git push`. At the end of each phase, or at any commit/tag/push step in `IMPLEMENTATION_STEPS.md`, stop, tell the user it is due, list the changed files and suggest a message. Tick that step only after the user confirms or git shows it is done.
+- **If Ollama is needed and unavailable, alert the user specifically.** Never skip it silently, swap in another model or bury it in a log. Say which of these is wrong and what to do:
+  - Not installed (`ollama` command not found): install it from https://ollama.com/download, reopen the terminal, then run `ollama pull gemma3:4b`.
+  - Server not reachable at `OLLAMA_HOST`: start the Ollama app or run `ollama serve`, and check `OLLAMA_HOST` in `.env`.
+  - Model not downloaded (missing from `ollama list`): run `ollama pull <model-id>`, using the id in `MODELS` / `docs/MODEL_REGISTRY.md`.
 - If a step is blocked (rate limits, library issue), say so, pick the contingency from the bottom of `IMPLEMENTATION_STEPS.md`, and log it. Do not silently change scope.
 - Do not add features outside the spec. Stretch goals only after P0–P2 are green.
 

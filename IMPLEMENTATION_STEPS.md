@@ -2,6 +2,8 @@
 
 Companion to `SPECIFICATIONS.md` (v1.0). The spec wins on any disagreement.
 Each step is one action with a **Done when** check. Do them in order; tick the box only when the check passes.
+**Git is manual:** only the user commits, tags and pushes. Agents never do; at such steps (including “committed” checks) they stop and ask the user.
+**Ollama:** if it is needed but not installed, not running or missing the model, agents alert the user with the exact fix (see `CLAUDE.md`).
 
 **Clock:** it is Fri 4 Dec night. Freeze is Sat 5 Dec 6 PM. Submit Sun 6 Dec by ~6 PM (hard deadline 11:59 PM IST).
 Tonight's goal is P0 only: charts pipeline + first eval run started. Everything else follows the priority order in spec §15.
@@ -60,7 +62,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **1.21** ORM models for `failures`, `staircase_trials`, `audit_log`. *Done when:* all 9 tables exist.
 - [x] **1.22** Add unique index on `responses (eval_run_id, question_id, model_id, condition, attempt_index)`. *Done when:* duplicate insert is rejected.
 - [x] **1.23** Add `JSONL` writer helper `core/logging.py`: `log_event(stage, **fields)` appends timestamped line to `logs/<stage>.jsonl`. *Done when:* a call writes a valid JSON line.
-- [ ] **1.24** Commit: "core schemas, db, seeding".
+- [x] **1.24** Commit: "core schemas, db, seeding".
 
 ---
 
@@ -112,7 +114,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **2.37** Store seed, config, versions, spec, image sha256 on every scene. *Done when:* row has all fields.
 - [ ] **2.38** Minimal-pair generator: given a base spec, render clean + one variant per applicable factor, sharing `group_id`. *Done when:* a bar scene yields 1 + 5 siblings with identical spec data.
 - [ ] **2.39** Generate 5 sample scenes per subtype and eyeball them. *Done when:* no visual defects.
-- [ ] **2.40** Commit: "charts plugin".
+- [ ] **2.40** (User, manual) Commit: "charts plugin".
 
 ---
 
@@ -143,7 +145,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **3.20** Cross-check test: both implementations agree on 1,000 random specs per answer type. *Done when:* pytest green.
 - [ ] **3.21** Store question + ground truth rows in DB; keep M2 and M3 in separate functions/modules. *Done when:* rows saved.
 - [ ] **3.22** Yes/No and balance test (applies later to spatial). *Done when:* scaffolding in place.
-- [ ] **3.23** Commit: "M2 + M3 charts".
+- [ ] **3.23** (User, manual) Commit: "M2 + M3 charts".
 
 ---
 
@@ -155,7 +157,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **4.4** Gemini adapter (temperature 0, fixed max tokens). *Done when:* returns an answer for the test image.
 - [ ] **4.5** Groq adapter (OpenAI-compatible). *Done when:* returns an answer.
 - [ ] **4.6** OpenRouter adapter. *Done when:* returns an answer.
-- [ ] **4.7** Ollama adapter (if installed). *Done when:* returns an answer.
+- [ ] **4.7** Ollama adapter (if installed). If Ollama is not installed, not running or missing the model, report which one and how to fix it. *Done when:* returns an answer, and each of those three cases gives its own clear message.
 - [ ] **4.8** Retry manager: exponential backoff on 429/5xx/timeout, max 4 attempts; final failure → `api_error`. *Done when:* simulated 429 retries then succeeds/fails correctly.
 - [ ] **4.9** Per-provider concurrency limit + simple rate limiter (requests/min config). *Done when:* never exceeds config in a test.
 - [ ] **4.10** Response cache keyed by (model, prompt version, image hash or text, question id, condition, attempt index), stored in DB or on disk. *Done when:* second identical call makes no HTTP request.
@@ -166,7 +168,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **4.15** Runner: async loop over (question × model × condition), writes `ResponseRecord` rows, logs to `logs/evaluate.jsonl`, supports resume (skips cached). *Done when:* killing and restarting does not repeat calls.
 - [ ] **4.16** Record model id, prompt version, temperature, git commit in `eval_runs`. *Done when:* row populated.
 - [ ] **4.17** Smoke test: 5 questions × 3 models, image condition. *Done when:* 15 rows stored, no crashes.
-- [ ] **4.18** Commit: "M4 evaluation engine".
+- [ ] **4.18** (User, manual) Commit: "M4 evaluation engine".
 
 ---
 
@@ -189,7 +191,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **5.15** Logistic psychometric fit (accuracy vs level) and 70% crossing. *Done when:* recovers the threshold of the simulated observer.
 - [ ] **5.16** "Indistinguishable from chance" label rule for yes/no knobs. *Done when:* unit test.
 - [ ] **5.17** Unit tests for stats saved in `tests/test_stats.py`. *Done when:* green.
-- [ ] **5.18** Commit: "analysis".
+- [ ] **5.18** (User, manual) Commit: "analysis".
 
 ---
 
@@ -203,7 +205,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **6.6** Implement `vtf evaluate --dataset --models --conditions`. *Done when:* runs the smoke set.
 - [ ] **6.7** **Start the full chart image-condition eval in the background** (`nohup` / separate terminal). *Done when:* responses are accumulating. Tonight's deadline.
 - [ ] **6.8** Check `logs/evaluate.jsonl` for API failure rate after 10 minutes; adjust concurrency if > 10%. *Done when:* stable.
-- [ ] **6.9** Commit and push.
+- [ ] **6.9** (User, manual) Commit and push.
 
 ---
 
@@ -242,7 +244,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **7.24** Yes/No 50/50 balance test per type per difficulty. *Done when:* green.
 - [ ] **7.25** Run `vtf generate --family spatial --n 30` then `vtf questions`. *Done when:* ≈ 150 scenes + extras accepted.
 - [ ] **7.26** Eyeball 10 spatial images. *Done when:* no defects.
-- [ ] **7.27** Commit: "spatial plugin".
+- [ ] **7.27** (User, manual) Commit: "spatial plugin".
 
 ---
 
@@ -268,7 +270,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
 - [ ] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
 - [ ] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
-- [ ] **9.9** **FREEZE at 6 PM Sat:** no more generation or evaluation. Tag `git tag freeze-1`. *Done when:* tag pushed.
+- [ ] **9.9** **FREEZE at 6 PM Sat:** no more generation or evaluation. (User, manual) Tag `git tag freeze-1`. *Done when:* tag pushed.
 - [ ] **9.10** Export frozen data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
 
 ---
@@ -355,7 +357,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ### 13D. Submission
 - [ ] **13.15** Walk through spec §19 Definition of Done; tick each item. *Done when:* all ticked or gaps consciously documented.
-- [ ] **13.16** Final commit, tag `v1.0-submission`, push. *Done when:* tag on remote.
+- [ ] **13.16** (User, manual) Final commit, tag `v1.0-submission`, push. *Done when:* tag on remote.
 - [ ] **13.17** Submit on the Hack2skill portal (repo link, video link, docs). *Done when:* confirmation received. **Target 6 PM Sun; hard limit 11:59 PM IST.**
 
 ---
