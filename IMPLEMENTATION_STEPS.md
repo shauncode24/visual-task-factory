@@ -191,7 +191,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **5.15** Logistic psychometric fit (accuracy vs level) and 70% crossing. *Done when:* recovers the threshold of the simulated observer.
 - [x] **5.16** "Indistinguishable from chance" label rule for yes/no knobs. *Done when:* unit test.
 - [x] **5.17** Unit tests for stats saved in `tests/test_stats.py`. *Done when:* green.
-- [ ] **5.18** (User, manual) Commit: "analysis".
+- [x] **5.18** (User, manual) Commit: "analysis".
 
 ---
 
