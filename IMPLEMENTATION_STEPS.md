@@ -39,27 +39,27 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **1.4** `core/versions.py`: constants `GENERATOR_VERSION="1.0"`, `RENDERER_VERSION="1.0"`, plus `library_versions()` returning matplotlib/numpy/shapely/pillow/opencv versions. *Done when:* returns a dict.
 
 ### 1B. Pydantic schemas (`core/schemas.py`)
-- [ ] **1.5** Enums: `Family`, `Difficulty`, `QuestionRole`, `AnswerFormat`, `Condition`, `ResponseStatus`, `AuditStatus`, `FailureLabel`. *Done when:* values match spec §5.2/5.4/5.5.
-- [ ] **1.6** `KnobSpec` model (name, levels list, unit). *Done when:* validates a sample.
-- [ ] **1.7** `ProfileSpec` model (distribution, characteristics, relationships) per spec §5.1.3. *Done when:* example JSON parses.
-- [ ] **1.8** `ChartSpec` model: subtype, title, x_label, y_label, categories, series (name → values), axis limits, factors dict. *Done when:* validates a bar example.
-- [ ] **1.9** `SpatialShape` model (id, shape, colour, cx, cy, size/vertices) and `SpatialSpec` (canvas size, shapes, factors). *Done when:* validates an example.
-- [ ] **1.10** `SceneSpec = ChartSpec | SpatialSpec` with a `family` discriminator. *Done when:* parsing picks the right class.
-- [ ] **1.11** `FidelityReport` (passed, per-item errors, tolerance, notes). *Done when:* validates.
-- [ ] **1.12** `RenderedImage` (path, sha256, width, height). *Done when:* validates.
-- [ ] **1.13** `QuestionRecord` exactly per spec §5.2.3 (no answer field). *Done when:* a test asserts no `expected_answer` field exists.
-- [ ] **1.14** `GroundTruthRecord` per spec §5.3.1. *Done when:* validates.
-- [ ] **1.15** `ResponseRecord` per spec §5.4.6. *Done when:* validates.
-- [ ] **1.16** `FamilyPlugin` Protocol exactly as spec §5.1.1 in `core/plugin.py`. *Done when:* importable.
-- [ ] **1.17** Plugin registry: `register_plugin`, `get_plugin(name)`. *Done when:* registering and fetching a dummy works.
+- [x] **1.5** Enums: `Family`, `Difficulty`, `QuestionRole`, `AnswerFormat`, `Condition`, `ResponseStatus`, `AuditStatus`, `FailureLabel`. *Done when:* values match spec §5.2/5.4/5.5.
+- [x] **1.6** `KnobSpec` model (name, levels list, unit). *Done when:* validates a sample.
+- [x] **1.7** `ProfileSpec` model (distribution, characteristics, relationships) per spec §5.1.3. *Done when:* example JSON parses.
+- [x] **1.8** `ChartSpec` model: subtype, title, x_label, y_label, categories, series (name → values), axis limits, factors dict. *Done when:* validates a bar example.
+- [x] **1.9** `SpatialShape` model (id, shape, colour, cx, cy, size/vertices) and `SpatialSpec` (canvas size, shapes, factors). *Done when:* validates an example.
+- [x] **1.10** `SceneSpec = ChartSpec | SpatialSpec` with a `family` discriminator. *Done when:* parsing picks the right class.
+- [x] **1.11** `FidelityReport` (passed, per-item errors, tolerance, notes). *Done when:* validates.
+- [x] **1.12** `RenderedImage` (path, sha256, width, height). *Done when:* validates.
+- [x] **1.13** `QuestionRecord` exactly per spec §5.2.3 (no answer field). *Done when:* a test asserts no `expected_answer` field exists.
+- [x] **1.14** `GroundTruthRecord` per spec §5.3.1. *Done when:* validates.
+- [x] **1.15** `ResponseRecord` per spec §5.4.6. *Done when:* validates.
+- [x] **1.16** `FamilyPlugin` Protocol exactly as spec §5.1.1 in `core/plugin.py`. *Done when:* importable.
+- [x] **1.17** Plugin registry: `register_plugin`, `get_plugin(name)`. *Done when:* registering and fetching a dummy works.
 
 ### 1C. Database (`core/db.py`)
-- [ ] **1.18** SQLAlchemy engine/session factory from `DATABASE_URL` (enable `pool_pre_ping=True` and `pool_recycle=300` for Postgres/Neon). *Done when:* opens a SQLite connection.
-- [ ] **1.19** ORM models for `datasets`, `scenes`, `questions` (columns per spec §8). *Done when:* `create_all` runs.
-- [ ] **1.20** ORM models for `models`, `eval_runs`, `responses`. *Done when:* tables created.
-- [ ] **1.21** ORM models for `failures`, `staircase_trials`, `audit_log`. *Done when:* all 9 tables exist.
-- [ ] **1.22** Add unique index on `responses (eval_run_id, question_id, model_id, condition, attempt_index)`. *Done when:* duplicate insert is rejected.
-- [ ] **1.23** Add `JSONL` writer helper `core/logging.py`: `log_event(stage, **fields)` appends timestamped line to `logs/<stage>.jsonl`. *Done when:* a call writes a valid JSON line.
+- [x] **1.18** SQLAlchemy engine/session factory from `DATABASE_URL` (enable `pool_pre_ping=True` and `pool_recycle=300` for Postgres/Neon). *Done when:* opens a SQLite connection.
+- [x] **1.19** ORM models for `datasets`, `scenes`, `questions` (columns per spec §8). *Done when:* `create_all` runs.
+- [x] **1.20** ORM models for `models`, `eval_runs`, `responses`. *Done when:* tables created.
+- [x] **1.21** ORM models for `failures`, `staircase_trials`, `audit_log`. *Done when:* all 9 tables exist.
+- [x] **1.22** Add unique index on `responses (eval_run_id, question_id, model_id, condition, attempt_index)`. *Done when:* duplicate insert is rejected.
+- [x] **1.23** Add `JSONL` writer helper `core/logging.py`: `log_event(stage, **fields)` appends timestamped line to `logs/<stage>.jsonl`. *Done when:* a call writes a valid JSON line.
 - [ ] **1.24** Commit: "core schemas, db, seeding".
 
 ---

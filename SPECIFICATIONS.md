@@ -207,7 +207,8 @@ class FamilyPlugin(Protocol):
     factors: dict[str, list[str]]               # factor -> levels, e.g. {"baseline": ["zero","truncated"]}
     knobs: dict[str, KnobSpec]                  # difficulty knobs for the staircase
 
-    def sample_spec(self, subtype, difficulty, profile, seed) -> SceneSpec: ...
+    def sample_spec(self, subtype, difficulty, profile, seed,
+                    knobs: dict[str, float] | None = None) -> SceneSpec: ...  # knob name -> level
     def render(self, spec: SceneSpec, factors: dict[str, str]) -> RenderedImage: ...
     def fidelity_check(self, spec: SceneSpec, image_path) -> FidelityReport: ...
     def question_templates(self, spec: SceneSpec) -> list[QuestionTemplate]: ...   # M2 hook
@@ -598,7 +599,7 @@ Requirements: ≥ 3 models, ≥ 2 distinct providers, at least one small/local m
 | Table | Key columns |
 |---|---|
 | `datasets` | id, name, version, seed, config_json, generator_version, created_at |
-| `scenes` | id, dataset_id, family, subtype, seed, difficulty, spec_json, characteristics_json, group_id (links minimal-pair siblings), factor_name, factor_level, image_path, image_sha256, fidelity_status, fidelity_report_json, accepted, reject_reason |
+| `scenes` | id, dataset_id, family, subtype, seed, difficulty, config_json, generator_version, renderer_version, library_versions_json, spec_json, characteristics_json, group_id (links minimal-pair siblings), factor_name, factor_level, image_path, image_sha256, fidelity_status, fidelity_report_json, accepted, reject_reason |
 | `questions` | id, scene_id, question_type, difficulty, question_text, answer_format, options_json, expected_answer_json, tolerance, answer_hash, text_twin, role, audit_status |
 | `models` | id, provider, model_id, version_note, is_free, config_json |
 | `eval_runs` | id, dataset_id, name, prompt_version, config_json, git_commit, started_at, finished_at, status |
@@ -608,6 +609,8 @@ Requirements: ≥ 3 models, ≥ 2 distinct providers, at least one small/local m
 | `audit_log` | id, item_type, item_id, reviewer, decision (`keep`/`fix`/`remove`), reason, before_json, after_json, created_at |
 
 `group_id` is the key to paired analysis: all variants of one base scene share it.
+
+`questions.audit_status` is `unreviewed` until audited, then the latest decision (`keep`/`fix`/`remove`). `responses.model_id` references `models.id`.
 
 ---
 
@@ -824,6 +827,9 @@ Do not demo live.
 | D10 | One question per scene variant | Clean paired design |
 | D11 | Deterministic grading, no LLM judge | Reproducibility and trust |
 | D12 | Precision/recall/F1 and currency cost tracking dropped | Not meaningful for single-answer tasks with free tools |
+| D13 | `sample_spec` takes an optional `knobs` argument (knob name → level) | The staircase and knob overrides need a way to request an exact difficulty level |
+| D14 | `scenes` gains `config_json`, `generator_version`, `renderer_version`, `library_versions_json` | §5.1.2 requires every scene to store them; §8 omitted the columns |
+| D15 | Schema gaps filled: `audit_status` values `unreviewed`/`keep`/`fix`/`remove`; circles described by `size` (diameter), rectangles by 4 and triangles by 3 vertices; spatial specs carry a `subtype` | Not defined elsewhere in this spec |
 
 ---
 
