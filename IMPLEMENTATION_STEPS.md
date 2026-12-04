@@ -110,10 +110,10 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **2.35** Negative test: corrupt a render (shift a bar) and confirm fidelity fails. *Done when:* test passes.
 
 ### 2D. Chart validation pipeline
-- [ ] **2.36** `validate_and_store_scene(...)`: runs spec validation → constraints → render → readability → fidelity → store with `accepted`/`reject_reason` (spec §5.1.6). *Done when:* an accepted and a rejected scene both land in the DB.
-- [ ] **2.37** Store seed, config, versions, spec, image sha256 on every scene. *Done when:* row has all fields.
-- [ ] **2.38** Minimal-pair generator: given a base spec, render clean + one variant per applicable factor, sharing `group_id`. *Done when:* a bar scene yields 1 + 5 siblings with identical spec data.
-- [ ] **2.39** Generate 5 sample scenes per subtype and eyeball them. *Done when:* no visual defects.
+- [x] **2.36** `validate_and_store_scene(...)`: runs spec validation → constraints → render → readability → fidelity → store with `accepted`/`reject_reason` (spec §5.1.6). *Done when:* an accepted and a rejected scene both land in the DB.
+- [x] **2.37** Store seed, config, versions, spec, image sha256 on every scene. *Done when:* row has all fields.
+- [x] **2.38** Minimal-pair generator: given a base spec, render clean + one variant per applicable factor, sharing `group_id`. *Done when:* a bar scene yields 1 + 5 siblings with identical spec data.
+- [x] **2.39** Generate 5 sample scenes per subtype and eyeball them. *Done when:* no visual defects.
 - [ ] **2.40** (User, manual) Commit: "charts plugin".
 
 ---
@@ -121,53 +121,53 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 ## PHASE 3 — Questions (M2) and Ground Truth (M3) [P0] (~1.5 h)
 
 ### 3A. M2 Question Engine (`questions/`)
-- [ ] **3.1** Template store: question text with placeholders per type (spec §5.2.1). *Done when:* all chart types present.
-- [ ] **3.2** `argmax`/`argmin` template builder; options = all categories, shuffled with seeded RNG. *Done when:* option order is not always the same.
-- [ ] **3.3** `rank_k` builder (k=2 or 3), skipping scenes with ties at that rank. *Done when:* test over seeds.
-- [ ] **3.4** `read_value` builder. *Done when:* works for bar/line.
-- [ ] **3.5** `difference` builder. *Done when:* works for bar.
-- [ ] **3.6** `percent_change` builder (line). *Done when:* works for line.
-- [ ] **3.7** `count_above` builder with a threshold that avoids values within 3% of threshold. *Done when:* threshold margin test passes.
-- [ ] **3.8** `trend_period` builder (line), skipping ties. *Done when:* works.
-- [ ] **3.9** `unanswerable` builder: references a category not in the chart. *Done when:* referenced category truly absent.
-- [ ] **3.10** `control` builder: 3 bars, gap ≥ 50%, huge labels, labels shown. *Done when:* generated and fidelity-passes.
-- [ ] **3.11** Stratified assignment: choose one question type per scene to hit target proportions. *Done when:* counts match plan.
-- [ ] **3.12** Answer position balance for choice questions (correct option index roughly uniform). *Done when:* test shows uniform within tolerance.
-- [ ] **3.13** Dedupe by canonical hash of (spec, type, referents). *Done when:* duplicate dropped.
-- [ ] **3.14** Test: M2 output never contains expected answer or answer hash. *Done when:* passes.
+- [x] **3.1** Template store: question text with placeholders per type (spec §5.2.1). *Done when:* all chart types present.
+- [x] **3.2** `argmax`/`argmin` template builder; options = all categories, shuffled with seeded RNG. *Done when:* option order is not always the same.
+- [x] **3.3** `rank_k` builder (k=2 or 3), skipping scenes with ties at that rank. *Done when:* test over seeds.
+- [x] **3.4** `read_value` builder. *Done when:* works for bar/line.
+- [x] **3.5** `difference` builder. *Done when:* works for bar.
+- [x] **3.6** `percent_change` builder (line). *Done when:* works for line.
+- [x] **3.7** `count_above` builder with a threshold that avoids values within 3% of threshold. *Done when:* threshold margin test passes.
+- [x] **3.8** `trend_period` builder (line), skipping ties. *Done when:* works.
+- [x] **3.9** `unanswerable` builder: references a category not in the chart. *Done when:* referenced category truly absent.
+- [x] **3.10** `control` builder: 3 bars, gap ≥ 50%, huge labels, labels shown. *Done when:* generated and fidelity-passes.
+- [x] **3.11** Stratified assignment: choose one question type per scene to hit target proportions. *Done when:* counts match plan.
+- [x] **3.12** Answer position balance for choice questions (correct option index roughly uniform). *Done when:* test shows uniform within tolerance.
+- [x] **3.13** Dedupe by canonical hash of (spec, type, referents). *Done when:* duplicate dropped.
+- [x] **3.14** Test: M2 output never contains expected answer or answer hash. *Done when:* passes.
 
 ### 3B. M3 Ground-Truth Engine (`groundtruth/`)
-- [ ] **3.15** `compute_answer` for each chart type, using only spec values (NumPy). *Done when:* returns expected answer for each.
-- [ ] **3.16** Tolerance rule (spec §5.3): exact if labels shown + integer, else `max(half minor tick, 2% axis span)`. *Done when:* unit tests for both branches.
-- [ ] **3.17** `answer_hash` = SHA-256 of canonical answer JSON. *Done when:* deterministic.
-- [ ] **3.18** `serialize_for_text` for charts (title, axis labels, categories, values). *Done when:* output matches spec §5.3.1 shape.
-- [ ] **3.19** Second independent, simpler implementation of each answer function in `tests/reference_answers.py`. *Done when:* written without importing M3 code.
-- [ ] **3.20** Cross-check test: both implementations agree on 1,000 random specs per answer type. *Done when:* pytest green.
-- [ ] **3.21** Store question + ground truth rows in DB; keep M2 and M3 in separate functions/modules. *Done when:* rows saved.
-- [ ] **3.22** Yes/No and balance test (applies later to spatial). *Done when:* scaffolding in place.
+- [x] **3.15** `compute_answer` for each chart type, using only spec values (NumPy). *Done when:* returns expected answer for each.
+- [x] **3.16** Tolerance rule (spec §5.3): exact if labels shown + integer, else `max(half minor tick, 2% axis span)`. *Done when:* unit tests for both branches.
+- [x] **3.17** `answer_hash` = SHA-256 of canonical answer JSON. *Done when:* deterministic.
+- [x] **3.18** `serialize_for_text` for charts (title, axis labels, categories, values). *Done when:* output matches spec §5.3.1 shape.
+- [x] **3.19** Second independent, simpler implementation of each answer function in `tests/reference_answers.py`. *Done when:* written without importing M3 code.
+- [x] **3.20** Cross-check test: both implementations agree on 1,000 random specs per answer type. *Done when:* pytest green.
+- [x] **3.21** Store question + ground truth rows in DB; keep M2 and M3 in separate functions/modules. *Done when:* rows saved.
+- [x] **3.22** Yes/No and balance test (applies later to spatial). *Done when:* scaffolding in place.
 - [ ] **3.23** (User, manual) Commit: "M2 + M3 charts".
 
 ---
 
 ## PHASE 4 — Evaluation engine (M4) [P0] (~2 h)
 
-- [ ] **4.1** `evaluation/prompts.py`: prompt template `p1` exactly as spec §5.4.3; builder for image and text-twin conditions. *Done when:* text-twin prompt has no image.
-- [ ] **4.2** `evaluation/encode.py`: image → base64 data URL. *Done when:* round-trips.
-- [ ] **4.3** Adapter base class `ProviderAdapter.ask(prompt, image_bytes|None) -> RawResult` (raw text, latency, tokens, error). *Done when:* interface defined.
-- [ ] **4.4** Gemini adapter (temperature 0, fixed max tokens). *Done when:* returns an answer for the test image.
-- [ ] **4.5** Groq adapter (OpenAI-compatible). *Done when:* returns an answer.
-- [ ] **4.6** OpenRouter adapter. *Done when:* returns an answer.
+- [x] **4.1** `evaluation/prompts.py`: prompt template `p1` exactly as spec §5.4.3; builder for image and text-twin conditions. *Done when:* text-twin prompt has no image.
+- [x] **4.2** `evaluation/encode.py`: image → base64 data URL. *Done when:* round-trips.
+- [x] **4.3** Adapter base class `ProviderAdapter.ask(prompt, image_bytes|None) -> RawResult` (raw text, latency, tokens, error). *Done when:* interface defined.
+- [x] **4.4** Gemini adapter (temperature 0, fixed max tokens). *Done when:* returns an answer for the test image.
+- [x] **4.5** Groq adapter (OpenAI-compatible). *Done when:* returns an answer.
+- [x] **4.6** OpenRouter adapter. *Done when:* returns an answer.
 - [ ] **4.7** Ollama adapter (if installed). If Ollama is not installed, not running or missing the model, report which one and how to fix it. *Done when:* returns an answer, and each of those three cases gives its own clear message.
-- [ ] **4.8** Retry manager: exponential backoff on 429/5xx/timeout, max 4 attempts; final failure → `api_error`. *Done when:* simulated 429 retries then succeeds/fails correctly.
-- [ ] **4.9** Per-provider concurrency limit + simple rate limiter (requests/min config). *Done when:* never exceeds config in a test.
-- [ ] **4.10** Response cache keyed by (model, prompt version, image hash or text, question id, condition, attempt index), stored in DB or on disk. *Done when:* second identical call makes no HTTP request.
-- [ ] **4.11** Grading step 1: JSON parser + strict fallback extractor (option string, yes/no, first number). *Done when:* edge-case tests pass.
-- [ ] **4.12** Grading step 2: normalisation (case, whitespace, thousands separators, `%`). *Done when:* tests pass.
-- [ ] **4.13** Grading step 3: compare by answer format (choice, yes/no, integer, numeric within tolerance, `NOT_ANSWERABLE`). *Done when:* tests pass for each.
-- [ ] **4.14** Status assignment: `completed`, `unparseable`, `refused` (detect refusal phrases), `api_error`. *Done when:* each reachable in tests.
-- [ ] **4.15** Runner: async loop over (question × model × condition), writes `ResponseRecord` rows, logs to `logs/evaluate.jsonl`, supports resume (skips cached). *Done when:* killing and restarting does not repeat calls.
-- [ ] **4.16** Record model id, prompt version, temperature, git commit in `eval_runs`. *Done when:* row populated.
-- [ ] **4.17** Smoke test: 5 questions × 3 models, image condition. *Done when:* 15 rows stored, no crashes.
+- [x] **4.8** Retry manager: exponential backoff on 429/5xx/timeout, max 4 attempts; final failure → `api_error`. *Done when:* simulated 429 retries then succeeds/fails correctly.
+- [x] **4.9** Per-provider concurrency limit + simple rate limiter (requests/min config). *Done when:* never exceeds config in a test.
+- [x] **4.10** Response cache keyed by (model, prompt version, image hash or text, question id, condition, attempt index), stored in DB or on disk. *Done when:* second identical call makes no HTTP request.
+- [x] **4.11** Grading step 1: JSON parser + strict fallback extractor (option string, yes/no, first number). *Done when:* edge-case tests pass.
+- [x] **4.12** Grading step 2: normalisation (case, whitespace, thousands separators, `%`). *Done when:* tests pass.
+- [x] **4.13** Grading step 3: compare by answer format (choice, yes/no, integer, numeric within tolerance, `NOT_ANSWERABLE`). *Done when:* tests pass for each.
+- [x] **4.14** Status assignment: `completed`, `unparseable`, `refused` (detect refusal phrases), `api_error`. *Done when:* each reachable in tests.
+- [x] **4.15** Runner: async loop over (question × model × condition), writes `ResponseRecord` rows, logs to `logs/evaluate.jsonl`, supports resume (skips cached). *Done when:* killing and restarting does not repeat calls.
+- [x] **4.16** Record model id, prompt version, temperature, git commit in `eval_runs`. *Done when:* row populated.
+- [x] **4.17** Smoke test: 5 questions × 3 models, image condition. *Done when:* 15 rows stored, no crashes.
 - [ ] **4.18** (User, manual) Commit: "M4 evaluation engine".
 
 ---
@@ -197,13 +197,13 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ## PHASE 6 — CLI and first eval run [P0] (~1 h) — **finish tonight**
 
-- [ ] **6.1** Typer app in `cli.py` with `generate`, `validate`, `questions`, `evaluate`, `staircase`, `analyze`, `audit`, `export` stubs. *Done when:* `vtf --help` lists all.
-- [ ] **6.2** Implement `vtf generate --family charts --n 30 --seed 42`: creates base scenes + minimal-pair variants (bar/grouped/line) and 20 pies; logs counts and rejections. *Done when:* ≈ 180 + 20 accepted scenes in DB.
-- [ ] **6.3** Implement `vtf questions --dataset <id>`: builds questions, ground truth, text-twins; includes controls and unanswerable items. *Done when:* question count matches plan.
-- [ ] **6.4** Run `vtf generate` and `vtf questions` for charts. *Done when:* `logs/generate.jsonl` and `logs/questions.jsonl` populated.
+- [x] **6.1** Typer app in `cli.py` with `generate`, `validate`, `questions`, `evaluate`, `staircase`, `analyze`, `audit`, `export` stubs. *Done when:* `vtf --help` lists all.
+- [x] **6.2** Implement `vtf generate --family charts --n 30 --seed 42`: creates base scenes + minimal-pair variants (bar/grouped/line) and 20 pies; logs counts and rejections. *Done when:* ≈ 180 + 20 accepted scenes in DB.
+- [x] **6.3** Implement `vtf questions --dataset <id>`: builds questions, ground truth, text-twins; includes controls and unanswerable items. *Done when:* question count matches plan.
+- [x] **6.4** Run `vtf generate` and `vtf questions` for charts. *Done when:* `logs/generate.jsonl` and `logs/questions.jsonl` populated.
 - [ ] **6.5** Eyeball 10 random chart images + their questions. *Done when:* no obvious defects.
-- [ ] **6.6** Implement `vtf evaluate --dataset --models --conditions`. *Done when:* runs the smoke set.
-- [ ] **6.7** **Start the full chart image-condition eval in the background** (`nohup` / separate terminal). *Done when:* responses are accumulating. Tonight's deadline.
+- [x] **6.6** Implement `vtf evaluate --dataset --models --conditions`. *Done when:* runs the smoke set.
+- [x] **6.7** **Start the full chart image-condition eval in the background** (`nohup` / separate terminal). *Done when:* responses are accumulating. Tonight's deadline.
 - [ ] **6.8** Check `logs/evaluate.jsonl` for API failure rate after 10 minutes; adjust concurrency if > 10%. *Done when:* stable.
 - [ ] **6.9** (User, manual) Commit and push.
 
@@ -212,6 +212,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 ## PHASE 7 — Spatial plugin [P1] (Sat morning, ~3 h)
 
 *Fallback (spec §15): if not working by noon, ship only `containment` and `count_shape`.*
+**Decided 5 Dec (spec D24): build only `containment` and `count_shape`.** Skip 7.12–7.14 and the `overlap`, `closer_to` and `direction` templates in 7.20; the `distance_ratio` staircase knob goes with them.
 
 ### 7A. Generation and rendering
 - [ ] **7.1** Colour palette constants (10 nameable colours) + adjacent-hue set (red/orange/pink). *Done when:* defined with RGB values.

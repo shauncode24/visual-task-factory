@@ -830,6 +830,16 @@ Do not demo live.
 | D13 | `sample_spec` takes an optional `knobs` argument (knob name → level) | The staircase and knob overrides need a way to request an exact difficulty level |
 | D14 | `scenes` gains `config_json`, `generator_version`, `renderer_version`, `library_versions_json` | §5.1.2 requires every scene to store them; §8 omitted the columns |
 | D15 | Schema gaps filled: `audit_status` values `unreviewed`/`keep`/`fix`/`remove`; circles described by `size` (diameter), rectangles by 4 and triangles by 3 vertices; spatial specs carry a `subtype` | Not defined elsewhere in this spec |
+| D16 | Bar scenes get 4 minimal-pair variants (`color_similarity` does not apply to a single-series bar chart, per the §5.1.3 factor table); grouped bar and line get 5. With 10 base scenes per subtype, E1+E2 charts = 170 images, not 180 | §5.1.3 table and the §6.3 count disagreed; the factor table wins |
+| D17 | Line series are drawn in separate value bands so markers and labels never collide; the top-two gap guarantee for lines applies only to a unique maximum | Fidelity extraction and readability; makes multi-line charts easier than real ones (stated as a limitation) |
+| D18 | Numeric tolerance uses the spec's zero-baseline axis span, so siblings share it. `difference` uses the §5.3 rule; `percent_change` propagates the value tolerance through 100·(b−a)/a, with at least 0.5 pp for rounding | §5.3 defines tolerance only for read values |
+| D19 | `questions` gains `params_json` (referents and parameters such as series, k, threshold) | M3 must compute the answer from the spec and the question alone |
+| D20 | Fidelity for `degrade` variants: values are measured on an undegraded re-render of the spec, and the stored image must match that render after degrading (mean difference ≤ 1 grey level) | A degraded image cannot be measured to 1.5% of the axis span |
+| D21 | Per `n` base scenes: n/3 control scenes (3 bars, top two ≥ 55% apart, large text, `control` question) and n/3 unanswerable scenes (a value question about an absent category of the same kind). Pies: 2n/3 clean scenes, no degrade variant | Keeps the §6.3 call budget |
+| D22 | `count_above` thresholds are multiples of 10 with no value within 3% of max(threshold, axis span) | §5.2 leaves the margin's base undefined |
+| D23 | Pipeline runs from the agent environment use SQLite (`DATABASE_URL=sqlite:///./vtf.sqlite`, set per command) because the Neon host cannot be resolved from its sandbox | §11.3 fallback; `.env` still points at Neon |
+| D25 | A failure no §5.5.1 rule explains (for example a wrong choice that is not the runner-up, with no text-twin result) gets the primary label `unattributed`; anomaly labels are stored on the image response | Every failure row needs a primary label |
+| D24 | Spatial scope fixed to `containment` and `count_shape` (the §15 fallback), decided 5 Dec 02:00 IST rather than at noon | Participant decision, to protect the freeze |
 
 ---
 
