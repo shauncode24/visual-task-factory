@@ -33,7 +33,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 ## PHASE 1 — Core: config, schemas, seeding, DB [P0] (~1.5 h)
 
 ### 1A. Config and seeding
-- [ ] **1.1** `core/config.py`: load `.env` with python-dotenv; expose `DATABASE_URL`, API keys, `MODELS`, `DATA_DIR`, `RESULTS_DIR`, `LOGS_DIR`. *Done when:* importable and prints values.
+- [x] **1.1** `core/config.py`: load `.env` with python-dotenv; expose `DATABASE_URL`, API keys, `MODELS`, `DATA_DIR`, `RESULTS_DIR`, `LOGS_DIR`. *Done when:* importable and prints values.
 - [ ] **1.2** `core/seeding.py`: `derive_seed(base_seed, *labels) -> int` using SHA-256 of the inputs (deterministic across runs). *Done when:* same inputs give the same int twice.
 - [ ] **1.3** `core/seeding.py`: `make_rng(seed) -> np.random.Generator`. *Done when:* same seed gives same first 5 draws.
 - [ ] **1.4** `core/versions.py`: constants `GENERATOR_VERSION="1.0"`, `RENDERER_VERSION="1.0"`, plus `library_versions()` returning matplotlib/numpy/shapely/pillow/opencv versions. *Done when:* returns a dict.
@@ -54,7 +54,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **1.17** Plugin registry: `register_plugin`, `get_plugin(name)`. *Done when:* registering and fetching a dummy works.
 
 ### 1C. Database (`core/db.py`)
-- [ ] **1.18** SQLAlchemy engine/session factory from `DATABASE_URL`. *Done when:* opens a SQLite connection.
+- [ ] **1.18** SQLAlchemy engine/session factory from `DATABASE_URL` (enable `pool_pre_ping=True` and `pool_recycle=300` for Postgres/Neon). *Done when:* opens a SQLite connection.
 - [ ] **1.19** ORM models for `datasets`, `scenes`, `questions` (columns per spec §8). *Done when:* `create_all` runs.
 - [ ] **1.20** ORM models for `models`, `eval_runs`, `responses`. *Done when:* tables created.
 - [ ] **1.21** ORM models for `failures`, `staircase_trials`, `audit_log`. *Done when:* all 9 tables exist.
