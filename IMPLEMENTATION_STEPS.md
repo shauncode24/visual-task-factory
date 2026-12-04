@@ -69,45 +69,45 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 ## PHASE 2 — Charts plugin [P0] (~3 h)
 
 ### 2A. Data generation (`plugins/charts/generator.py`)
-- [ ] **2.1** Category vocabulary pools (products, regions, months, departments) as constants. *Done when:* each pool has ≥ 20 items.
-- [ ] **2.2** `sample_categories(rng, n, pool)` returning n unique labels. *Done when:* no duplicates.
-- [ ] **2.3** Value samplers: uniform, normal, skewed, clustered, with bounds and non-negativity. *Done when:* unit test confirms ranges.
-- [ ] **2.4** Characteristic appliers: `near_identical_values`, `one_extreme_value`, `zero_value`, `negative_value`, `outlier`, `duplicate_value`, `tied_max`. Each takes values, returns modified values. *Done when:* each has a checker function returning bool.
-- [ ] **2.5** Trend generators for line charts: increasing, decreasing, fluctuating, cyclic. *Done when:* checker verifies slope/sign pattern.
-- [ ] **2.6** Characteristic verification loop: resample until every requested characteristic is verified present (max 50 tries, else raise). *Done when:* test passes for all combos.
-- [ ] **2.7** Difficulty config table: easy/medium/hard → category counts, gap sizes, series counts (spec §5.1.5). *Done when:* constant defined.
-- [ ] **2.8** `sample_spec(subtype, difficulty, profile, seed)` for bar. *Done when:* returns valid `ChartSpec`, same seed gives same spec.
-- [ ] **2.9** Extend `sample_spec` for grouped bar (2–4 series). *Done when:* valid spec.
-- [ ] **2.10** Extend `sample_spec` for line (one or more series, trend profile). *Done when:* valid spec.
-- [ ] **2.11** Extend `sample_spec` for pie (positive values, total > 0, 3–8 slices). *Done when:* valid spec.
-- [ ] **2.12** Knob support: `top2_gap_pct` and `category_load` accepted as overrides in `sample_spec`, and the generated top-2 gap equals the requested % of max exactly. *Done when:* test confirms gap.
-- [ ] **2.13** Tied-max guard: for argmax scenes the max is unique by ≥ requested gap. *Done when:* test over 200 seeds.
+- [x] **2.1** Category vocabulary pools (products, regions, months, departments) as constants. *Done when:* each pool has ≥ 20 items.
+- [x] **2.2** `sample_categories(rng, n, pool)` returning n unique labels. *Done when:* no duplicates.
+- [x] **2.3** Value samplers: uniform, normal, skewed, clustered, with bounds and non-negativity. *Done when:* unit test confirms ranges.
+- [x] **2.4** Characteristic appliers: `near_identical_values`, `one_extreme_value`, `zero_value`, `negative_value`, `outlier`, `duplicate_value`, `tied_max`. Each takes values, returns modified values. *Done when:* each has a checker function returning bool.
+- [x] **2.5** Trend generators for line charts: increasing, decreasing, fluctuating, cyclic. *Done when:* checker verifies slope/sign pattern.
+- [x] **2.6** Characteristic verification loop: resample until every requested characteristic is verified present (max 50 tries, else raise). *Done when:* test passes for all combos.
+- [x] **2.7** Difficulty config table: easy/medium/hard → category counts, gap sizes, series counts (spec §5.1.5). *Done when:* constant defined.
+- [x] **2.8** `sample_spec(subtype, difficulty, profile, seed)` for bar. *Done when:* returns valid `ChartSpec`, same seed gives same spec.
+- [x] **2.9** Extend `sample_spec` for grouped bar (2–4 series). *Done when:* valid spec.
+- [x] **2.10** Extend `sample_spec` for line (one or more series, trend profile). *Done when:* valid spec.
+- [x] **2.11** Extend `sample_spec` for pie (positive values, total > 0, 3–8 slices). *Done when:* valid spec.
+- [x] **2.12** Knob support: `top2_gap_pct` and `category_load` accepted as overrides in `sample_spec`, and the generated top-2 gap equals the requested % of max exactly. *Done when:* test confirms gap.
+- [x] **2.13** Tied-max guard: for argmax scenes the max is unique by ≥ requested gap. *Done when:* test over 200 seeds.
 
 ### 2B. Rendering (`plugins/charts/renderer.py`)
-- [ ] **2.14** Fixed figure size/DPI constants (e.g. 800×600). *Done when:* all renders are identical size.
-- [ ] **2.15** `render_bar(spec, factors)` with defaults: zero baseline, gridlines on, value labels shown, distinct colours. *Done when:* a PNG saves and looks right.
-- [ ] **2.16** Factor `value_labels` (shown/hidden). *Done when:* two renders differ only in labels.
-- [ ] **2.17** Factor `gridlines` (on/off). *Done when:* visible difference only in grid.
-- [ ] **2.18** Factor `baseline` (zero/truncated, truncated starts at ~min−small margin). *Done when:* y-axis lower bound differs.
-- [ ] **2.19** Factor `color_similarity` (distinct/similar hues) using two fixed palettes. *Done when:* palettes verified nameable and different.
-- [ ] **2.20** Factor `degrade` (downscale ×0.5 then JPEG q≈30, then re-save as PNG). *Done when:* output is visibly lower quality, same canvas size.
-- [ ] **2.21** `render_grouped_bar`. *Done when:* legend present, all factors apply.
-- [ ] **2.22** `render_line` with markers on vertices. *Done when:* markers visible at data points.
-- [ ] **2.23** `render_pie` (donut optional) with percentage labels hidden by default. *Done when:* wedges clear.
-- [ ] **2.24** Save helper: write PNG named by SHA-256, strip metadata (`pil_kwargs`/re-save via Pillow with no info). *Done when:* `exiftool`/PIL shows no text chunks.
-- [ ] **2.25** Render-readability check: no clipped labels (compare tight bbox vs figure bounds). *Done when:* a deliberately clipped render is flagged.
-- [ ] **2.26** Rotated x-labels for hard difficulty. *Done when:* applied automatically for ≥ 11 categories.
+- [x] **2.14** Fixed figure size/DPI constants (e.g. 800×600). *Done when:* all renders are identical size.
+- [x] **2.15** `render_bar(spec, factors)` with defaults: zero baseline, gridlines on, value labels shown, distinct colours. *Done when:* a PNG saves and looks right.
+- [x] **2.16** Factor `value_labels` (shown/hidden). *Done when:* two renders differ only in labels.
+- [x] **2.17** Factor `gridlines` (on/off). *Done when:* visible difference only in grid.
+- [x] **2.18** Factor `baseline` (zero/truncated, truncated starts at ~min−small margin). *Done when:* y-axis lower bound differs.
+- [x] **2.19** Factor `color_similarity` (distinct/similar hues) using two fixed palettes. *Done when:* palettes verified nameable and different.
+- [x] **2.20** Factor `degrade` (downscale ×0.5 then JPEG q≈30, then re-save as PNG). *Done when:* output is visibly lower quality, same canvas size.
+- [x] **2.21** `render_grouped_bar`. *Done when:* legend present, all factors apply.
+- [x] **2.22** `render_line` with markers on vertices. *Done when:* markers visible at data points.
+- [x] **2.23** `render_pie` (donut optional) with percentage labels hidden by default. *Done when:* wedges clear.
+- [x] **2.24** Save helper: write PNG named by SHA-256, strip metadata (`pil_kwargs`/re-save via Pillow with no info). *Done when:* `exiftool`/PIL shows no text chunks.
+- [x] **2.25** Render-readability check: no clipped labels (compare tight bbox vs figure bounds). *Done when:* a deliberately clipped render is flagged.
+- [x] **2.26** Rotated x-labels for hard difficulty. *Done when:* applied automatically for ≥ 11 categories.
 
 ### 2C. Fidelity check (`plugins/charts/fidelity.py`)
-- [ ] **2.27** Axis calibration helper: get plot-area pixel bounds and axis limits from matplotlib at render time and store them in the spec's render metadata (not shown to models). *Done when:* returned with the render.
-- [ ] **2.28** Bar extraction: colour-segment bars with OpenCV, get top pixel per bar. *Done when:* detects N bars on a clean render.
-- [ ] **2.29** Convert bar heights → values using calibration; compare against spec (tolerance 1.5% of axis span). *Done when:* clean renders pass.
-- [ ] **2.30** Grouped bar extraction (per-series colour). *Done when:* clean renders pass.
-- [ ] **2.31** Line extraction: find marker vertices per series colour; map to values. *Done when:* clean renders pass.
-- [ ] **2.32** Pie extraction: pixel area per colour → proportions; compare ±1.5 pp. *Done when:* clean renders pass.
-- [ ] **2.33** Fidelity runs on the **clean** variant; for factor variants, verify the spec is identical and (where the factor allows) the extraction still matches. *Done when:* documented behaviour per factor.
-- [ ] **2.34** Knob resolution check: staircase gap must render ≥ 2 px separation, else reject. *Done when:* a 1% gap on a small axis is flagged or accepted correctly.
-- [ ] **2.35** Negative test: corrupt a render (shift a bar) and confirm fidelity fails. *Done when:* test passes.
+- [x] **2.27** Axis calibration helper: get plot-area pixel bounds and axis limits from matplotlib at render time and store them in the spec's render metadata (not shown to models). *Done when:* returned with the render.
+- [x] **2.28** Bar extraction: colour-segment bars with OpenCV, get top pixel per bar. *Done when:* detects N bars on a clean render.
+- [x] **2.29** Convert bar heights → values using calibration; compare against spec (tolerance 1.5% of axis span). *Done when:* clean renders pass.
+- [x] **2.30** Grouped bar extraction (per-series colour). *Done when:* clean renders pass.
+- [x] **2.31** Line extraction: find marker vertices per series colour; map to values. *Done when:* clean renders pass.
+- [x] **2.32** Pie extraction: pixel area per colour → proportions; compare ±1.5 pp. *Done when:* clean renders pass.
+- [x] **2.33** Fidelity runs on the **clean** variant; for factor variants, verify the spec is identical and (where the factor allows) the extraction still matches. *Done when:* documented behaviour per factor.
+- [x] **2.34** Knob resolution check: staircase gap must render ≥ 2 px separation, else reject. *Done when:* a 1% gap on a small axis is flagged or accepted correctly.
+- [x] **2.35** Negative test: corrupt a render (shift a bar) and confirm fidelity fails. *Done when:* test passes.
 
 ### 2D. Chart validation pipeline
 - [ ] **2.36** `validate_and_store_scene(...)`: runs spec validation → constraints → render → readability → fidelity → store with `accepted`/`reject_reason` (spec §5.1.6). *Done when:* an accepted and a rejected scene both land in the DB.

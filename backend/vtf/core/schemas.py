@@ -273,11 +273,25 @@ class FidelityReport(VTFModel):
     notes: list[str] = Field(default_factory=list)
 
 
+class AxisCalibration(VTFModel):
+    """Plot-area pixel bounds (origin top-left) and the data limits they span."""
+
+    left: float
+    top: float
+    right: float
+    bottom: float
+    x_lower: float
+    x_upper: float
+    y_lower: float
+    y_upper: float
+
+
 class RenderedImage(VTFModel):
     path: NonEmptyStr
     sha256: Sha256Hex
     width: int = Field(gt=0)
     height: int = Field(gt=0)
+    calibration: AxisCalibration | None = None  # render metadata, never sent to a model
 
 
 # --- Questions and answers -------------------------------------------------
