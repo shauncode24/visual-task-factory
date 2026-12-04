@@ -114,7 +114,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **2.37** Store seed, config, versions, spec, image sha256 on every scene. *Done when:* row has all fields.
 - [x] **2.38** Minimal-pair generator: given a base spec, render clean + one variant per applicable factor, sharing `group_id`. *Done when:* a bar scene yields 1 + 5 siblings with identical spec data.
 - [x] **2.39** Generate 5 sample scenes per subtype and eyeball them. *Done when:* no visual defects.
-- [ ] **2.40** (User, manual) Commit: "charts plugin".
+- [x] **2.40** (User, manual) Commit: "charts plugin".
 
 ---
 
@@ -145,7 +145,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **3.20** Cross-check test: both implementations agree on 1,000 random specs per answer type. *Done when:* pytest green.
 - [x] **3.21** Store question + ground truth rows in DB; keep M2 and M3 in separate functions/modules. *Done when:* rows saved.
 - [x] **3.22** Yes/No and balance test (applies later to spatial). *Done when:* scaffolding in place.
-- [ ] **3.23** (User, manual) Commit: "M2 + M3 charts".
+- [x] **3.23** (User, manual) Commit: "M2 + M3 charts".
 
 ---
 
@@ -168,29 +168,29 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **4.15** Runner: async loop over (question × model × condition), writes `ResponseRecord` rows, logs to `logs/evaluate.jsonl`, supports resume (skips cached). *Done when:* killing and restarting does not repeat calls.
 - [x] **4.16** Record model id, prompt version, temperature, git commit in `eval_runs`. *Done when:* row populated.
 - [x] **4.17** Smoke test: 5 questions × 3 models, image condition. *Done when:* 15 rows stored, no crashes.
-- [ ] **4.18** (User, manual) Commit: "M4 evaluation engine".
+- [x] **4.18** (User, manual) Commit: "M4 evaluation engine".
 
 ---
 
 ## PHASE 5 — Stats and analysis [P0] (~1.5 h)
 
-- [ ] **5.1** `analysis/stats.py`: `wilson_ci(k, n)`. *Done when:* matches a known reference (e.g. 8/10 → ≈ [0.49, 0.94]).
-- [ ] **5.2** `mcnemar_exact(b, c)` with exact binomial p-value. *Done when:* matches a reference value.
-- [ ] **5.3** Holm correction helper. *Done when:* matches a reference example.
-- [ ] **5.4** Chance baseline per question: choice = 1/k, yes/no = 0.5, numeric/integer = 0 (documented). *Done when:* function returns per-question chance.
-- [ ] **5.5** `chance_corrected(acc, chance)`. *Done when:* formula test.
-- [ ] **5.6** Grouped accuracy function (group by model/family/subtype/type/difficulty/factor/level) returning k, n, accuracy, CI, chance; excludes `api_error`, shows strict vs parsed accuracy. *Done when:* output matches a hand calculation on a toy set.
-- [ ] **5.7** Failure classifier: `perception`, `reasoning`, `anomaly` using paired image/text-twin results. *Done when:* truth-table test (spec §3.2).
-- [ ] **5.8** Failure classifier: `adjacent_confusion` (wrong choice == runner-up). *Done when:* test.
-- [ ] **5.9** Failure classifier: `value_misread` (magnitude and direction). *Done when:* test.
-- [ ] **5.10** Failure classifier: `hallucination` and `false_abstain`. *Done when:* tests.
-- [ ] **5.11** Write `failures` rows (primary + secondary labels). *Done when:* rows persisted.
-- [ ] **5.12** Factor-effect analysis: for each factor × model, pair clean vs variant by `group_id`, compute Δ accuracy, CI (paired bootstrap or Newcombe), McNemar p, Holm-adjusted. *Done when:* runs on smoke data.
-- [ ] **5.13** Decomposition analysis: share of failures per label per model. *Done when:* runs on smoke data.
-- [ ] **5.14** Staircase algorithm (spec §6.1) as a pure function with an injected `ask_and_grade` callable. *Done when:* test with a simulated observer that has a known threshold converges within one level.
-- [ ] **5.15** Logistic psychometric fit (accuracy vs level) and 70% crossing. *Done when:* recovers the threshold of the simulated observer.
-- [ ] **5.16** "Indistinguishable from chance" label rule for yes/no knobs. *Done when:* unit test.
-- [ ] **5.17** Unit tests for stats saved in `tests/test_stats.py`. *Done when:* green.
+- [x] **5.1** `analysis/stats.py`: `wilson_ci(k, n)`. *Done when:* matches a known reference (e.g. 8/10 → ≈ [0.49, 0.94]).
+- [x] **5.2** `mcnemar_exact(b, c)` with exact binomial p-value. *Done when:* matches a reference value.
+- [x] **5.3** Holm correction helper. *Done when:* matches a reference example.
+- [x] **5.4** Chance baseline per question: choice = 1/k, yes/no = 0.5, numeric/integer = 0 (documented). *Done when:* function returns per-question chance.
+- [x] **5.5** `chance_corrected(acc, chance)`. *Done when:* formula test.
+- [x] **5.6** Grouped accuracy function (group by model/family/subtype/type/difficulty/factor/level) returning k, n, accuracy, CI, chance; excludes `api_error`, shows strict vs parsed accuracy. *Done when:* output matches a hand calculation on a toy set.
+- [x] **5.7** Failure classifier: `perception`, `reasoning`, `anomaly` using paired image/text-twin results. *Done when:* truth-table test (spec §3.2).
+- [x] **5.8** Failure classifier: `adjacent_confusion` (wrong choice == runner-up). *Done when:* test.
+- [x] **5.9** Failure classifier: `value_misread` (magnitude and direction). *Done when:* test.
+- [x] **5.10** Failure classifier: `hallucination` and `false_abstain`. *Done when:* tests.
+- [x] **5.11** Write `failures` rows (primary + secondary labels). *Done when:* rows persisted.
+- [x] **5.12** Factor-effect analysis: for each factor × model, pair clean vs variant by `group_id`, compute Δ accuracy, CI (paired bootstrap or Newcombe), McNemar p, Holm-adjusted. *Done when:* runs on smoke data.
+- [x] **5.13** Decomposition analysis: share of failures per label per model. *Done when:* runs on smoke data.
+- [x] **5.14** Staircase algorithm (spec §6.1) as a pure function with an injected `ask_and_grade` callable. *Done when:* test with a simulated observer that has a known threshold converges within one level.
+- [x] **5.15** Logistic psychometric fit (accuracy vs level) and 70% crossing. *Done when:* recovers the threshold of the simulated observer.
+- [x] **5.16** "Indistinguishable from chance" label rule for yes/no knobs. *Done when:* unit test.
+- [x] **5.17** Unit tests for stats saved in `tests/test_stats.py`. *Done when:* green.
 - [ ] **5.18** (User, manual) Commit: "analysis".
 
 ---
