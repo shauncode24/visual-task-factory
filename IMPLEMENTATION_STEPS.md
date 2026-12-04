@@ -34,9 +34,9 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ### 1A. Config and seeding
 - [x] **1.1** `core/config.py`: load `.env` with python-dotenv; expose `DATABASE_URL`, API keys, `MODELS`, `DATA_DIR`, `RESULTS_DIR`, `LOGS_DIR`. *Done when:* importable and prints values.
-- [ ] **1.2** `core/seeding.py`: `derive_seed(base_seed, *labels) -> int` using SHA-256 of the inputs (deterministic across runs). *Done when:* same inputs give the same int twice.
-- [ ] **1.3** `core/seeding.py`: `make_rng(seed) -> np.random.Generator`. *Done when:* same seed gives same first 5 draws.
-- [ ] **1.4** `core/versions.py`: constants `GENERATOR_VERSION="1.0"`, `RENDERER_VERSION="1.0"`, plus `library_versions()` returning matplotlib/numpy/shapely/pillow/opencv versions. *Done when:* returns a dict.
+- [x] **1.2** `core/seeding.py`: `derive_seed(base_seed, *labels) -> int` using SHA-256 of the inputs (deterministic across runs). *Done when:* same inputs give the same int twice.
+- [x] **1.3** `core/seeding.py`: `make_rng(seed) -> np.random.Generator`. *Done when:* same seed gives same first 5 draws.
+- [x] **1.4** `core/versions.py`: constants `GENERATOR_VERSION="1.0"`, `RENDERER_VERSION="1.0"`, plus `library_versions()` returning matplotlib/numpy/shapely/pillow/opencv versions. *Done when:* returns a dict.
 
 ### 1B. Pydantic schemas (`core/schemas.py`)
 - [ ] **1.5** Enums: `Family`, `Difficulty`, `QuestionRole`, `AnswerFormat`, `Condition`, `ResponseStatus`, `AuditStatus`, `FailureLabel`. *Done when:* values match spec §5.2/5.4/5.5.
