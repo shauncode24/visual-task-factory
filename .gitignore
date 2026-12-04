@@ -1,0 +1,26 @@
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Environment & local DB
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated data (keep samples)
+data/*
+!data/samples/

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtf"
+version = "0.1.0"
+description = "Visual Task Factory — controlled-experiment factory for multimodal AI"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib",
+    "pillow",
+    "numpy",
+    "shapely",
+    "opencv-python-headless",
+    "pydantic>=2",
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "scipy",
+    "statsmodels",
+    "pandas",
+    "typer",
+    "reportlab",
+    "pytest",
+    "python-dotenv",
+]
+
+[project.scripts]
+vtf = "vtf.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vtf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

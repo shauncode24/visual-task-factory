@@ -12,21 +12,21 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ## PHASE 0 — Environment and model verification (Fri night, ~45 min)
 
-- [ ] **0.1** Create repo `visual-task-factory/` and run `git init`. *Done when:* `git status` works.
-- [ ] **0.2** Copy `SPECIFICATIONS.md` into the repo root. Commit: "add spec". *Done when:* commit exists.
-- [ ] **0.3** Create the folder layout from spec §11.1 (`backend/vtf/{core,plugins/charts,plugins/spatial,questions,groundtruth,evaluation,analysis,api}`, `backend/tests`, `data`, `results`, `logs`, `docs`, `frontend`). Add empty `__init__.py` to every Python package. *Done when:* `tree` matches the spec.
-- [ ] **0.4** Create `.gitignore` (venv, `__pycache__`, `node_modules`, `.env`, `data/*` except `data/samples/`, `*.sqlite`). *Done when:* `.env` is ignored.
-- [ ] **0.5** Create Python 3.11+ venv; create `backend/pyproject.toml` with deps: `matplotlib pillow numpy shapely opencv-python-headless pydantic>=2 fastapi uvicorn httpx sqlalchemy psycopg[binary] scipy statsmodels pandas typer reportlab pytest python-dotenv`. *Done when:* `pip install -e backend` succeeds.
-- [ ] **0.6** Run `python -c "import matplotlib, shapely, cv2, pydantic, fastapi, sqlalchemy"`. *Done when:* no error.
-- [ ] **0.7** Create `.env.example` with `DATABASE_URL=sqlite:///./vtf.sqlite`, `GEMINI_API_KEY=`, `GROQ_API_KEY=`, `OPENROUTER_API_KEY=`, `OLLAMA_HOST=http://localhost:11434`, `MODELS=`. Copy to `.env`. *Done when:* both files exist.
-- [ ] **0.8** Get a free Gemini API key; put it in `.env`. *Done when:* key stored.
-- [ ] **0.9** Get a free Groq key; put it in `.env`. *Done when:* key stored.
-- [ ] **0.10** Get a free OpenRouter key; put it in `.env`. *Done when:* key stored.
-- [ ] **0.11** (If hardware allows) Install Ollama and pull one small VLM (e.g. a Qwen2.5-VL variant). *Done when:* `ollama run <model>` answers a text prompt.
-- [ ] **0.12** Write `scripts/probe_models.py`: for each provider, send one tiny test image + "What colour is this square?" and print model id, latency, response, and any rate-limit headers. *Done when:* script runs.
-- [ ] **0.13** Run the probe against every candidate model. *Done when:* you know which models actually accept images for free right now.
-- [] **0.14** Choose ≥ 3 models from ≥ 2 providers (spec §7). Record exact model ids, date, and observed limits in `docs/MODEL_REGISTRY.md`. *Done when:* file committed.
-- [ ] **0.15** Write the 3 chosen model ids into `.env` as `MODELS=`. *Done when:* the value is set.
+- [x] **0.1** Create repo `visual-task-factory/` and run `git init`. *Done when:* `git status` works.
+- [x] **0.2** Copy `SPECIFICATIONS.md` into the repo root. Commit: "add spec". *Done when:* commit exists.
+- [x] **0.3** Create the folder layout from spec §11.1 (`backend/vtf/{core,plugins/charts,plugins/spatial,questions,groundtruth,evaluation,analysis,api}`, `backend/tests`, `data`, `results`, `logs`, `docs`, `frontend`). Add empty `__init__.py` to every Python package. *Done when:* `tree` matches the spec.
+- [x] **0.4** Create `.gitignore` (venv, `__pycache__`, `node_modules`, `.env`, `data/*` except `data/samples/`, `*.sqlite`). *Done when:* `.env` is ignored.
+- [x] **0.5** Create Python 3.11+ venv; create `backend/pyproject.toml` with deps: `matplotlib pillow numpy shapely opencv-python-headless pydantic>=2 fastapi uvicorn httpx sqlalchemy psycopg[binary] scipy statsmodels pandas typer reportlab pytest python-dotenv`. *Done when:* `pip install -e backend` succeeds.
+- [x] **0.6** Run `python -c "import matplotlib, shapely, cv2, pydantic, fastapi, sqlalchemy"`. *Done when:* no error.
+- [x] **0.7** Create `.env.example` with `DATABASE_URL=sqlite:///./vtf.sqlite`, `GEMINI_API_KEY=`, `GROQ_API_KEY=`, `OPENROUTER_API_KEY=`, `OLLAMA_HOST=http://localhost:11434`, `MODELS=`. Copy to `.env`. *Done when:* both files exist.
+- [x] **0.8** Get a free Gemini API key; put it in `.env`. *Done when:* key stored.
+- [x] **0.9** Get a free Groq key; put it in `.env`. *Done when:* key stored.
+- [x] **0.10** Get a free OpenRouter key; put it in `.env`. *Done when:* key stored.
+- [x] **0.11** (If hardware allows) Install Ollama and pull one small VLM (e.g. a Qwen2.5-VL variant). *Done when:* `ollama run <model>` answers a text prompt.
+- [x] **0.12** Write `scripts/probe_models.py`: for each provider, send one tiny test image + "What colour is this square?" and print model id, latency, response, and any rate-limit headers. *Done when:* script runs.
+- [x] **0.13** Run the probe against every candidate model. *Done when:* you know which models actually accept images for free right now.
+- [x] **0.14** Choose ≥ 3 models from ≥ 2 providers (spec §7). Record exact model ids, date, and observed limits in `docs/MODEL_REGISTRY.md`. *Done when:* file committed.
+- [x] **0.15** Write the 3 chosen model ids into `.env` as `MODELS=`. *Done when:* the value is set.
 
 ---
 

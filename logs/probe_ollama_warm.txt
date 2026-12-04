@@ -1,0 +1,11 @@
+Probe run 2026-12-04T18:23:09+00:00
+Question: 'What colour is this square?' (expected: red)
+
+=== ollama/gemma3:4b
+latency : 3.1s
+http    : 200
+limits  : none reported
+response: 'The square is red.'
+
+=== Vision OK: 1/1
+  ollama/gemma3:4b
