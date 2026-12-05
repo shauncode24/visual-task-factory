@@ -595,3 +595,227 @@
 {"ts": "2026-12-05T05:40:27.181079+00:00", "stage": "questions", "event": "summary", "dataset_id": "spatial-n30-s42", "family": "spatial", "created": 170, "duplicates": 0, "skipped_groups": 0, "by_type": {"containment": 18, "control": 10, "unanswerable": 10, "count_shape": 12}}
 {"ts": "2026-12-05T05:40:27.808098+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "spatial-n30-s42", "filled": 170}
 {"ts": "2026-12-05T05:41:17.581932+00:00", "stage": "questions", "event": "text_twin_refreshed", "dataset_id": "spatial-n30-s42", "updated": 170}
+{"ts": "2026-12-05T06:49:53.909930+00:00", "stage": "questions", "event": "question", "question_id": "Q-2ca579d7f3f193ec", "scene_id": "S-50a8c59fce51862c", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:49:54.502901+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:08.769457+00:00", "stage": "questions", "event": "question", "question_id": "Q-80b33b16b6df5ad3", "scene_id": "S-c806d368acad97cc", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:09.522778+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:15.962664+00:00", "stage": "questions", "event": "question", "question_id": "Q-3726f390ce12265c", "scene_id": "S-2b1460f166ba1a17", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:16.518769+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:24.379544+00:00", "stage": "questions", "event": "question", "question_id": "Q-d094084e6df66183", "scene_id": "S-53078d0e45688722", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:24.939329+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:31.639146+00:00", "stage": "questions", "event": "question", "question_id": "Q-2389ec27e91e5d1e", "scene_id": "S-d65e00ed8cb02225", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:32.197841+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:40.251282+00:00", "stage": "questions", "event": "question", "question_id": "Q-16d4e10b89d31476", "scene_id": "S-64c5b1e9007de530", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:41.466622+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:48.326448+00:00", "stage": "questions", "event": "question", "question_id": "Q-b9545c9c99eb2ca1", "scene_id": "S-80b0dc60fe342b6b", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:48.944814+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:50:56.123195+00:00", "stage": "questions", "event": "question", "question_id": "Q-2281de27d3c4d2cf", "scene_id": "S-0393ebc06cb67535", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:50:56.672478+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:03.807730+00:00", "stage": "questions", "event": "question", "question_id": "Q-6b0beaf7f74f808c", "scene_id": "S-481515d94c43f06a", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:04.349220+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:09.829775+00:00", "stage": "questions", "event": "question", "question_id": "Q-d62facba43b41a76", "scene_id": "S-957482c984d46b7f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:10.440513+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:15.917961+00:00", "stage": "questions", "event": "question", "question_id": "Q-537148767ab59f3b", "scene_id": "S-66d62b408e71e91b", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:16.460684+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:21.015233+00:00", "stage": "questions", "event": "question", "question_id": "Q-b5acdb1cc1cfa6a8", "scene_id": "S-219bdc1877dab1c1", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:21.565935+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:27.140607+00:00", "stage": "questions", "event": "question", "question_id": "Q-9c7ab252931ff723", "scene_id": "S-332aa643a498af1c", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:27.688629+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:33.234124+00:00", "stage": "questions", "event": "question", "question_id": "Q-ae29bb24db8be3fd", "scene_id": "S-c38dd9cb25ebe238", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:33.776782+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:41.971653+00:00", "stage": "questions", "event": "question", "question_id": "Q-d6e5f3c95842f13e", "scene_id": "S-ea776b4d27276309", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:42.647346+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:49.155824+00:00", "stage": "questions", "event": "question", "question_id": "Q-09e9beb7dab34db1", "scene_id": "S-480fc9e5e6d106f1", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:49.701380+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:51:55.124979+00:00", "stage": "questions", "event": "question", "question_id": "Q-6e800446773288a9", "scene_id": "S-8314c009ca52d7f1", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:51:55.743506+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:52:03.810260+00:00", "stage": "questions", "event": "question", "question_id": "Q-47b4f6290c9006a0", "scene_id": "S-76e6d989e2d18b80", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:52:04.362730+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:52:14.788728+00:00", "stage": "questions", "event": "question", "question_id": "Q-fc6b4433382764c9", "scene_id": "S-5df1fa9bef03434e", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:52:15.351390+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:52:59.642978+00:00", "stage": "questions", "event": "question", "question_id": "Q-df502dba3d70c00c", "scene_id": "S-f90b7cc7e39ec639", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:00.238933+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:06.357611+00:00", "stage": "questions", "event": "question", "question_id": "Q-e29817fdb7174a67", "scene_id": "S-f3362eddc14b37f9", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:06.961038+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:14.170086+00:00", "stage": "questions", "event": "question", "question_id": "Q-aec256c612d70e10", "scene_id": "S-7b41b10070f6d872", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:14.919457+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:24.113212+00:00", "stage": "questions", "event": "question", "question_id": "Q-02c8a5bfc6eb9e35", "scene_id": "S-2f362068ff9f7467", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:25.000463+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:31.729766+00:00", "stage": "questions", "event": "question", "question_id": "Q-31b8949202d8511f", "scene_id": "S-cef87c4c374cb8e8", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:32.439532+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:37.243948+00:00", "stage": "questions", "event": "question", "question_id": "Q-4991d11d606feb99", "scene_id": "S-5030c25462c02f60", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:38.062484+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:44.799127+00:00", "stage": "questions", "event": "question", "question_id": "Q-ece3398afb174547", "scene_id": "S-43484439063a75a8", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:45.490605+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:53:53.123519+00:00", "stage": "questions", "event": "question", "question_id": "Q-af3e1505b79452cf", "scene_id": "S-c3543cd1ef9278f5", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:53:53.794268+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:01.164288+00:00", "stage": "questions", "event": "question", "question_id": "Q-78ab1e071b9c36a0", "scene_id": "S-c2fef964e86b296d", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:01.987330+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:13.390031+00:00", "stage": "questions", "event": "question", "question_id": "Q-1729eed7ccec6e02", "scene_id": "S-ebd50b69347fed66", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:14.342463+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:23.187376+00:00", "stage": "questions", "event": "question", "question_id": "Q-dfa2d34e794e1aec", "scene_id": "S-14ef23cb0b00407c", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:23.842599+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:31.693783+00:00", "stage": "questions", "event": "question", "question_id": "Q-52a5781f0ed0613a", "scene_id": "S-d948975c25bf2b61", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:32.481744+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:41.805046+00:00", "stage": "questions", "event": "question", "question_id": "Q-ae77baac7a7eb9ee", "scene_id": "S-f3b04b9910d6f53a", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:42.480407+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:54:55.517488+00:00", "stage": "questions", "event": "question", "question_id": "Q-5f0114c330e931b2", "scene_id": "S-8c8cc9cbbeb72708", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:54:56.418798+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:55:06.862077+00:00", "stage": "questions", "event": "question", "question_id": "Q-e94dff4d74f4b8bc", "scene_id": "S-d52237da9f6d8751", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:55:07.671262+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:55:15.362549+00:00", "stage": "questions", "event": "question", "question_id": "Q-8583642dfd040d3f", "scene_id": "S-582841c6ec6a2211", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:55:16.383681+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:55:38.411033+00:00", "stage": "questions", "event": "question", "question_id": "Q-9cb10ff4fb1c02ca", "scene_id": "S-83ba48982a4ae72c", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:55:39.550000+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:55:50.628610+00:00", "stage": "questions", "event": "question", "question_id": "Q-a17c561464700d00", "scene_id": "S-268af7fb84b111cc", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:55:51.967363+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:56:01.431959+00:00", "stage": "questions", "event": "question", "question_id": "Q-0470967224e1d03c", "scene_id": "S-2d1e4d4e27cfc191", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:56:02.793230+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:56:11.814869+00:00", "stage": "questions", "event": "question", "question_id": "Q-8ea2f70c8624c4cd", "scene_id": "S-a83623df7fd59f2f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:56:12.704005+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:56:27.999977+00:00", "stage": "questions", "event": "question", "question_id": "Q-a115d7c235d09925", "scene_id": "S-6fdfee8ec9dbede9", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:56:28.938578+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:58:29.362447+00:00", "stage": "questions", "event": "question", "question_id": "Q-310c35fd979af613", "scene_id": "S-6569692c8212f4d0", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:58:30.110473+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:58:41.321274+00:00", "stage": "questions", "event": "question", "question_id": "Q-e5e0c8efa17ecec3", "scene_id": "S-688da309be6bc291", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:58:42.408349+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:58:51.208242+00:00", "stage": "questions", "event": "question", "question_id": "Q-d7ef3120cf14f051", "scene_id": "S-7aad7a942226b504", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:58:52.089402+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:00.196555+00:00", "stage": "questions", "event": "question", "question_id": "Q-f0bf80c32a4eaf92", "scene_id": "S-2a7f7a41398110e6", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:00.980235+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:10.998886+00:00", "stage": "questions", "event": "question", "question_id": "Q-f4124f9a6feae38e", "scene_id": "S-b673cdfa10780fcb", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:11.699743+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:19.932243+00:00", "stage": "questions", "event": "question", "question_id": "Q-17172bb57fe4a81e", "scene_id": "S-d06afdc99505cc15", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:20.942534+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:28.635996+00:00", "stage": "questions", "event": "question", "question_id": "Q-af2514380826cbd3", "scene_id": "S-18539f87ffc6ab1f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:29.448220+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:39.520685+00:00", "stage": "questions", "event": "question", "question_id": "Q-b4b0bd15e91e31db", "scene_id": "S-ee1e25cbb5037ec2", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:40.348288+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:48.170049+00:00", "stage": "questions", "event": "question", "question_id": "Q-bfbcc29bdfde5df4", "scene_id": "S-fa007cf64f8dd77f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:48.983018+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T06:59:57.651055+00:00", "stage": "questions", "event": "question", "question_id": "Q-86873378283bea93", "scene_id": "S-946221a89aaebf65", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T06:59:58.211458+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:04.857456+00:00", "stage": "questions", "event": "question", "question_id": "Q-51798597ab39862a", "scene_id": "S-2616c197cf74f70a", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:05.518487+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:13.717642+00:00", "stage": "questions", "event": "question", "question_id": "Q-a4f0c4dbf488459f", "scene_id": "S-934ec0fd80c4f439", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:14.287140+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:21.996354+00:00", "stage": "questions", "event": "question", "question_id": "Q-734597321c619e00", "scene_id": "S-221bfa609b6e07c2", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:22.918149+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:32.800744+00:00", "stage": "questions", "event": "question", "question_id": "Q-3a569095227a54f7", "scene_id": "S-486acebc60ac709f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:33.426016+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:41.710223+00:00", "stage": "questions", "event": "question", "question_id": "Q-ff708716e9bd8f86", "scene_id": "S-3f5fe91e66cee4fb", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:42.485263+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:50.017280+00:00", "stage": "questions", "event": "question", "question_id": "Q-a5476e0f6bc15c85", "scene_id": "S-57c7298d6e3640e0", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:50.591901+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:00:56.613609+00:00", "stage": "questions", "event": "question", "question_id": "Q-5626f429ad6fa85b", "scene_id": "S-6b0a5cfd3271d0cd", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:00:57.175123+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:01:03.263853+00:00", "stage": "questions", "event": "question", "question_id": "Q-03d32e5b252cd3f4", "scene_id": "S-f4c9a166bccb531e", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:01:03.835493+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:01:10.805853+00:00", "stage": "questions", "event": "question", "question_id": "Q-1d7863612855bf6f", "scene_id": "S-9405e9edce32345c", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:01:11.391840+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:01:21.122456+00:00", "stage": "questions", "event": "question", "question_id": "Q-ce6f450fa0d52bb0", "scene_id": "S-1aeb58f67d1cbe0f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:01:21.760121+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:01:28.808221+00:00", "stage": "questions", "event": "question", "question_id": "Q-f9d48b37ffb3b2aa", "scene_id": "S-8c5962d104373d37", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:01:29.445196+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:01:48.746445+00:00", "stage": "questions", "event": "question", "question_id": "Q-d8fa5aa584f16126", "scene_id": "S-52319cf53a0e0b8e", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:01:49.384802+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:04.671991+00:00", "stage": "questions", "event": "question", "question_id": "Q-9ee32ca3e80b91d3", "scene_id": "S-f1a3366da3c32e42", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:05.684292+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:19.424400+00:00", "stage": "questions", "event": "question", "question_id": "Q-24d721b6b41788d0", "scene_id": "S-56003642fb324239", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:20.003044+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:26.243896+00:00", "stage": "questions", "event": "question", "question_id": "Q-2f004e777996b063", "scene_id": "S-d62c665ec238fca2", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:26.810659+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:32.923217+00:00", "stage": "questions", "event": "question", "question_id": "Q-d6c7855b5d61e76b", "scene_id": "S-35fc9478ed551168", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:33.494345+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:39.765524+00:00", "stage": "questions", "event": "question", "question_id": "Q-dd322a1f055a7448", "scene_id": "S-4b0f464022c15f42", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:40.341950+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:46.413187+00:00", "stage": "questions", "event": "question", "question_id": "Q-e677824fcbc19866", "scene_id": "S-58183c50bbbfd5ba", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:46.997496+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:02:53.354645+00:00", "stage": "questions", "event": "question", "question_id": "Q-3348cf573585b26a", "scene_id": "S-bb4384cf66ddc739", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:02:54.086941+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:02.856588+00:00", "stage": "questions", "event": "question", "question_id": "Q-3bb8ed9d65981d13", "scene_id": "S-27427bcc557b7fb3", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:03.427599+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:12.342320+00:00", "stage": "questions", "event": "question", "question_id": "Q-9595563616213ffd", "scene_id": "S-088bc158d25079ff", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:12.990624+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:19.875385+00:00", "stage": "questions", "event": "question", "question_id": "Q-65dfe8304c9eb1a9", "scene_id": "S-990f36ca492711d5", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:20.443185+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:26.401494+00:00", "stage": "questions", "event": "question", "question_id": "Q-9332c81db86e8c7b", "scene_id": "S-bd57ad9ed37bd96f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:26.981295+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:33.112323+00:00", "stage": "questions", "event": "question", "question_id": "Q-a6d7be545424cd97", "scene_id": "S-d27706349412b4c9", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:33.692566+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:40.342553+00:00", "stage": "questions", "event": "question", "question_id": "Q-7a9f07ced63ef7ac", "scene_id": "S-070a25d0a01e5add", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:40.919333+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:46.615445+00:00", "stage": "questions", "event": "question", "question_id": "Q-e7a6ebdbd5ad8a45", "scene_id": "S-849b15d3ad42f77e", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:47.184350+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:03:56.865096+00:00", "stage": "questions", "event": "question", "question_id": "Q-e3d0ea892ef44dd4", "scene_id": "S-a6a9a143ca3e4f6f", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:03:57.512534+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:08.238721+00:00", "stage": "questions", "event": "question", "question_id": "Q-9cd8043f430cc221", "scene_id": "S-d82cca48f5e3f491", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:04:08.873085+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:17.009210+00:00", "stage": "questions", "event": "question", "question_id": "Q-c4beeb192da5fdb7", "scene_id": "S-0939a42fb83cbf30", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:04:17.662385+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:26.489016+00:00", "stage": "questions", "event": "question", "question_id": "Q-32ee9610bbf6b0f9", "scene_id": "S-66358de4c824d73d", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:04:27.135311+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:33.988950+00:00", "stage": "questions", "event": "question", "question_id": "Q-9eec712e65445d35", "scene_id": "S-c178da6efbf28aa9", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:04:34.558795+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:43.312943+00:00", "stage": "questions", "event": "question", "question_id": "Q-55a8149f30702cdc", "scene_id": "S-e1d104f2a9910b61", "question_type": "argmax", "role": "staircase"}
+{"ts": "2026-12-05T07:04:43.874513+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:50.397383+00:00", "stage": "questions", "event": "question", "question_id": "Q-a0eda9c448b301a7", "scene_id": "S-588d7083d6e03a6f", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:04:50.961249+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:04:57.449593+00:00", "stage": "questions", "event": "question", "question_id": "Q-a86894440a5db938", "scene_id": "S-ddb7455b65067dd5", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:04:58.091774+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:04.153302+00:00", "stage": "questions", "event": "question", "question_id": "Q-751616f15ff19857", "scene_id": "S-decea05e8209df12", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:04.759218+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:11.570265+00:00", "stage": "questions", "event": "question", "question_id": "Q-9793c7fb7f1b87bd", "scene_id": "S-ca67709dcf178fb8", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:12.188586+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:18.590829+00:00", "stage": "questions", "event": "question", "question_id": "Q-24ff3be4e43efcef", "scene_id": "S-ae1b7c5001b8dd51", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:19.192270+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:24.833820+00:00", "stage": "questions", "event": "question", "question_id": "Q-5e63863d78dff0e3", "scene_id": "S-68f064c521082767", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:25.438841+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:31.528744+00:00", "stage": "questions", "event": "question", "question_id": "Q-4b364c524d40d2d0", "scene_id": "S-96976c0e7b21ad7b", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:32.353158+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:39.140078+00:00", "stage": "questions", "event": "question", "question_id": "Q-571b15dc85c06c75", "scene_id": "S-24dab2afa99225bd", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:39.760445+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:46.051949+00:00", "stage": "questions", "event": "question", "question_id": "Q-5777ef9ca988dc10", "scene_id": "S-99106abfe5e57671", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:46.642385+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:53.036735+00:00", "stage": "questions", "event": "question", "question_id": "Q-f9177896cfa0bfa8", "scene_id": "S-5201ca9003bd70e1", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:05:53.642595+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:05:59.913264+00:00", "stage": "questions", "event": "question", "question_id": "Q-bc7fbc54615132e3", "scene_id": "S-0cd211b456ae8911", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:00.575167+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:06.842302+00:00", "stage": "questions", "event": "question", "question_id": "Q-857d2297480eccf1", "scene_id": "S-ed8af15bb1a2c9fa", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:07.476886+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:13.761509+00:00", "stage": "questions", "event": "question", "question_id": "Q-0b544d4f491efa92", "scene_id": "S-fdab191dacb9375d", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:14.372699+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:20.372933+00:00", "stage": "questions", "event": "question", "question_id": "Q-d9319b9c1356ced1", "scene_id": "S-9e76e3df967b8ba4", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:20.975801+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:27.208737+00:00", "stage": "questions", "event": "question", "question_id": "Q-a753ae1fa0987adc", "scene_id": "S-b5ac92288b2c5af3", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:27.808124+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:33.964133+00:00", "stage": "questions", "event": "question", "question_id": "Q-37a9cc00fa405456", "scene_id": "S-308896b8581558ea", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:34.642766+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:40.897268+00:00", "stage": "questions", "event": "question", "question_id": "Q-4a5f615d1b58a7b6", "scene_id": "S-496858befe74d251", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:41.545214+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:48.503560+00:00", "stage": "questions", "event": "question", "question_id": "Q-0f581d9e24705c5b", "scene_id": "S-88eb78100957fedb", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:49.167838+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:06:56.993968+00:00", "stage": "questions", "event": "question", "question_id": "Q-9304b2945803f29d", "scene_id": "S-bb841dcdbe244d79", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:06:57.883002+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:04.524099+00:00", "stage": "questions", "event": "question", "question_id": "Q-4b1629efae5bfe42", "scene_id": "S-27910ca36135c2aa", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:05.192363+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:12.306030+00:00", "stage": "questions", "event": "question", "question_id": "Q-a9d8163dc1af5a7b", "scene_id": "S-8295f8e36e153078", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:13.342468+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:20.372791+00:00", "stage": "questions", "event": "question", "question_id": "Q-29327ae6d17aaa83", "scene_id": "S-b63273c8e6ca30e3", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:21.074667+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:27.144864+00:00", "stage": "questions", "event": "question", "question_id": "Q-5b9873dd588f0063", "scene_id": "S-d47e606cc06d629b", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:27.742739+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:33.625642+00:00", "stage": "questions", "event": "question", "question_id": "Q-73e459819a3e5ee0", "scene_id": "S-e25900aa444ce1b7", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:34.215929+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:40.450251+00:00", "stage": "questions", "event": "question", "question_id": "Q-eb2b075fcf64abcd", "scene_id": "S-569dc0264bf62de7", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:41.042705+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:46.961252+00:00", "stage": "questions", "event": "question", "question_id": "Q-015b6cbc2dc390df", "scene_id": "S-1af100e5e64ea2b1", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:47.566931+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:07:53.895636+00:00", "stage": "questions", "event": "question", "question_id": "Q-00905fbd63b8a0d5", "scene_id": "S-861a340fc70ac389", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:07:54.491799+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:08:01.214763+00:00", "stage": "questions", "event": "question", "question_id": "Q-cbd58310e478271e", "scene_id": "S-b7ad06da643fa1ab", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:08:01.849092+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:08:11.422532+00:00", "stage": "questions", "event": "question", "question_id": "Q-9bf1750d1523ba72", "scene_id": "S-919273a69bfd86b9", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:08:12.029271+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T07:08:18.199004+00:00", "stage": "questions", "event": "question", "question_id": "Q-98227f9566cc1085", "scene_id": "S-fcad2f59920df702", "question_type": "containment", "role": "staircase"}
+{"ts": "2026-12-05T07:08:18.820309+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}

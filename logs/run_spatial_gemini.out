@@ -1,1 +1,2 @@
 RUN-spatial-gemini-1: 200 items x 1 models
+done: {'completed': 190, 'unparseable': 10}, 0 already stored, 0 from cache

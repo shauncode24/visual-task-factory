@@ -148,6 +148,22 @@ def build_dataset_questions(
     return stats
 
 
+def add_question(
+    session: Session, plugin: FamilyPlugin, scene: db.Scene, question_type: str,
+    role: QuestionRole,
+) -> db.Question:
+    """The stored question of one scene, built on first use (the staircase)."""
+    key = question_id(scene.id, question_type)
+    if (stored := session.get(db.Question, key)) is not None:
+        return stored
+    template = plugin.build_question(parse_scene_spec(scene.spec_json), question_type)
+    if template is None:
+        raise ValueError(f"{scene.id}: no unambiguous {question_type} question")
+    _store(session, scene, template.model_copy(update={"role": role}))
+    session.commit()
+    return session.get(db.Question, key)
+
+
 def _types_table(plugin: FamilyPlugin, bases: list[db.Scene]) -> dict[str, tuple[str, ...]]:
     return {b.subtype: plugin.question_types(b.subtype) for b in bases}
 

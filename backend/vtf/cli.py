@@ -22,6 +22,7 @@ from vtf.evaluation.runner import run_evaluation, select_items
 from vtf.groundtruth.engine import fill_ground_truth
 from vtf.plugins import load_plugins
 from vtf.questions.engine import build_dataset_questions
+from vtf.staircase_run import KNOBS, run_staircases
 
 app = typer.Typer(help="Visual Task Factory: generate, verify, ask, grade, explain.",
                   no_args_is_help=True)
@@ -130,6 +131,20 @@ def questions(dataset: str = typer.Option(...), seed: int = typer.Option(42)) ->
         typer.echo(f"questions by role: {dict(roles)}")
 
 
+def _preflight_all(models: list[str]) -> None:
+    problems = []
+    for model in models:
+        try:
+            preflight(model)
+        except (ModelUnavailable, ValueError) as exc:
+            problems.append(f"{model}: {exc}")
+    if problems:
+        typer.echo("Cannot start; fix these first (or pass --models without them):", err=True)
+        for problem in problems:
+            typer.echo(f"  - {problem}", err=True)
+        raise typer.Exit(2)
+
+
 @app.command()
 def evaluate(
     dataset: str = typer.Option(..., help="Dataset id(s), comma-separated"),
@@ -143,17 +158,7 @@ def evaluate(
 ) -> None:
     """Ask every model every question; resumable."""
     chosen = _split(models) or config.MODELS
-    problems = []
-    for model in chosen:
-        try:
-            preflight(model)
-        except (ModelUnavailable, ValueError) as exc:
-            problems.append(f"{model}: {exc}")
-    if problems:
-        typer.echo("Cannot start; fix these first (or pass --models without them):", err=True)
-        for problem in problems:
-            typer.echo(f"  - {problem}", err=True)
-        raise typer.Exit(2)
+    _preflight_all(chosen)
     conds = [Condition(c) for c in _split(conditions)]
     run_id = run or f"RUN-{datetime.now(UTC):%Y%m%d-%H%M%S}"
     with _session() as session:
@@ -174,9 +179,25 @@ def _not_yet(step: str) -> None:
 
 
 @app.command()
-def staircase(models: str = typer.Option(""), knobs: str = typer.Option("")) -> None:
-    """Adaptive staircase per knob and model (E4)."""
-    _not_yet("IMPLEMENTATION_STEPS 8.4")
+def staircase(
+    models: str = typer.Option("", help="Comma-separated; default MODELS from .env"),
+    knobs: str = typer.Option("", help=f"Default: {','.join(KNOBS)}"),
+    trials: int = typer.Option(30, help="Maximum trials per knob and model"),
+    seed: int = typer.Option(42),
+    run: str = typer.Option("RUN-staircase-1", help="Run id to create or resume"),
+) -> None:
+    """Adaptive staircase per knob and model (E4); resumable."""
+    chosen = _split(models) or config.MODELS
+    _preflight_all(chosen)
+    load_plugins()
+    with _session() as session:
+        results = run_staircases(
+            session, run_id=run, models=chosen, knobs=_split(knobs) or list(KNOBS),
+            seed=seed, max_trials=trials, report=typer.echo)
+    expected = len(chosen) * len(_split(knobs) or list(KNOBS))
+    if len(results) < expected:
+        typer.echo(f"{expected - len(results)} staircases unfinished; re-run to resume", err=True)
+        raise typer.Exit(1)
 
 
 @app.command()

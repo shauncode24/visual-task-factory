@@ -245,19 +245,19 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **7.24** Yes/No 50/50 balance test per type per difficulty. *Done when:* green.
 - [x] **7.25** Run `vtf generate --family spatial --n 30` then `vtf questions`. *Done when:* ≈ 150 scenes + extras accepted.
 - [x] **7.26** Eyeball 10 spatial images. *Done when:* no defects.
-- [ ] **7.27** (User, manual) Commit: "spatial plugin".
+- [x] **7.27** (User, manual) Commit: "spatial plugin".
 
 ---
 
 ## PHASE 8 — Remaining eval runs [P0/P1] (Sat midday–afternoon)
 
-- [ ] **8.1** Launch spatial image-condition eval in the background. *Done when:* running.
-- [ ] **8.2** Run text-twin condition on the 80 clean scenes for all models. *Done when:* responses stored.
-- [ ] **8.3** Run controls + unanswerable set for all models. *Done when:* stored.
-- [ ] **8.4** Implement `vtf staircase`: generate each trial on the fly via the plugin (validated + fidelity-checked), ask, grade, store `staircase_trials`. *Done when:* a dry run with a fake model converges.
+- [x] **8.1** Launch spatial image-condition eval in the background. *Done when:* running.
+- [x] **8.2** Run text-twin condition on the 80 clean scenes for all models. *Done when:* responses stored.
+- [x] **8.3** Run controls + unanswerable set for all models. *Done when:* stored.
+- [x] **8.4** Implement `vtf staircase`: generate each trial on the fly via the plugin (validated + fidelity-checked), ask, grade, store `staircase_trials`. *Done when:* a dry run with a fake model converges.
 - [ ] **8.5** Run staircase for `top2_gap_pct`, `category_load`, `containment_margin_px`, `distance_ratio`, 30 trials each, all models. *Done when:* all trials stored. If rate limits bite, cut to 20 trials first.
-- [ ] **8.6** Check API failure rates; re-run only `api_error` items. *Done when:* failure rate < 5% or documented.
-- [ ] **8.7** Sanity check: control pass rate per model. *Done when:* models failing controls are flagged.
+- [x] **8.6** Check API failure rates; re-run only `api_error` items. *Done when:* failure rate < 5% or documented.
+- [x] **8.7** Sanity check: control pass rate per model. *Done when:* models failing controls are flagged.
 
 ---
 

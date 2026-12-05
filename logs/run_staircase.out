@@ -1,0 +1,6 @@
+gemini/gemini-3.1-flash-lite top2_gap_pct: 30 trials, 0 reversals, threshold None
+stopped category_load: gemini/gemini-3.1-flash-lite: { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-li
+ollama/gemma3:4b top2_gap_pct: 30 trials, 7 reversals, threshold 8.833333333333334
+ollama/gemma3:4b category_load: 25 trials, 8 reversals, threshold 10.333333333333334
+ollama/gemma3:4b containment_margin_px: 30 trials, 5 reversals, threshold 32.0
+2 staircases unfinished; re-run to resume

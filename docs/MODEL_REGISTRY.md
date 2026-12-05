@@ -170,3 +170,4 @@ response: 'The square is red.'
 |---|---|---|
 | 2026-12-04 | Initial selection of 4 models; `ollama/gemma3:4b` added to `MODELS` | Spec §7 asks for a small/local model; it has no request quota |
 | 2026-12-05 | `gemini-3.6-flash` replaced by `gemini-3.1-flash-lite`; OpenRouter dropped from `MODELS` | Observed free limits of 20 requests/day (`gemini-3.6-flash`) and 50/day (OpenRouter) cannot cover the dataset |
+| 2026-12-05 | `qwen/qwen3.8-27b` run stopped after 18 answers (10 `api_error`) | Groq free tier limit of 200,000 tokens per day reached (HTTP 429, TPD); about 2,350 tokens per request |
