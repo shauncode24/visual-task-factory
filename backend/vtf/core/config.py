@@ -40,3 +40,4 @@ MODELS: list[str] = _parse_models(MODELS_RAW)
 DATA_DIR: Path = Path(os.getenv("VTF_DATA_DIR", str(ROOT_DIR / "data")))
 RESULTS_DIR: Path = Path(os.getenv("VTF_RESULTS_DIR", str(ROOT_DIR / "results")))
 LOGS_DIR: Path = Path(os.getenv("VTF_LOGS_DIR", str(ROOT_DIR / "logs")))
+DOCS_DIR: Path = ROOT_DIR / "docs"

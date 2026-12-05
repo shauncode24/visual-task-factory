@@ -176,14 +176,18 @@ def run_staircases(
     adapter_factory: Callable[[str], ProviderAdapter] = make_adapter,
     cache=None,
     report: Callable[[str], None] = print,
+    dataset_id: str | None = None,
 ) -> dict[tuple[str, str], StaircaseResult]:
     if unknown := set(knobs) - set(KNOBS):
         raise ValueError(f"unknown or out-of-scope knobs: {sorted(unknown)}")
-    dataset_id = f"staircase-s{seed}"
+    config = {"kind": "staircase", "knobs": knobs}
+    if dataset_id is not None:
+        config["source"] = "pipeline"
+    dataset_id = dataset_id or f"staircase-s{seed}"
     if session.get(db.Dataset, dataset_id) is None:
         session.add(db.Dataset(
             id=dataset_id, name=dataset_id, version=GENERATOR_VERSION, seed=seed,
-            config_json={"kind": "staircase", "knobs": knobs},
+            config_json=config,
             generator_version=GENERATOR_VERSION))
         session.commit()
     results: dict[tuple[str, str], StaircaseResult] = {}

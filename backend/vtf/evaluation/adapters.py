@@ -49,7 +49,8 @@ class RawResult:
 
 def _clean_error(body: str) -> str:
     """Flatten an error body and drop account identifiers."""
-    return re.sub(r'"user_id":\s*"[^"]*"', '"user_id":"<redacted>"', " ".join(body.split()))[:800]
+    text = re.sub(r'"user_id":\s*"[^"]*"', '"user_id":"<redacted>"', " ".join(body.split()))
+    return re.sub(r"org_[A-Za-z0-9]+", "org_<redacted>", text)[:800]
 
 
 def _retry_after(headers: httpx.Headers) -> float | None:

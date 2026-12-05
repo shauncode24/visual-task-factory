@@ -33,3 +33,21 @@ def log_event(stage: str, /, *, logs_dir: Path | None = None, **fields: object) 
     with path.open("a", encoding="utf-8") as handle:
         handle.write(line + "\n")
     return path
+
+
+def recent_events(stage: str, limit: int, *, logs_dir: Path | None = None) -> list[dict]:
+    """The last `limit` events of a stage log, oldest first (unreadable lines skipped)."""
+    path = (logs_dir if logs_dir is not None else config.LOGS_DIR) / f"{stage}.jsonl"
+    if not path.exists():
+        return []
+    with path.open("rb") as handle:
+        handle.seek(0, 2)
+        handle.seek(max(0, handle.tell() - 1024 * limit))
+        lines = handle.read().decode("utf-8", errors="replace").splitlines()[-limit:]
+    events = []
+    for line in lines:
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return events

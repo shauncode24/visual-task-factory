@@ -620,20 +620,36 @@ OpenAPI schema is auto-generated; TypeScript types are generated from it (`opena
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /api/health` | Health |
-| `GET /api/overview` | Totals and headline metrics |
-| `GET /api/datasets`, `GET /api/scenes`, `GET /api/scenes/{id}` | Browse scenes (filters supported) |
-| `GET /api/questions` | Browse questions |
-| `GET/POST /api/eval-runs`, `GET /api/eval-runs/{id}` | List, start, inspect runs |
-| `GET /api/models` | Models |
-| `GET /api/results/accuracy?group_by=…` | Grouped accuracy with CI and n |
-| `GET /api/experiments/factor-effects` | E2 |
-| `GET /api/experiments/decomposition` | E3 |
-| `GET /api/experiments/breakpoints` | E4 |
+| `GET /api/health` | Health (API and database) |
+| `GET /api/overview?run=` | Totals, validation pass rate, API-failure rate |
+| `GET /api/models` | Each configured model: ready, rate-limited, not installed, not downloaded, server down or key missing, with the fix. Keys are never returned |
+| `GET /api/pipeline/options` | Everything the New Run form offers: families, types, difficulties, visual changes, breakpoint knobs, presets, stages |
+| `POST /api/pipeline/estimate` | Images, model calls, rough time and quota warnings for a set of settings; starts nothing |
+| `GET/POST /api/eval-runs` | History; start a pipeline run with filters |
+| `GET /api/eval-runs/{id}` | Settings, stage-by-stage progress, newest images and answers, plain-language problems |
+| `GET /api/eval-runs/{id}/log` | The worker log |
+| `POST /api/eval-runs/{id}/pause`, `resume`, `stop`, `retry-failed` | Control a run |
+| `GET /api/eval-runs/compare?a=&b=` | Two runs side by side |
+| `GET /api/results/summary?run=` | The results page in order, each question with a templated one-sentence answer |
+| `GET /api/results/accuracy?run=&group_by=` | Grouped accuracy with CI and n |
+| `GET /api/experiments/factor-effects`, `decomposition`, `breakpoints`, `controls` | E2, E3, E4 (with every trial), E5 |
+| `GET /api/explore` | Image grid with filters (model, outcome, type, difficulty, visual change, needs review) |
+| `GET /api/items/{question_id}` | One item with its full history: settings and seed, source data, image checks, computed answer, exact prompt, raw replies, grading, changed versions |
+| `GET /api/images/{sha256}.png` | Scene image |
+| `GET /api/datasets`, `GET /api/scenes`, `GET /api/scenes/{id}`, `GET /api/questions` | Browse stored data |
 | `GET /api/failures`, `GET /api/failures/{response_id}` | Failure explorer |
-| `GET /api/audit`, `POST /api/audit` | Audit queue and decisions |
+| `GET /api/audit`, `POST /api/audit` | Review queue and keep / fix / remove decisions |
 | `GET /api/export/{run_id}.csv` / `.json` | Data export |
 | `GET /api/reports/{run_id}.pdf` | ReportLab PDF |
+
+### 9.1 Runs started from the API or CLI
+
+- `vtf pipeline` runs the stages headless: create images, check images, write questions and answers, ask the models (graded as answers arrive), find breakpoints (optional), analyse. The API only starts this command as a separate process.
+- Each run has its own id (`PIPE-…`) and writes to `data/jobs/<id>/`. It never overwrites an earlier run or `results/`.
+- `vtf analyze --run all` leaves `PIPE-` runs and the datasets they created out, so the reported findings do not change when someone starts a new run.
+- Pause and stop end the worker; stored images and answers are kept, so resume continues from there. One run at a time.
+- Filters: families, scene and chart types, question types, difficulty, visual changes, number of scenes, seed, control and unanswerable questions, text-only comparison, breakpoint finder, and which stages to run.
+- The API listens on localhost only. State-changing requests from other web origins are refused.
 
 ---
 
@@ -839,6 +855,7 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 | D27 | The database is Neon Postgres again (supersedes D23); the chart dataset was regenerated there with seed 42 on 5 Dec and the earlier SQLite responses are not used. `questions.params_json` was added by hand to the older Neon table | Neon resolves from the current machine; the SQLite file is not on it |
 | D28 | Spatial plug-in design: shapes the question names have ids starting `t`; `color_similarity` recolours only unnamed shapes (all shapes in counting scenes) and `distractors` never change the answer, so a minimal pair keeps its question; shapes are drawn without anti-aliasing; counting scenes have no occlusion; the containment case follows the scene seed so yes/no balances; the plan is 18 containment and 12 counting groups (150 images) plus 10 controls and 10 unanswerable scenes (170); the text-twin is a JSON list with vertices for polygons | §5.1.4 and §6.3 do not define these; the D24 scope |
 | D29 | Staircase: three knobs (`distance_ratio` is out of scope, D24); `containment_margin_px` trials use only inside and protruding cases, balanced in blocks of four; every model sees the same scene at the same knob, level and trial; an `api_error` is retried up to three times and otherwise stops that model, never counted as wrong | A disjoint pair's gap does not shrink with the knob, so it would stay easy at every level |
+| D30 | The API is extended for the dashboard (§9, §9.1): runs can be started with filters, watched, paused, resumed and stopped, and every item exposes its full history. Runs started this way are kept apart from the reported results | Participant requirement: the whole pipeline can be triggered by hand and is fully visible |
 
 ---
 

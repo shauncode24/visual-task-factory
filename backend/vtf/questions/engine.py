@@ -84,9 +84,13 @@ def _choose(
 
 
 def build_dataset_questions(
-    session: Session, plugin: FamilyPlugin, dataset_id: str, seed: int
+    session: Session, plugin: FamilyPlugin, dataset_id: str, seed: int,
+    *, types: set[str] | None = None,
 ) -> QuestionStats:
-    """Create question rows (with no answer) for every accepted scene of the dataset."""
+    """Create question rows (with no answer) for every accepted scene of the dataset.
+
+    `types` restricts the main questions to the chosen types where a scene allows one.
+    """
     scenes = session.scalars(
         select(db.Scene)
         .where(db.Scene.dataset_id == dataset_id, db.Scene.family == plugin.name)
@@ -99,10 +103,14 @@ def build_dataset_questions(
         (s for s in scenes if s.factor_name is None and s.accepted), key=lambda s: s.group_id
     )
     main = [b for b in bases if b.config_json.get("role", "main") == QuestionRole.MAIN.value]
+    table = _types_table(plugin, main)
+    if types:
+        table = {s: tuple(t for t in allowed if t in types) or allowed
+                 for s, allowed in table.items()}
     wanted = dict(
         zip(
             (b.group_id for b in main),
-            stratified_types([b.subtype for b in main], _types_table(plugin, main), seed),
+            stratified_types([b.subtype for b in main], table, seed),
         )
     )
 
@@ -115,8 +123,7 @@ def build_dataset_questions(
             template = plugin.build_question(spec, SPECIAL_TYPE[role])
         else:
             template = _choose(
-                plugin, spec, wanted[base.group_id], plugin.question_types(base.subtype),
-                stats.by_type,
+                plugin, spec, wanted[base.group_id], table[base.subtype], stats.by_type,
             )
         if template is None:
             stats.skipped_groups.append(base.group_id)

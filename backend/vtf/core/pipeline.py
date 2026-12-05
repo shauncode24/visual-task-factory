@@ -37,6 +37,10 @@ from vtf.core.schemas import (
 from vtf.core.versions import GENERATOR_VERSION, RENDERER_VERSION, library_versions
 
 
+# Runs started through `vtf pipeline` / the API; left out of the reported results.
+PIPELINE_PREFIX = "PIPE-"
+
+
 class SceneRequest(VTFModel):
     """Generation config for one base scene (validated in step 1 of §5.1.6)."""
 

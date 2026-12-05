@@ -31,6 +31,7 @@ from vtf.analysis.stats import (
     wilson_ci,
 )
 from vtf.core import db
+from vtf.core.pipeline import PIPELINE_PREFIX
 from vtf.core.registry import get_plugin
 
 STAIRCASE_ROLE = "staircase"
@@ -187,6 +188,8 @@ def cross_family_table(frame: pd.DataFrame) -> pd.DataFrame:
         if (model, "charts") not in table.index or (model, "spatial") not in table.index:
             continue
         c, s = table.loc[(model, "charts")], table.loc[(model, "spatial")]
+        if not c["n"] or not s["n"]:  # every call failed in one family
+            continue
         low, high = _difference_ci(int(c["k"]), int(c["n"]), int(s["k"]), int(s["n"]))
         rows.append({
             "model": model,
@@ -210,9 +213,16 @@ def difficulty_table(frame: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
-def breakpoint_tables(session: Session) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """E4: replay each stored staircase for its reversals, and fit a logistic curve."""
-    trials = session.scalars(select(db.StaircaseTrial).order_by(
+def breakpoint_tables(
+    session: Session, run_ids: list[str] | None = None
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """E4: replay each stored staircase for its reversals, and fit a logistic curve.
+
+    Without `run_ids`, every staircase except those of pipeline runs.
+    """
+    chosen = (db.StaircaseTrial.eval_run_id.in_(run_ids) if run_ids is not None
+              else db.StaircaseTrial.eval_run_id.not_like(f"{PIPELINE_PREFIX}%"))
+    trials = session.scalars(select(db.StaircaseTrial).where(chosen).order_by(
         db.StaircaseTrial.model_id, db.StaircaseTrial.knob, db.StaircaseTrial.trial_index)).all()
     series: dict[tuple[str, str], list[db.StaircaseTrial]] = {}
     for t in trials:
@@ -268,9 +278,17 @@ def failure_table(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def metrics(session: Session) -> dict:
-    """Step 9.8: generation, validation, call, failure and latency counts."""
-    scenes = session.scalars(select(db.Scene)).all()
+def metrics(
+    session: Session, run_ids: list[str] | None = None, dataset_ids: list[str] | None = None
+) -> dict:
+    """Step 9.8: generation, validation, call, failure and latency counts.
+
+    Without ids, everything except what pipeline runs created.
+    """
+    if dataset_ids is None:
+        dataset_ids = [d.id for d in session.scalars(select(db.Dataset))
+                       if (d.config_json or {}).get("source") != "pipeline"]
+    scenes = session.scalars(select(db.Scene).where(db.Scene.dataset_id.in_(dataset_ids))).all()
     datasets: dict = {}
     for s in scenes:
         d = datasets.setdefault(s.dataset_id, {"generated": 0, "accepted": 0, "rejected": 0,
@@ -282,7 +300,9 @@ def metrics(session: Session) -> dict:
             d["reject_reasons"][(s.reject_reason or "").split(":")[0]] += 1
         d["fidelity_checked"] += s.fidelity_status is not None
         d["fidelity_passed"] += s.fidelity_status == "passed"
-    responses = session.scalars(select(db.Response)).all()
+    chosen = (db.Response.eval_run_id.in_(run_ids) if run_ids is not None
+              else db.Response.eval_run_id.not_like(f"{PIPELINE_PREFIX}%"))
+    responses = session.scalars(select(db.Response).where(chosen)).all()
     models: dict = {}
     for model in sorted({r.model_id for r in responses}):
         rows = [r for r in responses if r.model_id == model]
@@ -304,14 +324,20 @@ def metrics(session: Session) -> dict:
                       "by_decision": Counter(a.decision for a in decisions)}}
 
 
-def analyze(session: Session, run_ids: list[str], out: Path) -> dict[str, int]:
-    """Write every table; returns file name -> rows."""
+def analyze(
+    session: Session, run_ids: list[str], out: Path, *,
+    staircase_runs: list[str] | None = None, dataset_ids: list[str] | None = None,
+) -> dict[str, int]:
+    """Write every table; returns file name -> rows.
+
+    A pipeline run passes its staircase run and datasets to keep its tables its own.
+    """
     frame = load_responses(session, run_ids)
     if frame.empty:
         raise ValueError(f"no responses in runs {run_ids}")
     frame = frame[frame["role"] != STAIRCASE_ROLE]
     write_failures(session, frame)
-    breakpoints, trials = breakpoint_tables(session)
+    breakpoints, trials = breakpoint_tables(session, staircase_runs)
     tables = {
         "accuracy.csv": accuracy_table(frame),
         "factor_effects.csv": factor_table(frame),
@@ -328,7 +354,9 @@ def analyze(session: Session, run_ids: list[str], out: Path) -> dict[str, int]:
     out.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(out / name, index=False)
-    (out / "metrics.json").write_text(json.dumps(metrics(session), indent=2), encoding="utf-8")
+    scoped = None if dataset_ids is None else [*run_ids, *(staircase_runs or [])]
+    (out / "metrics.json").write_text(
+        json.dumps(metrics(session, scoped, dataset_ids), indent=2), encoding="utf-8")
     return {name: len(table) for name, table in tables.items()}
 
 

@@ -7,17 +7,22 @@ from sqlalchemy.orm import Session
 
 from vtf.core import db
 from vtf.core.logging import log_event
+from vtf.core.pipeline import PIPELINE_PREFIX
 from vtf.core.schemas import AuditStatus, QuestionRole, ResponseStatus
 
 MIN_MODELS = 2  # "every model failed" needs at least two models to have answered
 DECISIONS = (AuditStatus.KEEP, AuditStatus.FIX, AuditStatus.REMOVE)
 
 
-def _latest_responses(session: Session) -> dict[tuple[str, str], dict[str, db.Response]]:
+def _latest_responses(
+    session: Session, run_ids: list[str] | None
+) -> dict[tuple[str, str], dict[str, db.Response]]:
     """(question, condition) -> model -> its latest graded response."""
+    chosen = (db.Response.eval_run_id.in_(run_ids) if run_ids is not None
+              else db.Response.eval_run_id.not_like(f"{PIPELINE_PREFIX}%"))
     rows = session.scalars(
         select(db.Response)
-        .where(db.Response.status != ResponseStatus.API_ERROR.value)
+        .where(db.Response.status != ResponseStatus.API_ERROR.value, chosen)
         .order_by(db.Response.attempt_index, db.Response.created_at)
     ).all()
     latest: dict[tuple[str, str], dict[str, db.Response]] = {}
@@ -26,9 +31,12 @@ def _latest_responses(session: Session) -> dict[tuple[str, str], dict[str, db.Re
     return latest
 
 
-def audit_queue(session: Session) -> list[dict]:
-    """Items that every answering model failed, and every control failure."""
-    latest = _latest_responses(session)
+def audit_queue(session: Session, run_ids: list[str] | None = None) -> list[dict]:
+    """Items that every answering model failed, and every control failure.
+
+    Without `run_ids`, every run except pipeline runs.
+    """
+    latest = _latest_responses(session, run_ids)
     ids = {question_id for question_id, _ in latest}
     rows = session.execute(
         select(db.Question, db.Scene)

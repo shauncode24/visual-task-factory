@@ -16,14 +16,16 @@ from vtf.analysis.audit import audit_queue, manual_fixes_markdown, record_decisi
 from vtf.analysis.report import analyze as write_results
 from vtf.analysis.report import export_responses
 from vtf.core import config, db
-from vtf.core.logging import log_event
-from vtf.core.pipeline import generate_group, resolve_image_path
+from vtf.core.pipeline import PIPELINE_PREFIX
 from vtf.core.registry import get_plugin
-from vtf.core.schemas import Condition, parse_scene_spec
-from vtf.core.versions import GENERATOR_VERSION
+from vtf.core.schemas import Condition
 from vtf.evaluation.adapters import ModelUnavailable, preflight
 from vtf.evaluation.runner import run_evaluation, select_items
 from vtf.groundtruth.engine import fill_ground_truth
+from vtf.jobs import store as job_store
+from vtf.jobs.settings import RunSettings
+from vtf.jobs.stages import ensure_dataset, generate_dataset, revalidate
+from vtf.jobs.worker import execute
 from vtf.plugins import load_plugins
 from vtf.questions.engine import build_dataset_questions
 from vtf.staircase_run import KNOBS, run_staircases
@@ -61,59 +63,21 @@ def generate(
     plugin = _plugin(family, out)
     dataset_id = f"{family}-n{n}-s{seed}"
     with _session() as session:
-        if session.get(db.Dataset, dataset_id) is None:
-            session.add(db.Dataset(
-                id=dataset_id, name=f"{family} n={n} seed={seed}", version=GENERATOR_VERSION,
-                seed=seed, config_json={"family": family, "n": n, "seed": seed},
-                generator_version=GENERATOR_VERSION,
-            ))
-            session.commit()
-        done = set(session.scalars(
-            select(db.Scene.group_id).where(db.Scene.dataset_id == dataset_id,
-                                            db.Scene.factor_name.is_(None))
-        ))
-        plan = plugin.dataset_plan(dataset_id, n, seed)
-        for k, group in enumerate(plan, 1):
-            if group.group_id in done:
-                continue
-            rows = generate_group(session, plugin, dataset_id, group)
-            rejected = [r.reject_reason for r in rows if not r.accepted]
-            typer.echo(f"[{k}/{len(plan)}] {group.request.subtype:<11} {group.request.role.value:<12}"
-                       f" {len(rows) - len(rejected)}/{len(rows)} accepted"
-                       + (f"  rejected: {rejected[0][:90]}" if rejected else ""))
-        _summarise(session, dataset_id)
-
-
-def _summarise(session: Session, dataset_id: str) -> None:
-    scenes = session.scalars(select(db.Scene).where(db.Scene.dataset_id == dataset_id)).all()
-    accepted = sum(s.accepted for s in scenes)
-    reasons = Counter(s.reject_reason.split(":")[0] for s in scenes if not s.accepted)
-    typer.echo(f"\nDataset {dataset_id}: {accepted} accepted, {len(scenes) - accepted} rejected "
-               f"{dict(reasons)}")
-    log_event("generate", event="summary", dataset_id=dataset_id, scenes=len(scenes),
-              accepted=accepted, rejected=len(scenes) - accepted,
-              reject_stages=dict(reasons))
+        ensure_dataset(session, dataset_id, name=f"{family} n={n} seed={seed}", seed=seed,
+                       config={"family": family, "n": n, "seed": seed})
+        generate_dataset(session, plugin, dataset_id, plugin.dataset_plan(dataset_id, n, seed),
+                         report=typer.echo)
 
 
 @app.command()
 def validate(dataset: str = typer.Option(...)) -> None:
     """Re-run the fidelity check on every accepted scene (report only)."""
+    load_plugins()
     with _session() as session:
-        scenes = session.scalars(select(db.Scene).where(
-            db.Scene.dataset_id == dataset, db.Scene.accepted.is_(True))).all()
-        failed = []
-        for scene in scenes:
-            plugin = _plugin(scene.family)
-            report = plugin.fidelity_check(parse_scene_spec(scene.spec_json),
-                                           resolve_image_path(scene.image_path))
-            if not report.passed:
-                failed.append(scene.id)
-            log_event("validate", scene_id=scene.id, passed=report.passed)
-        typer.echo(f"{len(scenes) - len(failed)}/{len(scenes)} accepted scenes pass again")
-        log_event("validate", event="summary", dataset_id=dataset, checked=len(scenes),
-                  failed=failed)
-        if failed:
-            raise typer.Exit(1)
+        checked, failed = revalidate(session, dataset)
+    typer.echo(f"{checked - len(failed)}/{checked} accepted scenes pass again")
+    if failed:
+        raise typer.Exit(1)
 
 
 @app.command()
@@ -205,9 +169,11 @@ def staircase(
 
 
 def _runs(session: Session, run: str) -> list[str]:
-    """The named runs, or every stored run for "all"."""
+    """The named runs, or for "all" every stored run except pipeline runs."""
     if run == "all":
-        return list(session.scalars(select(db.EvalRun.id).order_by(db.EvalRun.id)))
+        return list(session.scalars(
+            select(db.EvalRun.id).where(db.EvalRun.id.not_like(f"{PIPELINE_PREFIX}%"))
+            .order_by(db.EvalRun.id)))
     return _split(run)
 
 
@@ -258,6 +224,28 @@ def export(run: str = typer.Option("all"), format: str = typer.Option("csv")) ->
         _not_yet("IMPLEMENTATION_STEPS 13.6")
     with _session() as session:
         typer.echo(export_responses(session, _runs(session, run), format, config.RESULTS_DIR))
+
+
+@app.command()
+def pipeline(
+    job: str = typer.Option("", help="Run (or resume) a stored pipeline run"),
+    settings: Path = typer.Option(None, help="JSON file of settings for a new run"),
+) -> None:
+    """Run the whole pipeline with filters: from a settings file, or a stored run id."""
+    if bool(job) == bool(settings):
+        raise typer.BadParameter("give exactly one of --job or --settings")
+    if settings:
+        chosen = RunSettings.model_validate_json(settings.read_text(encoding="utf-8"))
+        job = job_store.create(chosen)["id"]
+        typer.echo(f"created {job}")
+    else:
+        job_store.clear_control(job)
+    engine = db.make_engine()
+    db.init_db(engine)
+    status = execute(job, session_factory=db.make_session_factory(engine))
+    typer.echo(f"{job}: {status}")
+    if status != "completed":
+        raise typer.Exit(1)
 
 
 if __name__ == "__main__":

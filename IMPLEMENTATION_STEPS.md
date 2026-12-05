@@ -271,7 +271,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
 - [x] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
 - [x] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
-- [ ] **9.10** Export data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
+- [x] **9.10** Export data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
 
 ---
 
@@ -286,26 +286,26 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **10.7** Monotonic-difficulty sanity check (accuracy falls easy → hard). *Done when:* reported, anomalies noted.
 - [x] **10.8** Pick 3–4 headline findings **from the data** (each with number, CI, n). *Done when:* listed.
 - [x] **10.9** Write `docs/FINDINGS.md` (headline findings, per-model strengths/weaknesses, perception vs reasoning, thresholds, hallucination, limitations incl. OCR confound). *Done when:* every number traces to a results file.
-- [ ] **10.10** Export `results/failures.csv`. *Done when:* committed.
+- [x] **10.10** Export `results/failures.csv`. *Done when:* committed.
 
 ---
 
 ## PHASE 11 — FastAPI [P1] (Sat evening, ~1.5 h)
 
-- [ ] **11.1** App skeleton with CORS and `GET /api/health`. *Done when:* returns 200.
-- [ ] **11.2** `GET /api/overview`. *Done when:* returns totals + validation pass rate + API-failure rate.
-- [ ] **11.3** `GET /api/models`. *Done when:* lists models.
-- [ ] **11.4** `GET /api/results/accuracy?group_by=…` with CI and n. *Done when:* matches CLI numbers.
-- [ ] **11.5** `GET /api/experiments/factor-effects`. *Done when:* matches `results/`.
-- [ ] **11.6** `GET /api/experiments/decomposition`. *Done when:* matches.
-- [ ] **11.7** `GET /api/experiments/breakpoints` (incl. trials for the curve). *Done when:* matches.
-- [ ] **11.8** `GET /api/failures` (filters) and `GET /api/failures/{response_id}` (image, question, expected vs actual, text-twin result, siblings). *Done when:* detail returns everything.
-- [ ] **11.9** Static route serving scene images. *Done when:* an image URL loads.
-- [ ] **11.10** [P2] `GET /api/datasets`, `/api/scenes`, `/api/scenes/{id}`, `/api/questions`. *Done when:* filters work.
-- [ ] **11.11** [P2] `GET/POST /api/audit`. *Done when:* a decision can be posted.
-- [ ] **11.12** [P3] `GET/POST /api/eval-runs`, `/api/export/{run}.csv|json`, `/api/reports/{run}.pdf`. *Done when:* downloads work.
-- [ ] **11.13** Generate TS types: `openapi-typescript http://localhost:8000/openapi.json -o frontend/src/api/types.ts`. *Done when:* file generated.
-- [ ] **11.14** API smoke tests (pytest + TestClient). *Done when:* green.
+- [x] **11.1** App skeleton with CORS and `GET /api/health`. *Done when:* returns 200.
+- [x] **11.2** `GET /api/overview`. *Done when:* returns totals + validation pass rate + API-failure rate.
+- [x] **11.3** `GET /api/models`. *Done when:* lists models.
+- [x] **11.4** `GET /api/results/accuracy?group_by=…` with CI and n. *Done when:* matches CLI numbers.
+- [x] **11.5** `GET /api/experiments/factor-effects`. *Done when:* matches `results/`.
+- [x] **11.6** `GET /api/experiments/decomposition`. *Done when:* matches.
+- [x] **11.7** `GET /api/experiments/breakpoints` (incl. trials for the curve). *Done when:* matches.
+- [x] **11.8** `GET /api/failures` (filters) and `GET /api/failures/{response_id}` (image, question, expected vs actual, text-twin result, siblings). *Done when:* detail returns everything.
+- [x] **11.9** Static route serving scene images. *Done when:* an image URL loads.
+- [x] **11.10** [P2] `GET /api/datasets`, `/api/scenes`, `/api/scenes/{id}`, `/api/questions`. *Done when:* filters work.
+- [x] **11.11** [P2] `GET/POST /api/audit`. *Done when:* a decision can be posted.
+- [x] **11.12** [P3] `GET/POST /api/eval-runs`, `/api/export/{run}.csv|json`, `/api/reports/{run}.pdf`. *Done when:* downloads work.
+- [x] **11.13** Generate TS types: `openapi-typescript http://localhost:8000/openapi.json -o frontend/src/api/types.ts`. *Done when:* file generated.
+- [x] **11.14** API smoke tests (pytest + TestClient). *Done when:* green.
 
 ---
 
@@ -341,7 +341,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **13.3** `docker-compose.yml` (postgres + api + web), env from `.env`. *Done when:* `docker-compose up` starts all three.
 - [ ] **13.4** Seed command to load `results/` into the DB on first start. *Done when:* dashboard shows data after fresh compose.
 - [ ] **13.5** Verify SQLite fallback via `DATABASE_URL`. *Done when:* runs without Postgres.
-- [ ] **13.6** [P3] ReportLab PDF report. *Done when:* PDF opens with tables and key charts.
+- [x] **13.6** [P3] ReportLab PDF report. *Done when:* PDF opens with tables and key charts.
 
 ### 13B. Docs
 - [ ] **13.7** `README.md`: what it is, setup steps, run commands, expected run time, how to reproduce from seeds, results summary. *Done when:* a teammate can follow it.

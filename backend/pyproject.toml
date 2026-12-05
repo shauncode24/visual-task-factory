@@ -15,6 +15,7 @@ dependencies = [
     "opencv-python-headless",
     "pydantic>=2",
     "fastapi",
+    "opentelemetry-api>=1.44,<1.46",  # 1.46 breaks FastAPI 0.165 requests
     "uvicorn",
     "httpx",
     "sqlalchemy",

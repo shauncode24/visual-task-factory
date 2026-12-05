@@ -73,6 +73,7 @@ vtf staircase --models a,b,c --knobs top2_gap_pct,category_load,containment_marg
 vtf analyze   --run <id>
 vtf audit     --queue all_fail
 vtf export    --run <id> --format csv|json|pdf
+vtf pipeline  --settings run.json | --job PIPE-<id>   # all stages with filters (spec §9.1)
 uvicorn vtf.api.main:app --reload
 docker-compose up
 ```
