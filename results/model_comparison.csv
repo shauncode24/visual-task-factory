@@ -1,0 +1,5 @@
+family,first,second,n_pairs,k_first,acc_first,k_second,acc_second,difference,ci_low,ci_high,first_only,second_only,p_mcnemar,p_holm
+charts,gemini/gemini-3.1-flash-lite,groq/qwen/qwen3.8-27b,5,5,1.0,5,1.0,0.0,0.0,0.0,0,0,1.0,1.0
+charts,gemini/gemini-3.1-flash-lite,ollama/gemma3:4b,50,40,0.8,19,0.38,0.42000000000000004,0.28,0.56,22,1,5.7220458984375e-06,2.288818359375e-05
+charts,groq/qwen/qwen3.8-27b,ollama/gemma3:4b,5,5,1.0,3,0.6,0.4,0.0,0.8,2,0,0.5,1.0
+spatial,gemini/gemini-3.1-flash-lite,ollama/gemma3:4b,30,24,0.8,14,0.4666666666666667,0.33333333333333337,0.16666666666666666,0.5,10,0,0.001953125,0.005859375

@@ -29,6 +29,8 @@ class FailureResult:
 def runner_up(spec: dict, question_type: str, params: dict) -> list[str]:
     """The categories a near miss would pick: next to the correct rank."""
     kind = params.get("template", question_type)
+    if "series" not in params:  # only chart questions rank categories
+        return []
     values = spec["series"][params["series"]]
     order = sorted(range(len(values)), key=lambda i: -values[i])
     categories = spec["categories"]

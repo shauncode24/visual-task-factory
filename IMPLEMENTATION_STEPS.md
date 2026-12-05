@@ -270,7 +270,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **9.5** Spot-check 50 random accepted scenes for visual defects; log findings. *Done when:* done.
 - [x] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
 - [x] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
-- [ ] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
+- [x] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
 - [ ] **9.9** **FREEZE once all runs are done:** no more generation or evaluation after it. (User, manual) Tag `git tag freeze-1`. *Done when:* tag pushed.
 - [ ] **9.10** Export frozen data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
 
@@ -278,15 +278,15 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ## PHASE 10 — Analysis and findings [P0] (Sat evening)
 
-- [ ] **10.1** `vtf analyze --run <id>`: accuracy tables (E1) with CI, n, chance. *Done when:* table written to `results/`.
-- [ ] **10.2** E2 factor effects with Holm-corrected p. *Done when:* `results/factor_effects.csv`.
-- [ ] **10.3** E3 decomposition per model. *Done when:* `results/decomposition.csv`.
-- [ ] **10.4** E4 thresholds + psychometric fits per knob per model. *Done when:* `results/breakpoints.csv`.
-- [ ] **10.5** E5 control pass rate and hallucination rate. *Done when:* `results/controls.csv`.
-- [ ] **10.6** E7 cross-family gap per model. *Done when:* `results/cross_family.csv`.
-- [ ] **10.7** Monotonic-difficulty sanity check (accuracy falls easy → hard). *Done when:* reported, anomalies noted.
-- [ ] **10.8** Pick 3–4 headline findings **from the data** (each with number, CI, n). *Done when:* listed.
-- [ ] **10.9** Write `docs/FINDINGS.md` (headline findings, per-model strengths/weaknesses, perception vs reasoning, thresholds, hallucination, limitations incl. OCR confound). *Done when:* every number traces to a results file.
+- [x] **10.1** `vtf analyze --run <id>`: accuracy tables (E1) with CI, n, chance. *Done when:* table written to `results/`.
+- [x] **10.2** E2 factor effects with Holm-corrected p. *Done when:* `results/factor_effects.csv`.
+- [x] **10.3** E3 decomposition per model. *Done when:* `results/decomposition.csv`.
+- [x] **10.4** E4 thresholds + psychometric fits per knob per model. *Done when:* `results/breakpoints.csv`.
+- [x] **10.5** E5 control pass rate and hallucination rate. *Done when:* `results/controls.csv`.
+- [x] **10.6** E7 cross-family gap per model. *Done when:* `results/cross_family.csv`.
+- [x] **10.7** Monotonic-difficulty sanity check (accuracy falls easy → hard). *Done when:* reported, anomalies noted.
+- [x] **10.8** Pick 3–4 headline findings **from the data** (each with number, CI, n). *Done when:* listed.
+- [x] **10.9** Write `docs/FINDINGS.md` (headline findings, per-model strengths/weaknesses, perception vs reasoning, thresholds, hallucination, limitations incl. OCR confound). *Done when:* every number traces to a results file.
 - [ ] **10.10** Export `results/failures.csv`. *Done when:* committed.
 
 ---

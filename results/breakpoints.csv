@@ -1,0 +1,7 @@
+model,knob,trials,correct,accuracy,ci_low,ci_high,reversals,threshold,fit_level_at_70pct,easiest_level,hardest_level,status
+gemini/gemini-3.1-flash-lite,category_load,30,30,1.0,0.8864866068260312,0.9999999999999999,0,,,4,20,never failed: beyond the hardest level
+gemini/gemini-3.1-flash-lite,containment_margin_px,30,28,0.9333333333333333,0.7867654163738308,0.9815229762087295,4,4.0,,40,3,weak: fewer than 6 reversals
+gemini/gemini-3.1-flash-lite,top2_gap_pct,30,30,1.0,0.8864866068260312,0.9999999999999999,0,,,50,1,never failed: beyond the hardest level
+ollama/gemma3:4b,category_load,25,19,0.76,0.5657031664457093,0.8850368630659855,8,10.333333333333334,10.81087950636499,4,20,ok
+ollama/gemma3:4b,containment_margin_px,30,18,0.6,0.42320360253322475,0.7540937188319815,5,32.0,,40,3,indistinguishable from chance
+ollama/gemma3:4b,top2_gap_pct,30,25,0.8333333333333334,0.6643564949358398,0.9266345762815145,7,8.833333333333334,6.434337760120346,50,1,ok

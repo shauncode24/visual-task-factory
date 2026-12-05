@@ -1,0 +1,74 @@
+{
+  "datasets": {
+    "charts-n30-s42": {
+      "generated": 210,
+      "accepted": 210,
+      "rejected": 0,
+      "reject_reasons": {},
+      "fidelity_checked": 210,
+      "fidelity_passed": 210
+    },
+    "spatial-n30-s42": {
+      "generated": 170,
+      "accepted": 170,
+      "rejected": 0,
+      "reject_reasons": {},
+      "fidelity_checked": 170,
+      "fidelity_passed": 170
+    },
+    "staircase-s42": {
+      "generated": 155,
+      "accepted": 155,
+      "rejected": 0,
+      "reject_reasons": {},
+      "fidelity_checked": 155,
+      "fidelity_passed": 155
+    }
+  },
+  "models": {
+    "gemini/gemini-3.1-flash-lite": {
+      "stored_calls": 553,
+      "api_errors": 3,
+      "api_failure_rate": 0.0054249547920434,
+      "statuses": {
+        "completed": 550,
+        "api_error": 3
+      },
+      "latency_ms_median": 2409.5,
+      "latency_ms_p95": 9540.25,
+      "input_tokens": 590965,
+      "output_tokens": 3728
+    },
+    "groq/qwen/qwen3.8-27b": {
+      "stored_calls": 28,
+      "api_errors": 10,
+      "api_failure_rate": 0.35714285714285715,
+      "statuses": {
+        "completed": 18,
+        "api_error": 10
+      },
+      "latency_ms_median": 677.5,
+      "latency_ms_p95": 1935.5999999999967,
+      "input_tokens": 34703,
+      "output_tokens": 153
+    },
+    "ollama/gemma3:4b": {
+      "stored_calls": 545,
+      "api_errors": 0,
+      "api_failure_rate": 0.0,
+      "statuses": {
+        "completed": 545
+      },
+      "latency_ms_median": 2804.0,
+      "latency_ms_p95": 10030.599999999962,
+      "input_tokens": 215624,
+      "output_tokens": 5532
+    }
+  },
+  "audit": {
+    "decisions": 68,
+    "by_decision": {
+      "keep": 68
+    }
+  }
+}

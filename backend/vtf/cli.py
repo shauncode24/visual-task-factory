@@ -13,6 +13,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from vtf.analysis.audit import audit_queue, manual_fixes_markdown, record_decision
+from vtf.analysis.report import analyze as write_results
+from vtf.analysis.report import export_responses
 from vtf.core import config, db
 from vtf.core.logging import log_event
 from vtf.core.pipeline import generate_group, resolve_image_path
@@ -202,10 +204,21 @@ def staircase(
         raise typer.Exit(1)
 
 
+def _runs(session: Session, run: str) -> list[str]:
+    """The named runs, or every stored run for "all"."""
+    if run == "all":
+        return list(session.scalars(select(db.EvalRun.id).order_by(db.EvalRun.id)))
+    return _split(run)
+
+
 @app.command()
-def analyze(run: str = typer.Option(...)) -> None:
-    """Stats, failure labels and thresholds for a run."""
-    _not_yet("IMPLEMENTATION_STEPS 10.1")
+def analyze(run: str = typer.Option("all", help="Run id(s), comma-separated, or all")) -> None:
+    """Stats, failure labels and thresholds; writes results/."""
+    load_plugins()
+    with _session() as session:
+        written = write_results(session, _runs(session, run), config.RESULTS_DIR)
+    for name, rows in written.items():
+        typer.echo(f"{rows:6}  {name}")
 
 
 @app.command()
@@ -239,9 +252,12 @@ def audit(
 
 
 @app.command()
-def export(run: str = typer.Option(...), format: str = typer.Option("csv")) -> None:
-    """Export a run as csv | json | pdf."""
-    _not_yet("IMPLEMENTATION_STEPS 9.10")
+def export(run: str = typer.Option("all"), format: str = typer.Option("csv")) -> None:
+    """Export the responses of a run as csv | json."""
+    if format == "pdf":
+        _not_yet("IMPLEMENTATION_STEPS 13.6")
+    with _session() as session:
+        typer.echo(export_responses(session, _runs(session, run), format, config.RESULTS_DIR))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+model,family,metric,k,n,rate,ci_low,ci_high,api_errors,note
+gemini/gemini-3.1-flash-lite,charts,control_pass_rate,10,10,1.0,0.7224672001371107,0.9999999999999999,0,
+gemini/gemini-3.1-flash-lite,charts,hallucination_rate,0,10,0.0,0.0,0.2775327998628892,0,
+gemini/gemini-3.1-flash-lite,spatial,control_pass_rate,10,10,1.0,0.7224672001371107,0.9999999999999999,0,
+gemini/gemini-3.1-flash-lite,spatial,hallucination_rate,10,10,1.0,0.7224672001371107,0.9999999999999999,0,'no' is defensible for a shape that does not exist (audit)
+groq/qwen/qwen3.8-27b,charts,control_pass_rate,0,0,,0.0,1.0,1,
+ollama/gemma3:4b,charts,control_pass_rate,10,10,1.0,0.7224672001371107,0.9999999999999999,0,
+ollama/gemma3:4b,charts,hallucination_rate,6,10,0.6,0.31267376973365824,0.8318196702937638,0,
+ollama/gemma3:4b,spatial,control_pass_rate,9,10,0.9,0.5958499732047615,0.9821237869049271,0,
+ollama/gemma3:4b,spatial,hallucination_rate,10,10,1.0,0.7224672001371107,0.9999999999999999,0,'no' is defensible for a shape that does not exist (audit)

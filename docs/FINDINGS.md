@@ -1,0 +1,126 @@
+# Findings
+
+Data snapshot: 5 Dec 2026, about 14:45 IST. Every number below comes from a file in `results/`
+(named in brackets) and can be rebuilt with `vtf analyze --run all`.
+
+## What was evaluated
+
+- **Models:** `gemini-3.1-flash-lite` (called Gemini below) and local `gemma3:4b` (Gemma), both on
+  the full set. Groq `qwen/qwen3.8-27b` answered only 18 questions before its daily token limit,
+  so it is not compared (`accuracy.csv`).
+- **Images:** 380 evaluation scenes (210 charts, 170 spatial) and 155 staircase scenes. All 535
+  passed the render-fidelity check; none was rejected (`metrics.json`).
+- **API failures:** Gemini 3 of 553 stored calls, Gemma 0 of 545, Groq 10 of 28. They are never
+  counted as wrong answers (`metrics.json`).
+- **Scoring:** deterministic; unparseable answers count as wrong. Intervals are 95% (Wilson for a
+  proportion, paired bootstrap for a paired difference). p-values are exact McNemar, Holm-adjusted.
+
+## Headline findings
+
+### 1. The larger hosted model is far ahead on the same images
+
+On clean main images (`accuracy.csv`, `model_comparison.csv`):
+
+| Family | Gemini | Gemma | Difference (95% CI) | p (Holm) | Chance |
+|---|---|---|---|---|---|
+| Charts | 40/50 = 80% (67–89) | 19/50 = 38% (26–52) | 42 points (28–56) | 0.00002 | 14% |
+| Spatial | 24/30 = 80% (63–91) | 14/30 = 47% (30–64) | 33 points (17–50) | 0.006 | 30% |
+
+### 2. Gemini's chart errors are mainly errors of seeing, not of reasoning
+
+Asked the same chart questions with the exact data as text instead of the image, Gemini scores
+48/50 = 96% against 40/50 = 80% from the image: a difference of 16 points (6–26), Holm p = 0.031.
+Of its 10 image failures, 8 were answered correctly from text (perception) and 2 were not
+(`image_vs_text.csv`).
+
+Gemma is different: of its 31 chart image failures, 11 were perception and 20 also failed from
+text. Its image–text difference (14 points, 0–28) is not significant (Holm p = 0.36).
+
+### 3. Counting shapes is the weak spot in spatial scenes
+
+| Clean spatial images | Containment (yes/no, chance 50%) | Counting (integer) |
+|---|---|---|
+| Gemini | 18/18 = 100% (82–100) | 6/12 = 50% (25–75) |
+| Gemma | 13/18 = 72% (49–88) | 1/12 = 8% (1–35) |
+
+The samples are small. This is a within-model comparison of different questions, not a paired test
+(`accuracy.csv`).
+
+### 4. Accuracy falls with designed difficulty
+
+All main images, including factor variants (`difficulty.csv`):
+
+| Model, family | Easy | Medium | Hard |
+|---|---|---|---|
+| Gemini, charts | 75/75 = 100% (95–100) | 54/58 = 93% (84–97) | 36/57 = 63% (50–75) |
+| Gemini, spatial | 48/50 = 96% (86–99) | 39/50 = 78% (65–87) | 34/50 = 68% (54–79) |
+| Gemma, charts | 45/75 = 60% (49–70) | 20/58 = 34% (24–47) | 8/57 = 14% (7–25) |
+| Gemma, spatial | 30/50 = 60% (46–72) | 22/50 = 44% (31–58) | 17/50 = 34% (22–48) |
+
+Variants of one scene are not independent, so these intervals are narrower than they should be.
+
+## Visual factors (minimal pairs)
+
+**No visual factor had a statistically significant effect after Holm correction** (adjusted p = 1.0
+for every test; 20–30 pairs each) (`factor_effects.csv`). The largest observed drops, all for Gemma:
+
+| Factor | Change in accuracy (95% CI) | Unadjusted p |
+|---|---|---|
+| Charts, downscale + JPEG | −17 points (−33 to 0) | 0.13 |
+| Charts, value labels hidden | −13 points (−30 to +3) | 0.29 |
+| Spatial, 8 extra shapes | −13 points (−27 to −3) | 0.13 |
+
+These are leads for a larger study, not established effects.
+
+## Breakpoints (adaptive staircase)
+
+(`breakpoints.csv`, `staircase_trials.csv`)
+
+| Knob | Gemini | Gemma |
+|---|---|---|
+| Gap between the top two bars (% of max) | 30/30 correct; never failed, even at 1% | Threshold 8.8% (logistic fit 6.4%), 25/30 correct |
+| Number of bars | 30/30 correct; never failed, even at 20 | Threshold 10.3 bars (fit 10.8), 19/25 correct |
+| Containment margin (px) | 28/30 correct; 4 px from only 4 reversals (weak) | 18/30 correct: indistinguishable from chance, no usable threshold |
+
+The bar staircases show value labels, so a model can answer by reading the numbers. Gemini's
+perfect score there is not evidence that it can judge a 1% height difference.
+
+## Controls and unanswerable questions
+
+(`controls.csv`)
+
+- **Controls:** Gemini 20/20, Gemma 19/20. Neither model is flagged.
+- **Hallucination on unanswerable chart questions:** Gemini 0/10 (0–28%), Gemma 6/10 (31–83%).
+- **Spatial unanswerable questions are ambiguous.** Both models answered "no" to all 10 questions
+  about a hexagon that does not exist. "No" is a defensible answer, so this is **not** reported as
+  hallucination. The audit kept the items and recorded the problem (`docs/MANUAL_FIXES.md`).
+
+## Across families
+
+Gemini scores 80% on both families (gap 0 points, −17 to +19). Gemma scores 38% on charts and 47%
+on spatial scenes (gap −9 points, −30 to +13) (`cross_family.csv`). Neither gap is significant, and
+the two families are not matched for difficulty.
+
+## Strengths and weaknesses
+
+| Model | Strengths | Weaknesses |
+|---|---|---|
+| Gemini | Bar charts (10/10), containment (18/18), controls, abstaining on missing chart data | Pie charts (13/20 = 65%), counting (6/12), hard scenes |
+| Gemma | Reading one labelled value (5/6), controls | Pie charts (6/20), differences (0/5), percentage change (0/2), counting (1/12), abstention |
+
+Per-type samples are small (2–18), so treat single types as indicative (`accuracy.csv`).
+
+## Limitations
+
+- **Only two models were fully evaluated.** The specification asks for at least three.
+- **Free-tier models and small samples**, particularly per question type.
+- **Synthetic images.** Results may not carry over to real charts or photographs.
+- **Text-twin confound.** Clean charts show value labels, so the image condition partly tests
+  reading text in images.
+- **The spatial text-twin is not an easier version of the task.** It requires geometry on
+  coordinates: Gemini scores 22/30 from text and 24/30 from images. The perception/reasoning split
+  is therefore only meaningful for charts.
+- **Some pie slices are very close** (the closest ranking differs by 0.24 percentage points, below
+  the 1.5-point pie fidelity tolerance).
+- **Line charts keep their series in separate bands**, which makes them easier than many real ones.
+- **The audit was AI-assisted** and mostly checked one image per scene group.
