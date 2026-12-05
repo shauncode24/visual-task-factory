@@ -9,19 +9,15 @@ const ITEMS = [
 
 export default function NavBar() {
   return (
-    <header className="border-b border-border bg-surface">
-      <div className="mx-auto flex max-w-6xl items-center gap-10 px-6 py-4">
-        <span className="text-lg font-semibold">Visual Task Factory</span>
-        <nav className="flex gap-6">
-          {ITEMS.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.end}
-              className={({ isActive }) =>
-                `pb-1 text-sm font-medium ${isActive ? "border-b-2 border-accent text-ink" : "text-muted hover:text-ink"}`}>
-              {i.label}
-            </NavLink>
-          ))}
-        </nav>
-      </div>
+    <header className="nav">
+      <span className="nav-brand">Visual Task Factory</span>
+      <nav className="nav-tabs">
+        {ITEMS.map((i) => (
+          <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}>
+            {i.label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }

@@ -209,3 +209,29 @@
 {"ts": "2026-12-04T21:07:13.833649+00:00", "stage": "validate", "scene_id": "S-4ed017560be5d9c3", "passed": true}
 {"ts": "2026-12-04T21:07:15.374403+00:00", "stage": "validate", "scene_id": "S-68978a2c77e1fca2", "passed": true}
 {"ts": "2026-12-04T21:07:15.395411+00:00", "stage": "validate", "event": "summary", "dataset_id": "charts-n30-s42", "checked": 210, "failed": []}
+{"ts": "2026-12-05T13:50:07.059379+00:00", "stage": "validate", "scene_id": "S-d51c9af1b1a93cb1", "passed": true}
+{"ts": "2026-12-05T13:50:07.273099+00:00", "stage": "validate", "scene_id": "S-007b4bca6a02b950", "passed": true}
+{"ts": "2026-12-05T13:50:07.485693+00:00", "stage": "validate", "scene_id": "S-81bc43694ff87f7b", "passed": true}
+{"ts": "2026-12-05T13:50:07.698507+00:00", "stage": "validate", "scene_id": "S-618fdbc6fad7a1b5", "passed": true}
+{"ts": "2026-12-05T13:50:08.066762+00:00", "stage": "validate", "scene_id": "S-2025ffd68d90a0a6", "passed": true}
+{"ts": "2026-12-05T13:50:08.480772+00:00", "stage": "validate", "scene_id": "S-8d5558ec41f25218", "passed": true}
+{"ts": "2026-12-05T13:50:08.794547+00:00", "stage": "validate", "scene_id": "S-d4117a797d6d187b", "passed": true}
+{"ts": "2026-12-05T13:50:09.176608+00:00", "stage": "validate", "scene_id": "S-8a5a2bbee0e24eb4", "passed": true}
+{"ts": "2026-12-05T13:50:09.566614+00:00", "stage": "validate", "scene_id": "S-b6f5a5640c2682ab", "passed": true}
+{"ts": "2026-12-05T13:50:09.966843+00:00", "stage": "validate", "scene_id": "S-0657b43dccaf87e0", "passed": true}
+{"ts": "2026-12-05T13:50:10.140232+00:00", "stage": "validate", "scene_id": "S-911ecc07fd365e35", "passed": true}
+{"ts": "2026-12-05T13:50:10.531991+00:00", "stage": "validate", "scene_id": "S-d5f367afc4e70eab", "passed": true}
+{"ts": "2026-12-05T13:50:10.721990+00:00", "stage": "validate", "scene_id": "S-342c8012dfdefe33", "passed": true}
+{"ts": "2026-12-05T13:50:10.988793+00:00", "stage": "validate", "scene_id": "S-e6da0d294a192ad8", "passed": true}
+{"ts": "2026-12-05T13:50:10.997603+00:00", "stage": "validate", "event": "summary", "dataset_id": "charts-n6-s42-f3d5c66", "checked": 14, "failed": []}
+{"ts": "2026-12-05T15:23:45.869950+00:00", "stage": "validate", "scene_id": "S-ec99390e505600e7", "passed": true}
+{"ts": "2026-12-05T15:23:46.131183+00:00", "stage": "validate", "scene_id": "S-931a6952e500d616", "passed": true}
+{"ts": "2026-12-05T15:23:46.431179+00:00", "stage": "validate", "scene_id": "S-7327c5f932b15126", "passed": true}
+{"ts": "2026-12-05T15:23:46.737210+00:00", "stage": "validate", "scene_id": "S-f07d5e691fa559a2", "passed": true}
+{"ts": "2026-12-05T15:23:46.994789+00:00", "stage": "validate", "scene_id": "S-311ea62c06eedf2e", "passed": true}
+{"ts": "2026-12-05T15:23:47.290475+00:00", "stage": "validate", "scene_id": "S-1c75ecbbad654852", "passed": true}
+{"ts": "2026-12-05T15:23:47.532829+00:00", "stage": "validate", "scene_id": "S-7a23173ae889302a", "passed": true}
+{"ts": "2026-12-05T15:23:47.777541+00:00", "stage": "validate", "scene_id": "S-0ffc7b353b7c01e2", "passed": true}
+{"ts": "2026-12-05T15:23:48.037730+00:00", "stage": "validate", "scene_id": "S-f17e45cb434d633f", "passed": true}
+{"ts": "2026-12-05T15:23:48.318856+00:00", "stage": "validate", "scene_id": "S-ff433ea0ed8f02f8", "passed": true}
+{"ts": "2026-12-05T15:23:48.329889+00:00", "stage": "validate", "event": "summary", "dataset_id": "spatial-n6-s367183-f3d5c66", "checked": 10, "failed": []}

@@ -1,16 +1,12 @@
-import Badge from "../ui/Badge";
-import ModelDot from "../ui/ModelDot";
+import Outcome from "../ui/Outcome";
+import { outcomeOf } from "../../lib/outcome";
 
-export default function AnswerMarks({ answers }) {
+/** One mark per model, in the same order everywhere. */
+export default function AnswerMarks({ answers, models }) {
+  const order = models ?? answers.map((a) => a.model);
   return (
-    <ul className="space-y-1 text-xs">
-      {answers.map((a) => (
-        <li key={a.model} className="flex items-center justify-between gap-2">
-          <ModelDot model={a.model} label={a.model_label} />
-          {a.status === "api_error" ? <Badge tone="warn">Failed call</Badge>
-            : <Badge tone={a.correct ? "good" : "bad"}>{a.correct ? "Right" : "Wrong"}</Badge>}
-        </li>
-      ))}
-    </ul>
+    <div className="marks">
+      {order.map((m) => <Outcome key={m} kind={outcomeOf(answers.find((a) => a.model === m))} />)}
+    </div>
   );
 }

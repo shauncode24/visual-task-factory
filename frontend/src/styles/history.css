@@ -1,0 +1,13 @@
+.hist-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; align-items: start; }
+.hist th, .hist td { padding: 14px 18px; vertical-align: middle; }
+.hist thead th { border-bottom: 1px solid var(--line); }
+.hist tbody tr { cursor: pointer; }
+.hist tbody tr + tr td { border-top: 1px solid var(--line-soft); }
+.hist tbody tr.sel td { background: #edf1ef; }
+.hist .name { display: flex; align-items: center; gap: 10px; }
+.counts { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.counts span { display: inline-flex; align-items: center; gap: 6px; }
+.detail { padding: 18px; display: grid; gap: 14px; }
+.detail label { color: var(--muted); display: block; margin-bottom: 8px; }
+.detail .btn-group { display: inline-flex; }
+.cmp td, .cmp th { padding: 10px 18px; }

@@ -1,0 +1,20 @@
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 18px; }
+.filter-row .select { width: auto; padding: 11px 38px 11px 14px; }
+.filter-row .spacer { flex: 1; }
+.filter-more { border-top: 1px solid var(--line); }
+.filter-more-grid { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 18px 18px; }
+.icards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 18px; }
+.icard { display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.icard:hover { border-color: #1d1d1b; }
+.icard-img { aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.icard-img img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.icard-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 16px 16px; border-top: 1px solid var(--line-soft); min-height: 56px; }
+.icard-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.marks { display: flex; gap: 8px; align-items: center; padding-top: 2px; }
+.explore-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 18px; border-top: 1px solid var(--line); }
+.explore-foot .right { display: flex; align-items: center; gap: 18px; color: var(--muted); }
+.etable { padding: 6px 18px 18px; }
+.etable td, .etable th { padding: 12px 10px 12px 0; vertical-align: top; }
+.etable tr + tr td { border-top: 1px solid var(--line-soft); }
+.etable img { width: 96px; display: block; }
+.reject { color: var(--bad); font-size: 13px; padding: 0 16px 16px; }

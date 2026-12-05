@@ -1,9 +1,12 @@
 import ImageCard from "./ImageCard";
 
-export default function ImageGrid({ items, run }) {
+export default function ImageGrid({ items, run, models, offset, total }) {
+  const ids = items.map((c) => c.question_id);
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {items.map((c) => <ImageCard key={c.scene_id} card={c} run={run} />)}
+    <div className="icards">
+      {items.map((c, i) => (
+        <ImageCard key={c.scene_id} card={c} run={run} models={models} nav={{ ids, index: i, offset, total }} />
+      ))}
     </div>
   );
 }

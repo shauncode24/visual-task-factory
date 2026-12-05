@@ -1,21 +1,36 @@
 import Button from "./Button";
 
-export const Loading = ({ text = "Loading..." }) =>
-  <p className="py-10 text-center text-muted">{text}</p>;
+export function Loading({ text = "Loading results" }) {
+  return (
+    <div className="loading">
+      <div className="skeleton">{[56, 34, 78, 22].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}</div>
+      <div className="progress"><i /></div>
+      <p className="muted">{text}</p>
+    </div>
+  );
+}
 
-export const Empty = ({ text }) =>
-  <p className="rounded-lg border border-dashed border-border py-10 text-center text-muted">{text}</p>;
+export function Empty({ title, text, action }) {
+  return (
+    <div className="empty">
+      <h3>{title}</h3>
+      <p className="muted">{text}</p>
+      {action}
+    </div>
+  );
+}
 
-export const ErrorBox = ({ message, onRetry }) => (
-  <div className="rounded-lg border border-bad/40 bg-bad/5 p-4 text-sm">
-    <p className="text-bad">{message}</p>
-    {onRetry && <Button className="mt-3" onClick={onRetry}>Try again</Button>}
-  </div>
-);
+export function ErrorBox({ message, onRetry }) {
+  return (
+    <div className="errorbox">
+      <p>{message}</p>
+      {onRetry && <Button onClick={onRetry}>Try again</Button>}
+    </div>
+  );
+}
 
-/** Loading and error handling in one place; renders `children` when data is ready. */
-export function Async({ q, children }) {
-  if (q.isLoading) return <Loading />;
+export function Async({ q, children, loading }) {
+  if (q.isLoading) return <Loading text={loading} />;
   if (q.isError) return <ErrorBox message={q.error.message} onRetry={() => q.refetch()} />;
   return <>{children(q.data)}</>;
 }

@@ -1,23 +1,24 @@
 import { Link } from "react-router-dom";
-import Badge from "../ui/Badge";
+import Tag from "../ui/Tag";
 import AnswerMarks from "./AnswerMarks";
+import { cap } from "../../lib/labels";
 
-export default function ImageCard({ card, run }) {
+export default function ImageCard({ card, run, models, nav }) {
+  const title = `${card.subtype_label} · ${cap(card.difficulty)}${card.factor !== "clean" ? ` · ${card.factor_label}` : ""}`;
   const body = (
-    <div className="h-full rounded-lg border border-border bg-surface p-3 hover:border-accent">
-      {card.image_url && <img src={card.image_url} alt={card.subtype_label} loading="lazy" className="w-full rounded" />}
-      <div className="mt-3 flex flex-wrap gap-1">
-        <Badge>{card.subtype_label}</Badge>
-        <Badge>{card.difficulty}</Badge>
-        {card.factor !== "clean" && <Badge tone="warn">{card.factor_label}</Badge>}
-        {card.needs_review && <Badge tone="bad">needs review</Badge>}
+    <>
+      <div className="icard-img">{card.image_url && <img src={card.image_url} alt={title} loading="lazy" />}</div>
+      <div className="icard-foot">
+        <div className="icard-title">
+          <span>{title}</span>
+          {card.needs_review && <Tag tone="ink">Needs review</Tag>}
+        </div>
+        {!card.rejected && <AnswerMarks answers={card.answers} models={models} />}
       </div>
-      {card.rejected ? <p className="mt-2 text-xs text-bad">{card.reject_reason}</p> : (<>
-        <p className="mt-2 text-sm">{card.question}</p>
-        <p className="mt-1 text-xs text-muted">Correct: {String(card.expected)}</p>
-        <div className="mt-3"><AnswerMarks answers={card.answers} /></div>
-      </>)}
-    </div>
+      {card.rejected && <p className="reject">{card.reject_reason}</p>}
+    </>
   );
-  return card.question_id ? <Link to={`/item/${card.question_id}?run=${run}`}>{body}</Link> : body;
+  return card.question_id
+    ? <Link className="icard" to={{ pathname: `/item/${card.question_id}`, search: `?run=${run}` }} state={nav}>{body}</Link>
+    : <div className="icard">{body}</div>;
 }

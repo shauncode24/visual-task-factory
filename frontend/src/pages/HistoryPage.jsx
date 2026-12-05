@@ -1,20 +1,35 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useRuns } from "../api/hooks";
 import { Async, Empty } from "../components/ui/States";
-import PageHeader from "../components/ui/PageHeader";
-import RunRow from "../components/history/RunRow";
-import ComparePanel from "../components/history/ComparePanel";
+import Card from "../components/ui/Card";
+import PageHeader from "../components/layout/PageHeader";
+import RunsTable from "../components/history/RunsTable";
+import RunDetail from "../components/history/RunDetail";
 
 export default function HistoryPage() {
   const q = useRuns();
+  const [sel, setSel] = useState(null);
   return (
     <>
-      <PageHeader title="History" lead="Every run is saved and never overwrites an earlier one." />
-      <Async q={q}>{(runs) => runs.length === 0 ? <Empty text="No runs yet. Start one from New Run." /> : (
-        <div className="space-y-8">
-          <div className="space-y-3">{runs.map((r) => <RunRow key={r.id} run={r} />)}</div>
-          <ComparePanel runs={runs} />
-        </div>
-      )}</Async>
+      <PageHeader title="History" />
+      <Async q={q}>{(runs) => {
+        if (!runs.length) {
+          return (
+            <Card>
+              <Empty title="No runs" text="Runs appear here after the first Start."
+                action={<Link className="btn btn-primary" to="/">New Run</Link>} />
+            </Card>
+          );
+        }
+        const current = runs.find((r) => r.id === sel) ?? runs[0];
+        return (
+          <div className="hist-grid">
+            <Card title="Runs" flush><RunsTable runs={runs} selected={current.id} onSelect={setSel} /></Card>
+            <RunDetail run={current} runs={runs} />
+          </div>
+        );
+      }}</Async>
     </>
   );
 }

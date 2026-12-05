@@ -1,0 +1,17 @@
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --line: #d9d6ce;
+  --line-soft: #e9e7e1;
+  --ink: #161614;
+  --muted: #5f5d57;
+  --faint: #8d8a82;
+  --accent: #0e5f5a;
+  --bad: #b53a1b;
+  --odd: #6b3fa0;
+  --m-gemini: #0072b2;
+  --m-gemma: #e69f00;
+  --m-groq: #cc79a7;
+  --m-other: #78788c;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

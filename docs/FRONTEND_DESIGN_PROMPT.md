@@ -1,81 +1,126 @@
-Create a **UI design** for **Visual Task Factory (VTF)**. If you have already designed it, **simplify that design**: it is too complicated and repetitive. Deliver screen mockups with the sample content below hard-coded; you do not need to write a backend or working logic. The product will have a real Python backend, so every control and number must stand for something it does.
+Design the frontend of **Visual Task Factory (VTF)**.  Deliver screen mockups with the sample data below hard-coded. No backend is needed, but the product has a real Python backend, so every number and control must stand for something listed here. Invent no features and no figures.
 
-## What the product does
+It should feel like a precise evaluation tool: clear and orderly, sitting between a friendly sign-up form and a dense monitoring console, and neither of those.
 
-VTF creates charts and shape scenes with known correct answers, asks AI vision models questions about them, checks the answers, and explains why the models fail.
+## The product
 
-## Design goals, in order
+VTF generates charts and shape scenes with known correct answers, asks free vision AI models questions about them, grades the answers with fixed code, and finds out why and where the models fail.
 
-1. **One clear flow:** Set up → Run → Results → Inspect. A first-time user always knows where they are, what this screen is for and what to do next.
-2. **Easy to understand:** plain English, no jargon in headings. Technical terms appear only in tooltips or "Details".
-3. **Fully transparent:** any number or image can be opened to see exactly how it was produced.
-4. **No repetition:** each piece of information has exactly one home. Link to it instead of showing it again.
+## Look
 
-## Simplicity rules
+- Light theme: off-white background, white panels, flat, with firm visible borders.
+- **Slightly rounded corners** (about 4 px), the same on panels, buttons, inputs and tags. No pill shapes or large radii. No shadows, gradients, glows or emoji.
+- Near-black text, grey secondary text, one dark teal accent for the main action and progress.
+- A compact screen title, with no explanatory line under it.
+- Panel headings are short noun labels with a ruled header, numbered where there is an order: "Test scope", "Models", "Run size", not questions to the user.
+- Moderately compact: clear breathing room, but no oversized buttons, headings or empty areas.
+- Choices are joined segmented controls; the selected segment is filled near-black.
+- Lists and results are aligned tables divided by hairlines. Numbers use aligned, equal-width digits.
+- Each model has a small square in its own colour-blind-safe colour.
+- Body text stays comfortably readable; nothing tiny.
 
-- Only four navigation items: **New Run, Results, Explore, History**.
-- One main action per screen.
-- At most three or four things competing for attention on a screen; the rest is collapsed under "Details" or "Advanced".
-- One detail view for any item, reused everywhere.
-- Each chart answers one question, written as its title, with a one-sentence answer under it.
-- No separate pages for datasets, questions, failures or audit. They are filters and actions inside Explore.
-- No pipeline diagrams, metric-card walls or summaries repeated across screens.
+## Restraint
+
+- **If in doubt, leave it out or collapse it.**
+- At most **three or four panels** visible on a screen, and one main action. Two columns are allowed where they belong together.
+- One question per view. Switch views in place; never stack them into one long page.
+- No dark dashboard, wall of tiles, strip of counters or code-like abbreviations.
+- No chatty or conversational wording.
+- Each fact appears in one place only.
+- Detail (intervals aside) opens on demand: "Advanced", "Details" or a click through to the items.
+
+## Behaviour
+
+- The page never keeps growing. Long things (images, answers, runs, logs) are paged or scroll inside a panel of fixed height. New live results replace old ones.
+- A result is understood at a glance from a figure or chart, not from sentences narrating it.
+- Outcomes are shown as signs, never written as "right" or "wrong": correct, incorrect, unreadable or refused, call failed (never counted as incorrect), waiting. Signs differ in shape as well as colour. Show a short key beside them.
+- Anything clickable opens the items behind it.
 
 ## Screens
 
+Navigation, four items only: **New Run, Results, Explore, History**.
+
 ### 1. New Run
-A short three-step form with a progress indicator:
-1. **What to test:** charts, shape scenes or both
-2. **Which models:** each marked ready, rate-limited or not installed
-3. **How much:** "Quick check" or "Full test", then Start
 
-**Advanced** (collapsed): chart and scene types, question types, difficulty, visual changes (truncated axis, gridlines off, hidden value labels, similar colours, blur/JPEG, extra shapes, noise), number of scenes, random seed, text-only comparison, breakpoint finder, run a single stage.
+1. **Test scope:** charts, shape scenes or both.
+2. **Models:** one row each with its state: ready, rate-limited, not installed, not downloaded, server down or key missing. A model that cannot be used shows the exact fix.
+3. **Run size:** Quick check or Full test, with an estimate of images, model calls and minutes, plus a quota warning if needed.
 
-A single line shows images, model calls and estimated time.
+**Advanced** (collapsed): chart and scene types, question types, difficulty, visual changes, number of scenes (3–60), random seed, control and unanswerable questions, text-only comparison, breakpoint finder (knobs, 8–30 trials), which stages to run, run name. Then **Start**, with: "Correct answers and settings are never sent to the models. No AI writes questions, answers or grades."
 
-**While running**, the same screen shows a simple five-step progress bar (Create images → Check images → Ask models → Grade → Analyze), images and answers appearing live, and Pause / Stop. Logs are collapsed. Errors say in plain words what happened and what to do. Failed connections are never counted as wrong answers. When finished, one button: **See results**.
+**While running**, the same screen shows three panels: progress through the stages (create images, check images, write questions, ask models, find breakpoints, analyse); a fixed-size board of answer signs per model, with the newest image; and Pause / Stop (Resume or Retry failed when they apply). Problems appear in plain words. The log is collapsed. When finished: **See results**.
 
 ### 2. Results
-One scrolling page that reads like a short story, with a run selector at the top:
-1. **Which model reads images best?** Bar chart.
-2. **When it fails, is it seeing or thinking?** Stacked bar. (Wrong from the image but right from the same data as text = seeing.)
-3. **What makes it fail?** Effect of each visual change. If nothing is significant, say so plainly.
-4. **Where does it stop being reliable?** One breakpoint curve with a selector.
-5. **Does it make things up?** Control questions and unanswerable questions.
 
-Each section ends with "See the examples", which opens Explore already filtered.
+A run selector, then a row of tabs. One tab is visible at a time and holds one large chart or board.
+
+| Tab | Shows |
+|---|---|
+| Scores | Accuracy per model on charts and shape scenes, with the guessing line. Switch the breakdown: overall, scene type, difficulty |
+| Perception vs reasoning | Accuracy from the image against the same data as text; failures split into seeing (text succeeds) and thinking (text fails too). Charts only; note that the split does not apply to shape scenes |
+| Visual factors | Change in accuracy for each visual change, each clearly significant or not |
+| Breakpoints | One curve of accuracy against difficulty, with a knob selector, threshold and chance line |
+| Hallucination | Control questions passed; invented answers to unanswerable questions |
+
+Scores also carries one small line: images checked and passed, failed calls, items needing review.
 
 ### 3. Explore
-A grid of every image in the run, with a table toggle. A few filters on top: model, right / wrong / rejected, type, difficulty, "needs review" (items every model got wrong). Advanced filters are collapsed.
+
+A paged grid of large images, each with its model signs; a table toggle. Visible filters: model, outcome, type, difficulty, needs review. More filters (failure cause, visual change, rejected images, question search) are collapsed.
 
 ### Item view (opens from anywhere)
-Top: large image, question, correct answer, each model's answer with a right / wrong mark, and one sentence on why it failed.
-Below, an expandable **"How was this produced?"** timeline: settings and seed → source data → image checks → computed answer → exact prompt → raw model reply → grading. Also the changed versions of the same image, and keep / fix / remove review with a reason.
 
-State clearly that correct answers and settings are never sent to models, and that no AI writes questions, answers or grades.
+1. The image with the question and correct answer.
+2. One row per model: its answer, sign, and a short failure tag (seeing, thinking, near miss, misread, invented, false "not answerable").
+3. Collapsed sections: **Changed versions** of this image; **How was this produced?** (settings and seed, source data, image check, computed answer, exact prompt, raw reply, grading); **Review** (keep, fix or remove, with a reason, and past decisions).
+
+Previous and next move through the current filter.
 
 ### 4. History
-A list of runs with settings and status. Open results, run again, compare two, export CSV / JSON / PDF. Every run is saved and never overwrites earlier ones.
 
-## Look and feel
-
-Calm and clean, lots of space, large readable type, one accent colour, one consistent colour per model (colour-blind safe). Light theme, designed at 1920×1080. No gradients or emoji. Include one example each of a loading, empty and error state.
+One row per run: name, status, date, models, answers, failed calls. The main reported results are pinned. Opening a row offers: open results, run again, resume, compare with another run, export CSV / JSON / PDF, full settings.
 
 ## Honest charts
 
-Bars start at zero. Show the sample size and likely range (95% confidence interval) quietly beside each number. Mark samples under 20 as "small sample". Never present a non-significant result as a finding.
+Bars start at zero. Each percentage has its count and 95% range in small grey text. Samples under 20 are tagged "small sample". A non-significant result is never presented as a finding. Failed calls are shown apart.
 
-## Sample content (real numbers; do not invent others where these apply)
+## States
 
-Models: Gemini 3.1 Flash-Lite and Gemma 3 4B. Groq Qwen is "partial, not compared".
+Include one loading, one empty and one error example.
 
-- 535 images, all passed the image check. Failed connections: Gemini 3/553, Gemma 0/545, Groq 10/28.
-- Charts: Gemini 40/50 = 80% (67–89), Gemma 19/50 = 38% (26–52), guessing 14%.
-- Shape scenes: Gemini 24/30 = 80% (63–91), Gemma 14/30 = 47% (30–64), guessing 30%.
-- Seeing vs thinking (charts): Gemini 96% from text vs 80% from image; 8 of its 10 failures were seeing. Gemma: 11 of 31 were seeing.
-- Visual changes: none had a significant effect. Largest drops (Gemma): blur/JPEG −17 points, hidden value labels −13, extra shapes −13.
-- Breakpoints: top-two bar gap: Gemini never failed, Gemma 8.8%. Number of bars: Gemini never failed, Gemma 10.3.
-- Control questions passed: Gemini 20/20, Gemma 19/20. Made-up answers to unanswerable chart questions: Gemini 0/10, Gemma 6/10.
-- Counting shapes is weakest: Gemini 6/12, Gemma 1/12.
+## Sample data (real; show only what a view calls for)
 
-Use the attached images; if none are attached, draw simple placeholder charts and shape scenes.
+**Models:** Gemini 3.1 Flash-Lite; Gemma 3 4B (local); Groq Qwen (rate-limited; partial, not compared).
+
+**Health:** 535 images, all passed. Failed calls: Gemini 3 of 553, Gemma 0 of 545, Groq 10 of 28.
+
+**Scores:**
+
+| | Gemini | Gemma | Guessing |
+|---|---|---|---|
+| Charts | 40/50 = 80% (67–89) | 19/50 = 38% (26–52) | 14% |
+| Shape scenes | 24/30 = 80% (63–91) | 14/30 = 47% (30–64) | 30% |
+| Bar | 10/10 | 4/10 | 6% |
+| Grouped bar | 8/10 | 3/10 | 12% |
+| Line | 9/10 | 6/10 | 9% |
+| Pie | 13/20 | 6/20 | 21% |
+| Containment | 18/18 | 13/18 | 50% |
+| Counting shapes | 6/12 | 1/12 | |
+
+**Difficulty (easy / medium / hard):** Gemini charts 75/75, 54/58, 36/57; shapes 48/50, 39/50, 34/50. Gemma charts 45/75, 20/58, 8/57; shapes 30/50, 22/50, 17/50.
+
+**Seeing or thinking (charts):** Gemini 48/50 from text, 40/50 from image; 8 failures seeing, 2 thinking; significant (p = 0.031). Gemma 26/50 from text, 19/50 from image; 11 seeing, 20 thinking; not significant (p = 0.36).
+
+**Visual changes:** none significant. Largest drops, all Gemma, 30 pairs each: charts blur and compression −17 points (−33 to 0); charts value labels hidden −13 (−30 to +3); shapes extra shapes −13 (−27 to −3).
+
+**Breakpoints:**
+
+| Knob (easy to hard) | Gemini | Gemma |
+|---|---|---|
+| Top-two bar gap, 50% to 1% | 30/30, never failed | threshold 8.8% |
+| Number of bars, 4 to 20 | 30/30, never failed | threshold 10.3 bars |
+| Containment margin, 40 to 3 px | 4 px, weak evidence | near chance, no threshold |
+
+**Making things up:** controls passed: Gemini 20/20, Gemma 19/20. Invented answers on unanswerable chart questions: Gemini 0/10, Gemma 6/10. Shape-scene unanswerable questions are ambiguous and not counted.
+
+Where a mockup needs data not listed here (live run, item detail, run rows), mark it as placeholder.

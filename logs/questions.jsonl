@@ -905,3 +905,31 @@
 {"ts": "2026-12-05T09:03:37.830691+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
 {"ts": "2026-12-05T09:03:42.020063+00:00", "stage": "questions", "event": "question", "question_id": "Q-7517cb1ca5b206b0", "scene_id": "S-bb670d899834bb81", "question_type": "containment", "role": "staircase"}
 {"ts": "2026-12-05T09:03:42.568462+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "staircase-s42", "filled": 1}
+{"ts": "2026-12-05T13:50:11.373226+00:00", "stage": "questions", "event": "question", "question_id": "Q-e45db5f450904a1b", "scene_id": "S-8d5558ec41f25218", "question_type": "count_above", "role": "main"}
+{"ts": "2026-12-05T13:50:11.536383+00:00", "stage": "questions", "event": "question", "question_id": "Q-fd563dfeff67a6e7", "scene_id": "S-d51c9af1b1a93cb1", "question_type": "argmax", "role": "main"}
+{"ts": "2026-12-05T13:50:11.712805+00:00", "stage": "questions", "event": "question", "question_id": "Q-ff798210ccf0c9df", "scene_id": "S-618fdbc6fad7a1b5", "question_type": "argmin", "role": "main"}
+{"ts": "2026-12-05T13:50:11.870557+00:00", "stage": "questions", "event": "question", "question_id": "Q-2f80d309fbaca396", "scene_id": "S-81bc43694ff87f7b", "question_type": "count_above", "role": "main"}
+{"ts": "2026-12-05T13:50:12.027733+00:00", "stage": "questions", "event": "question", "question_id": "Q-9361cb2d8dd5e061", "scene_id": "S-d4117a797d6d187b", "question_type": "argmax", "role": "main"}
+{"ts": "2026-12-05T13:50:12.249122+00:00", "stage": "questions", "event": "question", "question_id": "Q-b46517a33af45248", "scene_id": "S-2025ffd68d90a0a6", "question_type": "rank_k", "role": "main"}
+{"ts": "2026-12-05T13:50:12.404955+00:00", "stage": "questions", "event": "question", "question_id": "Q-ad716655a116e737", "scene_id": "S-8a5a2bbee0e24eb4", "question_type": "argmax", "role": "main"}
+{"ts": "2026-12-05T13:50:12.559947+00:00", "stage": "questions", "event": "question", "question_id": "Q-622602d669baf1da", "scene_id": "S-911ecc07fd365e35", "question_type": "control", "role": "control"}
+{"ts": "2026-12-05T13:50:12.786942+00:00", "stage": "questions", "event": "question", "question_id": "Q-717f606aa788824a", "scene_id": "S-d5f367afc4e70eab", "question_type": "argmin", "role": "main"}
+{"ts": "2026-12-05T13:50:12.944638+00:00", "stage": "questions", "event": "question", "question_id": "Q-6a419ce7bf08fffd", "scene_id": "S-0657b43dccaf87e0", "question_type": "rank_k", "role": "main"}
+{"ts": "2026-12-05T13:50:13.118190+00:00", "stage": "questions", "event": "question", "question_id": "Q-626b1a57a912efa3", "scene_id": "S-342c8012dfdefe33", "question_type": "control", "role": "control"}
+{"ts": "2026-12-05T13:50:13.290771+00:00", "stage": "questions", "event": "question", "question_id": "Q-d54b687815e1917c", "scene_id": "S-e6da0d294a192ad8", "question_type": "unanswerable", "role": "unanswerable"}
+{"ts": "2026-12-05T13:50:13.449254+00:00", "stage": "questions", "event": "question", "question_id": "Q-feb7b11c2e4d8827", "scene_id": "S-007b4bca6a02b950", "question_type": "unanswerable", "role": "unanswerable"}
+{"ts": "2026-12-05T13:50:13.602002+00:00", "stage": "questions", "event": "question", "question_id": "Q-2284f6e300f72c2d", "scene_id": "S-b6f5a5640c2682ab", "question_type": "argmax", "role": "main"}
+{"ts": "2026-12-05T13:50:13.756693+00:00", "stage": "questions", "event": "summary", "dataset_id": "charts-n6-s42-f3d5c66", "family": "charts", "created": 14, "duplicates": 0, "skipped_groups": 0, "by_type": {"count_above": 2, "argmax": 4, "argmin": 2, "rank_k": 2, "control": 2, "unanswerable": 2}}
+{"ts": "2026-12-05T13:50:14.115814+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "charts-n6-s42-f3d5c66", "filled": 14}
+{"ts": "2026-12-05T15:23:48.542070+00:00", "stage": "questions", "event": "question", "question_id": "Q-bef2e5faa8341ed6", "scene_id": "S-f07d5e691fa559a2", "question_type": "containment", "role": "main"}
+{"ts": "2026-12-05T15:23:48.703047+00:00", "stage": "questions", "event": "question", "question_id": "Q-c31543e238255fa0", "scene_id": "S-f17e45cb434d633f", "question_type": "unanswerable", "role": "unanswerable"}
+{"ts": "2026-12-05T15:23:48.849257+00:00", "stage": "questions", "event": "question", "question_id": "Q-794b2b9b0dc5840a", "scene_id": "S-1c75ecbbad654852", "question_type": "count_shape", "role": "main"}
+{"ts": "2026-12-05T15:23:48.999310+00:00", "stage": "questions", "event": "question", "question_id": "Q-364e516f13042d27", "scene_id": "S-7a23173ae889302a", "question_type": "control", "role": "control"}
+{"ts": "2026-12-05T15:23:49.143017+00:00", "stage": "questions", "event": "question", "question_id": "Q-cc562c6556daac06", "scene_id": "S-0ffc7b353b7c01e2", "question_type": "control", "role": "control"}
+{"ts": "2026-12-05T15:23:49.346170+00:00", "stage": "questions", "event": "question", "question_id": "Q-7e612511d77bf6c8", "scene_id": "S-931a6952e500d616", "question_type": "containment", "role": "main"}
+{"ts": "2026-12-05T15:23:49.493737+00:00", "stage": "questions", "event": "question", "question_id": "Q-9f1b30b6730de58f", "scene_id": "S-ff433ea0ed8f02f8", "question_type": "unanswerable", "role": "unanswerable"}
+{"ts": "2026-12-05T15:23:49.641830+00:00", "stage": "questions", "event": "question", "question_id": "Q-bc54e9bbd043ff6c", "scene_id": "S-7327c5f932b15126", "question_type": "containment", "role": "main"}
+{"ts": "2026-12-05T15:23:49.787126+00:00", "stage": "questions", "event": "question", "question_id": "Q-6d447356f2f09eed", "scene_id": "S-311ea62c06eedf2e", "question_type": "containment", "role": "main"}
+{"ts": "2026-12-05T15:23:49.994599+00:00", "stage": "questions", "event": "question", "question_id": "Q-39eaa713a24198e5", "scene_id": "S-ec99390e505600e7", "question_type": "count_shape", "role": "main"}
+{"ts": "2026-12-05T15:23:50.142724+00:00", "stage": "questions", "event": "summary", "dataset_id": "spatial-n6-s367183-f3d5c66", "family": "spatial", "created": 10, "duplicates": 0, "skipped_groups": 0, "by_type": {"containment": 4, "unanswerable": 2, "count_shape": 2, "control": 2}}
+{"ts": "2026-12-05T15:23:50.488550+00:00", "stage": "questions", "event": "ground_truth", "dataset_id": "spatial-n6-s367183-f3d5c66", "filled": 10}

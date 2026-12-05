@@ -304,7 +304,32 @@ def _check_models(models: list[str]) -> None:
     if problems:
         raise HTTPException(409, "Cannot start. " + " | ".join(problems))
 
-
+@router.get("/eval-runs/{run_id}/grid")
+def run_grid(run_id: str, session: Session = Depends(get_session)) -> dict:
+    """Per model: one code per answer so far, in the order asked (the live answer grid)."""
+    try:
+        state = store.load(run_id)
+    except KeyError:
+        raise HTTPException(404, f"There is no run called {run_id}.") from None
+    rows = session.execute(
+        select(db.Response.model_id, db.Response.question_id, db.Response.condition,
+               db.Response.status, db.Response.is_correct)
+        .where(db.Response.eval_run_id == run_id).order_by(db.Response.created_at)).all()
+    latest: dict[tuple, tuple] = {}
+    for model, question, condition, status, correct in rows:
+        latest[(model, question, condition)] = (status, correct)   # newest attempt wins
+    codes: dict[str, list[str]] = {m: [] for m in state["settings"]["models"]}
+    for (model, _, _), (status, correct) in latest.items():
+        if status == "api_error":
+            code = "failed"
+        elif status in ("unparseable", "refused"):
+            code = "unreadable"
+        else:
+            code = "right" if correct else "wrong"
+        codes.setdefault(model, []).append(code)
+    total = state["planned"]["evaluate_calls_per_model"]
+    return {"run": run_id, "models": {m: {"codes": c, "total": total} for m, c in codes.items()}}
+    
 @router.post("/eval-runs", status_code=201, response_model=schemas.RunInfo)
 def start_run(settings: RunSettings, session: Session = Depends(get_session)):
     """Start the pipeline with these filters, as a separate `vtf pipeline` process."""
