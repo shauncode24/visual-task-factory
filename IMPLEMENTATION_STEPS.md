@@ -5,7 +5,7 @@ Each step is one action with a **Done when** check. Do them in order; tick the b
 **Git is manual:** only the user commits, tags and pushes. Agents never do; at such steps (including “committed” checks) they stop and ask the user.
 **Ollama:** if it is needed but not installed, not running or missing the model, agents alert the user with the exact fix (see `CLAUDE.md`).
 
-**Clock:** it is Fri 4 Dec night. Freeze is Sat 5 Dec 6 PM. Submit Sun 6 Dec by ~6 PM (hard deadline 11:59 PM IST).
+**Clock:** the data freeze has no fixed time (spec D30). Submit Sun 6 Dec by ~6 PM (hard deadline 11:59 PM IST).
 Tonight's goal is P0 only: charts pipeline + first eval run started. Everything else follows the priority order in spec §15.
 
 Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` nice-to-have
@@ -255,23 +255,23 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **8.2** Run text-twin condition on the 80 clean scenes for all models. *Done when:* responses stored.
 - [x] **8.3** Run controls + unanswerable set for all models. *Done when:* stored.
 - [x] **8.4** Implement `vtf staircase`: generate each trial on the fly via the plugin (validated + fidelity-checked), ask, grade, store `staircase_trials`. *Done when:* a dry run with a fake model converges.
-- [ ] **8.5** Run staircase for `top2_gap_pct`, `category_load`, `containment_margin_px`, `distance_ratio`, 30 trials each, all models. *Done when:* all trials stored. If rate limits bite, cut to 20 trials first.
+- [x] **8.5** (Gemini and Gemma; Groq not run, daily limit) Run staircase for `top2_gap_pct`, `category_load`, `containment_margin_px`, `distance_ratio`, 30 trials each, all models. *Done when:* all trials stored. If rate limits bite, cut to 20 trials first.
 - [x] **8.6** Check API failure rates; re-run only `api_error` items. *Done when:* failure rate < 5% or documented.
 - [x] **8.7** Sanity check: control pass rate per model. *Done when:* models failing controls are flagged.
 
 ---
 
-## PHASE 9 — Audit and freeze [P0] (Sat afternoon, before 6 PM)
+## PHASE 9 — Audit and freeze [P0]
 
-- [ ] **9.1** Implement `vtf audit --queue all_fail`: lists items every model failed plus control failures. *Done when:* list produced.
-- [ ] **9.2** Review each item: image correct? question unambiguous? answer right? *Done when:* every item has a decision.
-- [ ] **9.3** Log each decision in `audit_log` (keep/fix/remove, reason, before/after JSON). *Done when:* rows saved.
-- [ ] **9.4** Apply fixes/removals; re-run only affected questions. *Done when:* DB consistent.
-- [ ] **9.5** Spot-check 50 random accepted scenes for visual defects; log findings. *Done when:* done.
-- [ ] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
-- [ ] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
+- [x] **9.1** Implement `vtf audit --queue all_fail`: lists items every model failed plus control failures. *Done when:* list produced.
+- [x] **9.2** Review each item: image correct? question unambiguous? answer right? *Done when:* every item has a decision.
+- [x] **9.3** Log each decision in `audit_log` (keep/fix/remove, reason, before/after JSON). *Done when:* rows saved.
+- [x] **9.4** Apply fixes/removals; re-run only affected questions. *Done when:* DB consistent.
+- [x] **9.5** Spot-check 50 random accepted scenes for visual defects; log findings. *Done when:* done.
+- [x] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
+- [x] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
 - [ ] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
-- [ ] **9.9** **FREEZE at 6 PM Sat:** no more generation or evaluation. (User, manual) Tag `git tag freeze-1`. *Done when:* tag pushed.
+- [ ] **9.9** **FREEZE once all runs are done:** no more generation or evaluation after it. (User, manual) Tag `git tag freeze-1`. *Done when:* tag pushed.
 - [ ] **9.10** Export frozen data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
 
 ---

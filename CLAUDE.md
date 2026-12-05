@@ -10,7 +10,7 @@ Instructions for any coding agent working in this repo. Read this first, every s
 ## What this project is
 A controlled-experiment factory for multimodal AI. It generates synthetic images (business charts + spatial scenes) with known ground truth, auto-generates questions, verifies images and answers independently, evaluates free vision models, and explains failures via minimal pairs, text-twin decomposition and an adaptive staircase.
 
-Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59 PM IST (internal target 6 PM). **Data/eval freeze: Sat 5 Dec, 6 PM.**
+Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59 PM IST (internal target 6 PM). **Data/eval freeze: no fixed time (spec D30); freeze once all runs are done, before findings, dashboard and video.**
 
 ## Non-negotiable rules
 1. **Free tools only.** No paid APIs. Models come from free tiers (Gemini, Groq, OpenRouter free models) or local (Ollama). Open-source libraries only.

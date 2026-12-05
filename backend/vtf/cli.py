@@ -7,10 +7,12 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pandas as pd
 import typer
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from vtf.analysis.audit import audit_queue, manual_fixes_markdown, record_decision
 from vtf.core import config, db
 from vtf.core.logging import log_event
 from vtf.core.pipeline import generate_group, resolve_image_path
@@ -207,9 +209,33 @@ def analyze(run: str = typer.Option(...)) -> None:
 
 
 @app.command()
-def audit(queue: str = typer.Option("all_fail")) -> None:
-    """List suspect items (all models failed, control failures)."""
-    _not_yet("IMPLEMENTATION_STEPS 9.1")
+def audit(
+    queue: str = typer.Option("all_fail"),
+    item: str = typer.Option("", help="Question id(s) to decide on, comma-separated"),
+    decision: str = typer.Option("", help="keep | fix | remove"),
+    reason: str = typer.Option(""),
+    reviewer: str = typer.Option(""),
+) -> None:
+    """List suspect items (all models failed, control failures) or record decisions."""
+    with _session() as session:
+        if item:
+            for question_id in _split(item):
+                record_decision(session, question_id, reviewer=reviewer, decision=decision,
+                                reason=reason)
+            fixes = config.ROOT_DIR / "docs" / "MANUAL_FIXES.md"
+            fixes.write_text(manual_fixes_markdown(session), encoding="utf-8")
+            typer.echo(f"recorded {len(_split(item))} decisions; wrote {fixes.name}")
+            return
+        if queue != "all_fail":
+            raise typer.BadParameter("only the all_fail queue exists")
+        items = audit_queue(session)
+        config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        path = config.RESULTS_DIR / "audit_queue.csv"
+        pd.DataFrame(items).to_csv(path, index=False)
+        counts = Counter((i["family"], i["question_type"], i["condition"], i["why"]) for i in items)
+        for key, n in sorted(counts.items()):
+            typer.echo(f"{n:4}  {' | '.join(key)}")
+        typer.echo(f"{len(items)} items -> {path}")
 
 
 @app.command()

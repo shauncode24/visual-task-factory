@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from vtf.analysis.stats import chance_baseline
 from vtf.core import db
+from vtf.core.schemas import AuditStatus
 
 
 def load_responses(session: Session, run_ids: list[str]) -> pd.DataFrame:
@@ -16,7 +17,8 @@ def load_responses(session: Session, run_ids: list[str]) -> pd.DataFrame:
         select(db.Response, db.Question, db.Scene)
         .join(db.Question, db.Response.question_id == db.Question.id)
         .join(db.Scene, db.Question.scene_id == db.Scene.id)
-        .where(db.Response.eval_run_id.in_(run_ids))
+        .where(db.Response.eval_run_id.in_(run_ids),
+               db.Question.audit_status != AuditStatus.REMOVE.value)
     ).all()
     records = []
     for response, question, scene in rows:

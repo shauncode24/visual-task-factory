@@ -803,7 +803,7 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 | **Fri 4 Dec** | Verify free model availability and limits; repo + Pydantic schemas + DB schema; plug-in interface; charts family (bar, grouped, line, pie) + fidelity check; M2, M3; model adapters; pytest basics; FastAPI skeleton; **start first chart eval run tonight** |
 | **Sat 5 Dec, morning** | Spatial plug-in (rendering, fidelity, questions, GT); chart evals continue in background |
 | **Sat 5 Dec, afternoon** | Spatial evals; text-twin runs; staircase runs; all-fail audit and fixes; React P1 views against the API |
-| **Sat 5 Dec, 6 PM** | **FREEZE: no more data generation or evaluation runs.** Export frozen results |
+| **When all runs are done** | Freeze the data (no fixed time, D30): after this, no more generation or evaluation runs. Export frozen results |
 | **Sat 5 Dec, evening** | Analysis (CIs, McNemar, thresholds), pick headline findings, P2 views |
 | **Sun 6 Dec** | P3 if green; README, technical explanation, findings, ReportLab report; record video; test fresh-clone setup; **submit by ~6 PM** (buffer to 11:59 PM) |
 
@@ -844,6 +844,7 @@ Do not demo live.
 | D27 | The database is Neon Postgres again (supersedes D23); the chart dataset was regenerated there with seed 42 on 5 Dec and the earlier SQLite responses are not used. `questions.params_json` was added by hand to the older Neon table | Neon resolves from the current machine; the SQLite file is not on it |
 | D28 | Spatial plug-in design: shapes the question names have ids starting `t`; `color_similarity` recolours only unnamed shapes (all shapes in counting scenes) and `distractors` never change the answer, so a minimal pair keeps its question; shapes are drawn without anti-aliasing; counting scenes have no occlusion; the containment case follows the scene seed so yes/no balances; the plan is 18 containment and 12 counting groups (150 images) plus 10 controls and 10 unanswerable scenes (170); the text-twin is a JSON list with vertices for polygons | §5.1.4 and §6.3 do not define these; the D24 scope |
 | D29 | Staircase: three knobs (`distance_ratio` is out of scope, D24); `containment_margin_px` trials use only inside and protruding cases, balanced in blocks of four; every model sees the same scene at the same knob, level and trial; an `api_error` is retried up to three times and otherwise stops that model, never counted as wrong | A disjoint pair's gap does not shrink with the knob, so it would stay easy at every level |
+| D30 | The fixed data/eval freeze at 5 Dec 6 PM is dropped. The data is still frozen once all runs are done, before findings, dashboard and video; the submission deadline is unchanged | Participant decision |
 
 ---
 

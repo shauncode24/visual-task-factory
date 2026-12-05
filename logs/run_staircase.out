@@ -4,3 +4,389 @@ ollama/gemma3:4b top2_gap_pct: 30 trials, 7 reversals, threshold 8.8333333333333
 ollama/gemma3:4b category_load: 25 trials, 8 reversals, threshold 10.333333333333334
 ollama/gemma3:4b containment_margin_px: 30 trials, 5 reversals, threshold 32.0
 2 staircases unfinished; re-run to resume
+gemini/gemini-3.1-flash-lite category_load: 30 trials, 0 reversals, threshold None
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:1201 in _commit_impl                             |
+|                                                                             |
+|   1198             else:                                                    |
+|   1199                 self._log_info("COMMIT")                             |
+|   1200         try:                                                         |
+| > 1201             self.engine.dialect.do_commit(self.connection)           |
+|   1202         except BaseException as e:                                   |
+|   1203             self._handle_dbapi_exception(e, None, None, None, None)  |
+|   1204                                                                      |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\default.py:954 in do_commit                              |
+|                                                                             |
+|    951         dbapi_connection.rollback()                                  |
+|    952                                                                      |
+|    953     def do_commit(self, dbapi_connection):                           |
+| >  954         dbapi_connection.commit()                                    |
+|    955                                                                      |
+|    956     def do_terminate(self, dbapi_connection):                        |
+|    957         self.do_close(dbapi_connection)                              |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\connection.py:309 in commit                                        |
+|                                                                             |
+|   306     def commit(self) -> None:                                         |
+|   307         """Commit any pending transaction to the database."""         |
+|   308         with self.lock:                                               |
+| > 309             self.wait(self._commit_gen())                             |
+|   310                                                                       |
+|   311     def rollback(self) -> None:                                       |
+|   312         """Roll back to the start of any pending transaction."""      |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\connection.py:495 in wait                                          |
+|                                                                             |
+|   492         `!timeout` seconds.                                           |
+|   493         """                                                           |
+|   494         try:                                                          |
+| > 495             return waiting.wait(                                      |
+|   496                 gen, self.pgconn.socket, interval=interval,           |
+|       timeout=timeout                                                       |
+|   497             )                                                         |
+|   498         except _INTERRUPTED:                                          |
+|                                                                             |
+| in psycopg_binary._psycopg.wait_c:360                                       |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\_connection_base.py:592 in _commit_gen                             |
+|                                                                             |
+|   589         if self.pgconn.transaction_status == IDLE:                    |
+|   590             return                                                    |
+|   591                                                                       |
+| > 592         yield from self._exec_command(b"COMMIT")                      |
+|   593                                                                       |
+|   594         if self._pipeline:                                            |
+|   595             yield from self._pipeline._sync_gen()                     |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\_connection_base.py:478 in _exec_command                           |
+|                                                                             |
+|   475         else:                                                         |
+|   476             self.pgconn.send_query_params(command, None,              |
+|       result_format=result_format)                                          |
+|   477                                                                       |
+| > 478         results: list[PGresult] = (yield from                         |
+|       generators.execute(self.pgconn))                                      |
+|   479         if len(results) != 1:                                         |
+|   480             raise e.InternalError(                                    |
+|   481                 f"received {len(results)} results from command        |
+|       {command.decode()!r}"                                                 |
+|                                                                             |
+| in execute:116                                                              |
+|                                                                             |
+| in fetch_many:180                                                           |
+|                                                                             |
+| in psycopg_binary._psycopg.fetch_many:171                                   |
+|                                                                             |
+| in fetch:235                                                                |
++-----------------------------------------------------------------------------+
+OperationalError: consuming input failed: server closed the connection 
+unexpectedly
+        This probably means the server terminated abnormally
+        before or while processing the request.
+server closed the connection unexpectedly
+        This probably means the server terminated abnormally
+        before or while processing the request.
+
+The above exception was the direct cause of the following exception:
+
++--------------------- Traceback (most recent call last) ---------------------+
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\cli.py:196  |
+| in staircase                                                                |
+|                                                                             |
+|   193     _preflight_all(chosen)                                            |
+|   194     load_plugins()                                                    |
+|   195     with _session() as session:                                       |
+| > 196         results = run_staircases(                                     |
+|   197             session, run_id=run, models=chosen, knobs=_split(knobs)   |
+|       or list(KNOBS),                                                       |
+|   198             seed=seed, max_trials=trials, report=typer.echo)          |
+|   199     expected = len(chosen) * len(_split(knobs) or list(KNOBS))        |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\staircase_r |
+| un.py:196 in run_staircases                                                 |
+|                                                                             |
+|   193             limiter =                                                 |
+|       RateLimiter(*limits_for(split_model_id(model)[0]))                    |
+|   194             for name in knobs:                                        |
+|   195                 try:                                                  |
+| > 196                     result = run_knob(                                |
+|   197                         session, runner, run_id=run_id,               |
+|       dataset_id=dataset_id, model=model,                                   |
+|   198                         name=name, seed=seed, adapter=adapter,        |
+|       limiter=limiter,                                                      |
+|   199                         max_trials=max_trials, cache=cache)           |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\staircase_r |
+| un.py:161 in run_knob                                                       |
+|                                                                             |
+|   158                   trial=trial, level=level, correct=correct,          |
+|       status=row.status)                                                    |
+|   159         return correct                                                |
+|   160                                                                       |
+| > 161     result = run_staircase(levels, ask_and_grade,                     |
+|       max_trials=max_trials)                                                |
+|   162     log_event("staircase", event="result", run_id=run_id,             |
+|       model=model, knob=name,                                               |
+|   163               trials=len(result.trials), reversals=result.reversals,  |
+|   164               threshold=result.threshold)                             |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\analysis\st |
+| aircase.py:46 in run_staircase                                              |
+|                                                                             |
+|    43     result = StaircaseResult()                                        |
+|    44     idx, streak, last_direction = 0, 0, None                          |
+|    45     for trial in range(1, max_trials + 1):                            |
+| >  46         correct = bool(ask_and_grade(levels[idx], trial))             |
+|    47         result.trials.append(Trial(trial, levels[idx], idx, correct)) |
+|    48         if correct:                                                   |
+|    49             streak += 1                                               |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\staircase_r |
+| un.py:135 in ask_and_grade                                                  |
+|                                                                             |
+|   132         # replay a stored answer, or make new attempts after any      |
+|       failed ones                                                           |
+|   133         first = answered[0] if answered else len(stored)              |
+|   134         for attempt in range(first, first + CALL_ATTEMPTS):           |
+| > 135             runner.run(run_evaluation(                                |
+|   136                 session, run_id=run_id, dataset_ids=[dataset_id],     |
+|       models=[model], items=[item],                                         |
+|   137                 conditions=[Condition.IMAGE], name="staircase",       |
+|       attempt=attempt,                                                      |
+|   138                 cache=cache, adapter_factory=lambda _: adapter,       |
+|                                                                             |
+| C:\Users\Shaun\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\L |
+| ib\asyncio\runners.py:118 in run                                            |
+|                                                                             |
+|   115                                                                       |
+|   116         self._interrupt_count = 0                                     |
+|   117         try:                                                          |
+| > 118             return self._loop.run_until_complete(task)                |
+|   119         except exceptions.CancelledError:                             |
+|   120             if self._interrupt_count > 0:                             |
+|   121                 uncancel = getattr(task, "uncancel", None)            |
+|                                                                             |
+| C:\Users\Shaun\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\L |
+| ib\asyncio\base_events.py:691 in run_until_complete                         |
+|                                                                             |
+|    688         if not future.done():                                        |
+|    689             raise RuntimeError('Event loop stopped before Future     |
+|        completed.')                                                         |
+|    690                                                                      |
+| >  691         return future.result()                                       |
+|    692                                                                      |
+|    693     def stop(self):                                                  |
+|    694         """Stop running the event loop.                              |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\evaluation\ |
+| runner.py:282 in run_evaluation                                             |
+|                                                                             |
+|   279     cache = cache or ResponseCache()                                  |
+|   280     for model in models:                                              |
+|   281         ensure_model(session, model)                                  |
+| > 282     run = ensure_run(session, run_id, dataset_ids, models,            |
+|       conditions, name)                                                     |
+|   283     summary = RunSummary(run_id=run_id, planned=len(items) *          |
+|       len(models))                                                          |
+|   284     done = _existing(session, run_id, attempt)                        |
+|   285     limiters: dict[str, RateLimiter] = {}                             |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\backend\vtf\evaluation\ |
+| runner.py:151 in ensure_run                                                 |
+|                                                                             |
+|   148     else:                                                             |
+|   149         run.status = "running"                                        |
+|   150         run.finished_at = None                                        |
+| > 151     session.commit()                                                  |
+|   152     return run                                                        |
+|   153                                                                       |
+|   154                                                                       |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\orm\session.py:2177 in commit                                   |
+|                                                                             |
+|   2174         if trans is None:                                            |
+|   2175             trans = self._autobegin_t()                              |
+|   2176                                                                      |
+| > 2177         trans.commit(_to_root=True)                                  |
+|   2178                                                                      |
+|   2179     def prepare(self) -> None:                                       |
+|   2180         """Prepare the current transaction in progress for two phase |
+|        commit.                                                              |
+| in commit:2                                                                 |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\orm\state_changes.py:137 in _go                                 |
+|                                                                             |
+|   134             self._current_fn = fn                                     |
+|   135             self._next_state = _StateChangeStates.CHANGE_IN_PROGRESS  |
+|   136             try:                                                      |
+| > 137                 ret_value = fn(self, *arg, **kw)                      |
+|   138             except:                                                   |
+|   139                 raise                                                 |
+|   140             else:                                                     |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\orm\session.py:1419 in commit                                   |
+|                                                                             |
+|   1416                 self._connections.values()                           |
+|   1417             ):                                                       |
+|   1418                 if should_commit:                                    |
+| > 1419                     trans.commit()                                   |
+|   1420                                                                      |
+|   1421             self._state = SessionTransactionState.COMMITTED          |
+|   1422             self.session.dispatch.after_commit(self.session)         |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:2628 in commit                                   |
+|                                                                             |
+|   2625                                                                      |
+|   2626         """                                                          |
+|   2627         try:                                                         |
+| > 2628             self._do_commit()                                        |
+|   2629         finally:                                                     |
+|   2630             assert not self.is_active                                |
+|   2631                                                                      |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:2733 in _do_commit                               |
+|                                                                             |
+|   2730             assert self.connection._transaction is self              |
+|   2731                                                                      |
+|   2732             try:                                                     |
+| > 2733                 self._connection_commit_impl()                       |
+|   2734             finally:                                                 |
+|   2735                 # whether or not commit succeeds, cancel any         |
+|   2736                 # nested transactions, make this transaction         |
+|        "inactive"                                                           |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:2704 in _connection_commit_impl                  |
+|                                                                             |
+|   2701         self.connection._rollback_impl()                             |
+|   2702                                                                      |
+|   2703     def _connection_commit_impl(self) -> None:                       |
+| > 2704         self.connection._commit_impl()                               |
+|   2705                                                                      |
+|   2706     def _close_impl(self, try_deactivate: bool = False) -> None:     |
+|   2707         try:                                                         |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:1203 in _commit_impl                             |
+|                                                                             |
+|   1200         try:                                                         |
+|   1201             self.engine.dialect.do_commit(self.connection)           |
+|   1202         except BaseException as e:                                   |
+| > 1203             self._handle_dbapi_exception(e, None, None, None, None)  |
+|   1204                                                                      |
+|   1205     def _savepoint_impl(self, name: Optional[str] = None) -> str:    |
+|   1206         if self._has_events or self.engine._has_events:              |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:2351 in _handle_dbapi_exception                  |
+|                                                                             |
+|   2348                 raise newraise.with_traceback(exc_info[2]) from e    |
+|   2349             elif should_wrap:                                        |
+|   2350                 assert sqlalchemy_exception is not None              |
+| > 2351                 raise                                                |
+|        sqlalchemy_exception.with_traceback(exc_info[2]) from e              |
+|   2352             else:                                                    |
+|   2353                 assert exc_info[1] is not None                       |
+|   2354                 raise exc_info[1].with_traceback(exc_info[2])        |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\base.py:1201 in _commit_impl                             |
+|                                                                             |
+|   1198             else:                                                    |
+|   1199                 self._log_info("COMMIT")                             |
+|   1200         try:                                                         |
+| > 1201             self.engine.dialect.do_commit(self.connection)           |
+|   1202         except BaseException as e:                                   |
+|   1203             self._handle_dbapi_exception(e, None, None, None, None)  |
+|   1204                                                                      |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \sqlalchemy\engine\default.py:954 in do_commit                              |
+|                                                                             |
+|    951         dbapi_connection.rollback()                                  |
+|    952                                                                      |
+|    953     def do_commit(self, dbapi_connection):                           |
+| >  954         dbapi_connection.commit()                                    |
+|    955                                                                      |
+|    956     def do_terminate(self, dbapi_connection):                        |
+|    957         self.do_close(dbapi_connection)                              |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\connection.py:309 in commit                                        |
+|                                                                             |
+|   306     def commit(self) -> None:                                         |
+|   307         """Commit any pending transaction to the database."""         |
+|   308         with self.lock:                                               |
+| > 309             self.wait(self._commit_gen())                             |
+|   310                                                                       |
+|   311     def rollback(self) -> None:                                       |
+|   312         """Roll back to the start of any pending transaction."""      |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\connection.py:495 in wait                                          |
+|                                                                             |
+|   492         `!timeout` seconds.                                           |
+|   493         """                                                           |
+|   494         try:                                                          |
+| > 495             return waiting.wait(                                      |
+|   496                 gen, self.pgconn.socket, interval=interval,           |
+|       timeout=timeout                                                       |
+|   497             )                                                         |
+|   498         except _INTERRUPTED:                                          |
+|                                                                             |
+| in psycopg_binary._psycopg.wait_c:360                                       |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\_connection_base.py:592 in _commit_gen                             |
+|                                                                             |
+|   589         if self.pgconn.transaction_status == IDLE:                    |
+|   590             return                                                    |
+|   591                                                                       |
+| > 592         yield from self._exec_command(b"COMMIT")                      |
+|   593                                                                       |
+|   594         if self._pipeline:                                            |
+|   595             yield from self._pipeline._sync_gen()                     |
+|                                                                             |
+| C:\Users\Shaun\OneDrive\Desktop\visual-task-factory\.venv\Lib\site-packages |
+| \psycopg\_connection_base.py:478 in _exec_command                           |
+|                                                                             |
+|   475         else:                                                         |
+|   476             self.pgconn.send_query_params(command, None,              |
+|       result_format=result_format)                                          |
+|   477                                                                       |
+| > 478         results: list[PGresult] = (yield from                         |
+|       generators.execute(self.pgconn))                                      |
+|   479         if len(results) != 1:                                         |
+|   480             raise e.InternalError(                                    |
+|   481                 f"received {len(results)} results from command        |
+|       {command.decode()!r}"                                                 |
+|                                                                             |
+| in execute:116                                                              |
+|                                                                             |
+| in fetch_many:180                                                           |
+|                                                                             |
+| in psycopg_binary._psycopg.fetch_many:171                                   |
+|                                                                             |
+| in fetch:235                                                                |
++-----------------------------------------------------------------------------+
+OperationalError: (psycopg.OperationalError) consuming input failed: server 
+closed the connection unexpectedly
+        This probably means the server terminated abnormally
+        before or while processing the request.
+server closed the connection unexpectedly
+        This probably means the server terminated abnormally
+        before or while processing the request.
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+gemini/gemini-3.1-flash-lite containment_margin_px: 30 trials, 4 reversals, threshold 4.0
