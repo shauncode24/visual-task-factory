@@ -35,7 +35,7 @@ Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59
 - Backend: Python 3.11+, Pydantic v2, FastAPI + Uvicorn, SQLAlchemy (Postgres; SQLite fallback via `DATABASE_URL`), Typer CLI, Pytest.
 - Rendering: Matplotlib (charts), Pillow (spatial), NumPy. Geometry GT: Shapely. Fidelity: OpenCV.
 - Stats: NumPy, SciPy, statsmodels, pandas. Reports: ReportLab.
-- Frontend: React + TypeScript (Vite), Tailwind, Recharts, TanStack Query, React Router. TS types generated with `openapi-typescript`.
+- Frontend: React + JavaScript (Vite), Tailwind, Recharts, TanStack Query, React Router.
 - Packaging: Docker + `docker-compose`.
 
 ## Repo layout

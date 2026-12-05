@@ -184,8 +184,7 @@ One engine; each image family is a plug-in implementing the same interface (§5.
 | Database | PostgreSQL via SQLAlchemy (swappable to SQLite through `DATABASE_URL`) |
 | Stats | NumPy, SciPy, statsmodels (or custom Wilson/McNemar), pandas |
 | CLI | Typer |
-| Frontend | React + TypeScript (Vite), Tailwind CSS, Recharts, TanStack Query, React Router |
-| Types | `openapi-typescript` generates TS types from the FastAPI OpenAPI schema |
+| Frontend | React + JavaScript (Vite), Tailwind CSS, Recharts, TanStack Query, React Router |
 | Reports | ReportLab (PDF), pandas (CSV/JSON) |
 | Testing | Pytest (backend), Vitest optional (frontend) |
 | Packaging | Docker + `docker-compose` (one command to run the stack) |
@@ -616,7 +615,7 @@ Requirements: ≥ 3 models, ≥ 2 distinct providers, at least one small/local m
 
 ## 9. Backend API (FastAPI)
 
-OpenAPI schema is auto-generated; TypeScript types are generated from it (`openapi-typescript`). Pydantic models are shared across pipeline and API.
+OpenAPI schema is auto-generated. Pydantic models are shared across pipeline and API.
 
 | Endpoint | Purpose |
 |---|---|
@@ -653,7 +652,7 @@ OpenAPI schema is auto-generated; TypeScript types are generated from it (`opena
 
 ---
 
-## 10. Frontend (React + TypeScript)
+## 10. Frontend (React + JavaScript)
 
 - Vite, Tailwind, Recharts, TanStack Query, React Router.
 - Global filter bar (§5.5.3) in a shared context; URL query params keep filtered views shareable.
@@ -685,7 +684,7 @@ visual-task-factory/
 │  │  ├─ api/                 # FastAPI routers
 │  │  └─ cli.py               # Typer CLI
 │  └─ tests/
-├─ frontend/                  # Vite + React + TS
+├─ frontend/                  # Vite + React + JS
 ├─ data/                      # generated scenes (git-ignored except samples/)
 ├─ results/                   # result exports (committed)
 ├─ logs/                      # per-stage logs (committed for submission)
@@ -856,6 +855,7 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 | D28 | Spatial plug-in design: shapes the question names have ids starting `t`; `color_similarity` recolours only unnamed shapes (all shapes in counting scenes) and `distractors` never change the answer, so a minimal pair keeps its question; shapes are drawn without anti-aliasing; counting scenes have no occlusion; the containment case follows the scene seed so yes/no balances; the plan is 18 containment and 12 counting groups (150 images) plus 10 controls and 10 unanswerable scenes (170); the text-twin is a JSON list with vertices for polygons | §5.1.4 and §6.3 do not define these; the D24 scope |
 | D29 | Staircase: three knobs (`distance_ratio` is out of scope, D24); `containment_margin_px` trials use only inside and protruding cases, balanced in blocks of four; every model sees the same scene at the same knob, level and trial; an `api_error` is retried up to three times and otherwise stops that model, never counted as wrong | A disjoint pair's gap does not shrink with the knob, so it would stay easy at every level |
 | D30 | The API is extended for the dashboard (§9, §9.1): runs can be started with filters, watched, paused, resumed and stopped, and every item exposes its full history. Runs started this way are kept apart from the reported results | Participant requirement: the whole pipeline can be triggered by hand and is fully visible |
+| D31 | The frontend is React + JavaScript (`.jsx`/`.js`), superseding the TypeScript part of D8 (React, not Streamlit, still stands). `openapi-typescript` and the generated API types are dropped; FastAPI still publishes the OpenAPI schema | Participant decision, 5 Dec |
 
 ---
 

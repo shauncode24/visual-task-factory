@@ -1,4 +1,4 @@
-"""Response shapes of the API (the TypeScript types are generated from these)."""
+"""Response shapes of the API."""
 
 from __future__ import annotations
 

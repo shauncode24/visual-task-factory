@@ -304,16 +304,16 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **11.10** [P2] `GET /api/datasets`, `/api/scenes`, `/api/scenes/{id}`, `/api/questions`. *Done when:* filters work.
 - [x] **11.11** [P2] `GET/POST /api/audit`. *Done when:* a decision can be posted.
 - [x] **11.12** [P3] `GET/POST /api/eval-runs`, `/api/export/{run}.csv|json`, `/api/reports/{run}.pdf`. *Done when:* downloads work.
-- [x] **11.13** Generate TS types: `openapi-typescript http://localhost:8000/openapi.json -o frontend/src/api/types.ts`. *Done when:* file generated.
+- [x] **11.13** Dropped by D31: the frontend is JavaScript, so no API types are generated.
 - [x] **11.14** API smoke tests (pytest + TestClient). *Done when:* green.
 
 ---
 
 ## PHASE 12 — React dashboard [P1 → P2] (Sat night + Sun morning)
 
-- [ ] **12.1** Scaffold Vite + React + TS; install Tailwind, Recharts, TanStack Query, React Router. *Done when:* dev server runs.
-- [ ] **12.2** API client + query hooks using generated types. *Done when:* `/api/health` fetched.
-- [ ] **12.3** App shell: nav, routes, loading/empty/error components. *Done when:* all routes render placeholders.
+- [x] **12.1** Scaffold Vite + React + JS; install Tailwind, Recharts, TanStack Query, React Router. *Done when:* dev server runs.
+- [x] **12.2** API client + query hooks. *Done when:* `/api/health` fetched.
+- [x] **12.3** App shell: nav, routes, loading/empty/error components. *Done when:* all routes render placeholders.
 - [ ] **12.4** `MetricCard` (value + CI + n). *Done when:* renders with props.
 - [ ] **12.5** Overview view. *Done when:* real data shown.
 - [ ] **12.6** `AccuracyBarChart` (zero baseline, CI whiskers, chance line, consistent model colours). *Done when:* renders.
