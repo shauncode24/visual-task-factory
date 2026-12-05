@@ -5,7 +5,7 @@ Each step is one action with a **Done when** check. Do them in order; tick the b
 **Git is manual:** only the user commits, tags and pushes. Agents never do; at such steps (including “committed” checks) they stop and ask the user.
 **Ollama:** if it is needed but not installed, not running or missing the model, agents alert the user with the exact fix (see `CLAUDE.md`).
 
-**Clock:** the data freeze has no fixed time (spec D30). Submit Sun 6 Dec by ~6 PM (hard deadline 11:59 PM IST).
+**Clock:** submit Sun 6 Dec by ~6 PM (hard deadline 11:59 PM IST).
 Tonight's goal is P0 only: charts pipeline + first eval run started. Everything else follows the priority order in spec §15.
 
 Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` nice-to-have
@@ -261,7 +261,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ---
 
-## PHASE 9 — Audit and freeze [P0]
+## PHASE 9 — Audit [P0]
 
 - [x] **9.1** Implement `vtf audit --queue all_fail`: lists items every model failed plus control failures. *Done when:* list produced.
 - [x] **9.2** Review each item: image correct? question unambiguous? answer right? *Done when:* every item has a decision.
@@ -271,8 +271,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **9.6** Write `docs/MANUAL_FIXES.md` from the audit log. *Done when:* every entry has what/why/before/after.
 - [x] **9.7** Run `pytest -q | tee logs/pytest.txt`. *Done when:* all green.
 - [x] **9.8** Write `results/metrics.json` (images generated/rejected + reasons, fidelity pass rate, calls, API failure rate, latency). *Done when:* file exists.
-- [ ] **9.9** **FREEZE once all runs are done:** no more generation or evaluation after it. (User, manual) Tag `git tag freeze-1`. *Done when:* tag pushed.
-- [ ] **9.10** Export frozen data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
+- [ ] **9.10** Export data: `vtf export --run <id> --format csv` and `json` into `results/`. *Done when:* files committed.
 
 ---
 
@@ -340,7 +339,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [ ] **13.1** Backend `Dockerfile`. *Done when:* image builds.
 - [ ] **13.2** Frontend `Dockerfile` (build + serve). *Done when:* image builds.
 - [ ] **13.3** `docker-compose.yml` (postgres + api + web), env from `.env`. *Done when:* `docker-compose up` starts all three.
-- [ ] **13.4** Seed command to load frozen `results/` into the DB on first start. *Done when:* dashboard shows data after fresh compose.
+- [ ] **13.4** Seed command to load `results/` into the DB on first start. *Done when:* dashboard shows data after fresh compose.
 - [ ] **13.5** Verify SQLite fallback via `DATABASE_URL`. *Done when:* runs without Postgres.
 - [ ] **13.6** [P3] ReportLab PDF report. *Done when:* PDF opens with tables and key charts.
 
@@ -352,8 +351,8 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 
 ### 13C. Video (3–4 min, spec §16.1)
 - [ ] **13.11** Write `docs/VIDEO_SCRIPT.md` with the six sections and timings. *Done when:* approx. 3:30 total.
-- [ ] **13.12** Prepare demo path: pipeline diagram, a fidelity rejection, an all-fail audit item, one minimal pair, one decomposition, one breakpoint curve, a failure drill-down. *Done when:* every item exists in frozen data.
-- [ ] **13.13** Record screen + voice from frozen data (no live API calls). *Done when:* one full take.
+- [ ] **13.12** Prepare demo path: pipeline diagram, a fidelity rejection, an all-fail audit item, one minimal pair, one decomposition, one breakpoint curve, a failure drill-down. *Done when:* every item exists in the data.
+- [ ] **13.13** Record screen + voice. *Done when:* one full take.
 - [ ] **13.14** Trim, check audio, export. *Done when:* 3–4 min file.
 
 ### 13D. Submission

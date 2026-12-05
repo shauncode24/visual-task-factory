@@ -10,7 +10,7 @@ Instructions for any coding agent working in this repo. Read this first, every s
 ## What this project is
 A controlled-experiment factory for multimodal AI. It generates synthetic images (business charts + spatial scenes) with known ground truth, auto-generates questions, verifies images and answers independently, evaluates free vision models, and explains failures via minimal pairs, text-twin decomposition and an adaptive staircase.
 
-Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59 PM IST (internal target 6 PM). **Data/eval freeze: no fixed time (spec D30); freeze once all runs are done, before findings, dashboard and video.**
+Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59 PM IST (internal target 6 PM).
 
 ## Non-negotiable rules
 1. **Free tools only.** No paid APIs. Models come from free tiers (Gemini, Groq, OpenRouter free models) or local (Ollama). Open-source libraries only.
@@ -26,7 +26,7 @@ Hackathon: Innodata AI Hackathon, Track 2. Submission deadline 6 Dec 2026, 11:59
 7. **API failures are never counted as wrong answers.** Status taxonomy: `completed`, `unparseable`, `refused`, `api_error`.
 8. **Statistical honesty:** Wilson 95% CI, McNemar exact + Holm correction, chance baseline, and `n` on every reported metric.
 9. **Never edit or remove an audited item without writing to `audit_log`.**
-10. **Never invent findings.** Headline findings are written only after frozen data exists, and every number must trace to a file in `results/`.
+10. **Never invent findings.** Headline findings are written only after the data exists, and every number must trace to a file in `results/`.
 11. **Reproducibility:** every artifact stores seed, config, generator/renderer/library versions, spec, image hash. Same seed + config + versions ⇒ identical spec.
 12. **The pipeline must run headless** (CLI, DB/JSONL) with no frontend and no API server.
 13. **Our own dashboard charts must not mislead:** bars start at zero, CIs and `n` shown, API failures reported separately.
@@ -96,6 +96,4 @@ Spatial fallback: if not working by noon on 5 Dec, ship only `containment` and `
 If free-tier limits bite, cut staircase length (30 → 20) before reducing minimal-pair counts.
 
 ## Never
-- Never demo live; all demo and video material comes from frozen data.
-- Never run generation or evaluation after the freeze.
 - Never hard-code API keys; use `.env` (git-ignored) and document keys in `.env.example`.

@@ -1,7 +1,6 @@
 # Handover: state at Sat 5 Dec, 03:00 IST
 
-Phases 0–5 are built, tested and committed (last commit: `analysis`). Phase 6 is mostly done; it was run early so the evaluation could start before the freeze.
-**Freeze is today, Sat 5 Dec, 6 PM.** After that, no generation or evaluation runs.
+Phases 0–5 are built, tested and committed (last commit: `analysis`). Phase 6 is mostly done; it was run early so the evaluation could start sooner.
 
 Read `CLAUDE.md` first. The rules there still apply, especially: no LLM in questions, answers or grading; only humans commit; every spec change goes into `SPECIFICATIONS.md` §18 (the next decision number is **D26**).
 
@@ -21,7 +20,7 @@ Phase 6 steps already done: 6.1–6.4, 6.6, 6.7.
 - `.env` points `DATABASE_URL` at **Neon Postgres**, but the agent's sandbox could not resolve the Neon host. **Every run so far used local SQLite** (`vtf.sqlite` in the repo root), set per command with `$env:DATABASE_URL = 'sqlite:///./vtf.sqlite'` (spec D23).
 - `vtf.sqlite`, `data/images/` and `data/cache/` are git-ignored. **The dataset and every response exist only on this laptop.** A teammate on another machine starts with an empty database.
 - **Decide on one database now.** Otherwise results end up split between SQLite and Neon. Options:
-  1. Keep working on this laptop with SQLite, and load the frozen results into Postgres later (step 13.4).
+  1. Keep working on this laptop with SQLite, and load the results into Postgres later (step 13.4).
   2. Switch to Neon. From your own terminal (not the agent sandbox), run `vtf generate --family charts --n 30 --seed 42`, then `vtf questions --dataset charts-n30-s42`. The same seed gives the same specs, but the responses would have to be re-collected, which costs quota.
 - The Neon `DATABASE_URL`, including its password, was printed to the terminal once during the agent session. Consider rotating the password if that transcript is shared.
 

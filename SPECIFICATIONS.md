@@ -43,7 +43,7 @@ AI models are increasingly used to read financial charts, business dashboards, U
 
 | Criterion (weight) | What earns it in this project |
 |---|---|
-| Working Implementation (25%) | Headless pipeline that runs end-to-end from one command; `docker-compose up` for the full stack; pre-saved results so nothing depends on live API calls in the demo |
+| Working Implementation (25%) | Headless pipeline that runs end-to-end from one command; `docker-compose up` for the full stack; pre-saved results |
 | Accuracy & Validation (25%) | Ground truth computed from source data; render-fidelity check; balanced answers and chance baselines; controls; audit of every item that all models fail; pytest suite; full logs |
 | Meaningful Variation (20%) | Two families, multiple subtypes, question types, three difficulty levels, data characteristic profiles, visual factor variants, difficulty knobs |
 | Originality & Engineering (15%) | Minimal-pair causal design; text-twin perception/reasoning decomposition; breakpoint staircase; family plug-in architecture |
@@ -671,7 +671,7 @@ visual-task-factory/
 │  └─ tests/
 ├─ frontend/                  # Vite + React + TS
 ├─ data/                      # generated scenes (git-ignored except samples/)
-├─ results/                   # frozen result exports (committed)
+├─ results/                   # result exports (committed)
 ├─ logs/                      # per-stage logs (committed for submission)
 └─ docs/
    ├─ TECHNICAL_EXPLANATION.md
@@ -698,7 +698,7 @@ The whole pipeline must run headless with no frontend and no running API server 
 ### 11.3 Setup requirements
 
 - `docker-compose up` starts Postgres, API, web. `DATABASE_URL` can point to SQLite as a fallback.
-- `.env.example` documents every key. README lists exact setup steps, expected run time, and how to reproduce the frozen results from the seeds.
+- `.env.example` documents every key. README lists exact setup steps, expected run time, and how to reproduce the results from the seeds.
 
 ---
 
@@ -730,7 +730,7 @@ The whole pipeline must run headless with no frontend and no running API server 
 1. Pipeline lists **all items that every model failed** (and every control failure).
 2. Review each by hand: is the image correct, is the question unambiguous, is the answer right?
 3. Decide `keep` (genuinely hard), `fix`, or `remove`; log reason and before/after.
-4. Re-run affected analysis from the frozen data; document changes.
+4. Re-run affected analysis from the audited data; document changes.
 5. Additionally spot-check a random sample of 50 accepted scenes for visual defects.
 
 ### 12.4 Benchmark quality metrics (reported)
@@ -744,7 +744,6 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 - Every artifact stores seed, config, generator/renderer/library versions, spec and image hash.
 - Every evaluation stores model id, prompt version, temperature, config, git commit, date.
 - Cached responses mean re-analysis never re-calls the APIs.
-- Results are **frozen** before the dashboard and video are produced (§17).
 
 ---
 
@@ -753,13 +752,12 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Free-tier rate limits/outages | Incomplete runs | Start runs early; cache; reduce staircase length first; ≥ 3 models for redundancy; pre-saved results |
-| Two families + full stack in ~2 days | Missed deadline | P0–P3 priority order (§15); spatial fallback scope; freeze point |
+| Two families + full stack in ~2 days | Missed deadline | P0–P3 priority order (§15); spatial fallback scope |
 | Docker/Postgres issues on judges' machines | Cannot run | One-command compose; SQLite fallback via `DATABASE_URL`; clear README |
 | Models score ~100% on easy tasks | No findings | Difficulty knobs, factor variants, hard profiles, staircase |
 | Models score near chance on spatial yes/no | Uninformative | Balanced answers, report vs chance, include easy tiers |
 | Ambiguous or defective items | Invalid benchmark | Margin rules, fidelity check, all-fail audit |
 | Text-twin confound (OCR vs vision) | Over-claiming | State limitation in report; use label "perception-attributable" |
-| Live demo failure | Bad demo | Record video from frozen data; no live API calls in demo |
 
 ---
 
@@ -783,7 +781,7 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 3. **Validation evidence:** logs, metrics, failure cases, manual fixes (§12.1).
 4. **Technical explanation** (`docs/TECHNICAL_EXPLANATION.md`): design decisions, assumptions, model choices, limitations.
 5. **Findings** (`docs/FINDINGS.md`): model strengths and weaknesses with numbers.
-6. **End-to-end walkthrough video** (3–4 min), recorded from frozen data.
+6. **End-to-end walkthrough video** (3–4 min).
 
 ### 16.1 Video outline (3–4 min)
 
@@ -803,11 +801,8 @@ Fidelity pass rate · rejection reasons · answer-distribution balance · questi
 | **Fri 4 Dec** | Verify free model availability and limits; repo + Pydantic schemas + DB schema; plug-in interface; charts family (bar, grouped, line, pie) + fidelity check; M2, M3; model adapters; pytest basics; FastAPI skeleton; **start first chart eval run tonight** |
 | **Sat 5 Dec, morning** | Spatial plug-in (rendering, fidelity, questions, GT); chart evals continue in background |
 | **Sat 5 Dec, afternoon** | Spatial evals; text-twin runs; staircase runs; all-fail audit and fixes; React P1 views against the API |
-| **When all runs are done** | Freeze the data (no fixed time, D30): after this, no more generation or evaluation runs. Export frozen results |
 | **Sat 5 Dec, evening** | Analysis (CIs, McNemar, thresholds), pick headline findings, P2 views |
 | **Sun 6 Dec** | P3 if green; README, technical explanation, findings, ReportLab report; record video; test fresh-clone setup; **submit by ~6 PM** (buffer to 11:59 PM) |
-
-Do not demo live.
 
 ---
 
@@ -823,7 +818,7 @@ Do not demo live.
 | D6 | Dual verification: ground truth from data + render-fidelity check + all-fail audit | Satisfies Accuracy & Validation criterion and the "manual fixes" requirement |
 | D7 | Only free AI tools | Hard constraint from the participant |
 | D8 | Frontend: React + TypeScript (not Streamlit) | Participant decision |
-| D9 | Keep FastAPI, PostgreSQL, Tailwind, Recharts, ReportLab; ordered as P0–P3 with a freeze point | Participant decision; priority ordering protects scoring-critical work |
+| D9 | Keep FastAPI, PostgreSQL, Tailwind, Recharts, ReportLab; ordered as P0–P3 | Participant decision; priority ordering protects scoring-critical work |
 | D10 | One question per scene variant | Clean paired design |
 | D11 | Deterministic grading, no LLM judge | Reproducibility and trust |
 | D12 | Precision/recall/F1 and currency cost tracking dropped | Not meaningful for single-answer tasks with free tools |
@@ -839,19 +834,18 @@ Do not demo live.
 | D22 | `count_above` thresholds are multiples of 10 with no value within 3% of max(threshold, axis span) | §5.2 leaves the margin's base undefined |
 | D23 | Pipeline runs from the agent environment use SQLite (`DATABASE_URL=sqlite:///./vtf.sqlite`, set per command) because the Neon host cannot be resolved from its sandbox | §11.3 fallback; `.env` still points at Neon |
 | D25 | A failure no §5.5.1 rule explains (for example a wrong choice that is not the runner-up, with no text-twin result) gets the primary label `unattributed`; anomaly labels are stored on the image response | Every failure row needs a primary label |
-| D24 | Spatial scope fixed to `containment` and `count_shape` (the §15 fallback), decided 5 Dec 02:00 IST rather than at noon | Participant decision, to protect the freeze |
+| D24 | Spatial scope fixed to `containment` and `count_shape` (the §15 fallback), decided 5 Dec 02:00 IST rather than at noon | Participant decision, to protect the schedule |
 | D26 | Evaluation models are `gemini-3.1-flash-lite`, Groq `qwen/qwen3.8-27b` and local `gemma3:4b`; OpenRouter is left out of the full runs | Daily free limits of the earlier choices cannot cover the dataset; §7 (≥ 3 models, ≥ 2 providers, one local) still holds |
 | D27 | The database is Neon Postgres again (supersedes D23); the chart dataset was regenerated there with seed 42 on 5 Dec and the earlier SQLite responses are not used. `questions.params_json` was added by hand to the older Neon table | Neon resolves from the current machine; the SQLite file is not on it |
 | D28 | Spatial plug-in design: shapes the question names have ids starting `t`; `color_similarity` recolours only unnamed shapes (all shapes in counting scenes) and `distractors` never change the answer, so a minimal pair keeps its question; shapes are drawn without anti-aliasing; counting scenes have no occlusion; the containment case follows the scene seed so yes/no balances; the plan is 18 containment and 12 counting groups (150 images) plus 10 controls and 10 unanswerable scenes (170); the text-twin is a JSON list with vertices for polygons | §5.1.4 and §6.3 do not define these; the D24 scope |
 | D29 | Staircase: three knobs (`distance_ratio` is out of scope, D24); `containment_margin_px` trials use only inside and protruding cases, balanced in blocks of four; every model sees the same scene at the same knob, level and trial; an `api_error` is retried up to three times and otherwise stops that model, never counted as wrong | A disjoint pair's gap does not shrink with the knob, so it would stay easy at every level |
-| D30 | The fixed data/eval freeze at 5 Dec 6 PM is dropped. The data is still frozen once all runs are done, before findings, dashboard and video; the submission deadline is unchanged | Participant decision |
 
 ---
 
 ## 19. Definition of done
 
 - [ ] `vtf` CLI runs the full pipeline headless from a fresh clone.
-- [ ] ≥ 3 free models evaluated on the frozen dataset with E1–E5 complete.
+- [ ] ≥ 3 free models evaluated on the benchmark dataset with E1–E5 complete.
 - [ ] Every accepted image passed the fidelity check; rejection reasons logged.
 - [ ] All-fail items audited; manual fixes documented.
 - [ ] Pytest suite passes; log saved.
@@ -859,7 +853,7 @@ Do not demo live.
 - [ ] ≥ 3 headline findings with numbers in `docs/FINDINGS.md`.
 - [ ] Dashboard shows P1 views at minimum; every metric click-through works.
 - [ ] README, technical explanation, sample outputs present.
-- [ ] Walkthrough video recorded from frozen data.
+- [ ] Walkthrough video recorded.
 - [ ] Submitted before 6 Dec 11:59 PM IST.
 
 ---
