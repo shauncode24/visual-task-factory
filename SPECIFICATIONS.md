@@ -840,6 +840,9 @@ Do not demo live.
 | D23 | Pipeline runs from the agent environment use SQLite (`DATABASE_URL=sqlite:///./vtf.sqlite`, set per command) because the Neon host cannot be resolved from its sandbox | §11.3 fallback; `.env` still points at Neon |
 | D25 | A failure no §5.5.1 rule explains (for example a wrong choice that is not the runner-up, with no text-twin result) gets the primary label `unattributed`; anomaly labels are stored on the image response | Every failure row needs a primary label |
 | D24 | Spatial scope fixed to `containment` and `count_shape` (the §15 fallback), decided 5 Dec 02:00 IST rather than at noon | Participant decision, to protect the freeze |
+| D26 | Evaluation models are `gemini-3.1-flash-lite`, Groq `qwen/qwen3.8-27b` and local `gemma3:4b`; OpenRouter is left out of the full runs | Daily free limits of the earlier choices cannot cover the dataset; §7 (≥ 3 models, ≥ 2 providers, one local) still holds |
+| D27 | The database is Neon Postgres again (supersedes D23); the chart dataset was regenerated there with seed 42 on 5 Dec and the earlier SQLite responses are not used. `questions.params_json` was added by hand to the older Neon table | Neon resolves from the current machine; the SQLite file is not on it |
+| D28 | Spatial plug-in design: shapes the question names have ids starting `t`; `color_similarity` recolours only unnamed shapes (all shapes in counting scenes) and `distractors` never change the answer, so a minimal pair keeps its question; shapes are drawn without anti-aliasing; counting scenes have no occlusion; the containment case follows the scene seed so yes/no balances; the plan is 18 containment and 12 counting groups (150 images) plus 10 controls and 10 unanswerable scenes (170); the text-twin is a JSON list with vertices for polygons | §5.1.4 and §6.3 do not define these; the D24 scope |
 
 ---
 

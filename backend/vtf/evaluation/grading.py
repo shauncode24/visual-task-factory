@@ -94,7 +94,9 @@ def _normalise_value(value: object, answer_format: AnswerFormat, options: list[s
     if answer_format in _NUMERIC_FORMATS or answer_format is AnswerFormat.NOT_ANSWERABLE and not options:
         number = parse_number(value)
         if number is None:
-            return None
+            # "yes"/"no" to an unanswerable question is an answer (a hallucinated one)
+            word = normalise_text(str(value)).strip(" .!\"'")
+            return word if answer_format is AnswerFormat.NOT_ANSWERABLE and word in ("yes", "no") else None
         return int(number) if number.is_integer() else number
     if value is None or isinstance(value, list | dict):
         return None
@@ -117,6 +119,8 @@ def _fallback(text: str, answer_format: AnswerFormat, options: list[str] | None)
         return match.group(1).lower() if match else None
     number = parse_number(text)
     if number is None:
+        if answer_format is AnswerFormat.NOT_ANSWERABLE and (match := _YES_NO.search(text)):
+            return match.group(1).lower()
         return None
     return int(number) if number.is_integer() else number
 

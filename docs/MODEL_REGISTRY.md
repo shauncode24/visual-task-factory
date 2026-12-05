@@ -15,6 +15,8 @@ Requirements (spec §7): at least 3 models, at least 2 distinct providers, at le
 | 3 | OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | Yes | `:free` model, free-tier key | 2026-12-04 | 2.1 s. Tight daily cap |
 | 4 | Ollama (local) | `gemma3:4b` (digest `a2af6cc3eb7f`, Ollama 0.40.21) | Yes | Local | 2026-12-04 | Small/local model. 83 s cold load, 3.1 s warm |
 
+Evaluation set from 2026-12-05 (see change log): `gemini/gemini-3.1-flash-lite` (replaces #1; probed 2026-12-04 and again 2026-12-05, daily limit unknown), `groq/qwen/qwen3.8-27b` and `ollama/gemma3:4b`. #3 (OpenRouter) is not in the full runs.
+
 ## Observed limits
 
 | Model | Requests/min | Requests/day | Tokens | Source / rate-limit behaviour |
@@ -167,3 +169,4 @@ response: 'The square is red.'
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-04 | Initial selection of 4 models; `ollama/gemma3:4b` added to `MODELS` | Spec §7 asks for a small/local model; it has no request quota |
+| 2026-12-05 | `gemini-3.6-flash` replaced by `gemini-3.1-flash-lite`; OpenRouter dropped from `MODELS` | Observed free limits of 20 requests/day (`gemini-3.6-flash`) and 50/day (OpenRouter) cannot cover the dataset |

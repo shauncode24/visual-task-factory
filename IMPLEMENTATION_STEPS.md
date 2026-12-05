@@ -157,7 +157,7 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **4.4** Gemini adapter (temperature 0, fixed max tokens). *Done when:* returns an answer for the test image.
 - [x] **4.5** Groq adapter (OpenAI-compatible). *Done when:* returns an answer.
 - [x] **4.6** OpenRouter adapter. *Done when:* returns an answer.
-- [ ] **4.7** Ollama adapter (if installed). If Ollama is not installed, not running or missing the model, report which one and how to fix it. *Done when:* returns an answer, and each of those three cases gives its own clear message.
+- [x] **4.7** Ollama adapter (if installed). If Ollama is not installed, not running or missing the model, report which one and how to fix it. *Done when:* returns an answer, and each of those three cases gives its own clear message.
 - [x] **4.8** Retry manager: exponential backoff on 429/5xx/timeout, max 4 attempts; final failure → `api_error`. *Done when:* simulated 429 retries then succeeds/fails correctly.
 - [x] **4.9** Per-provider concurrency limit + simple rate limiter (requests/min config). *Done when:* never exceeds config in a test.
 - [x] **4.10** Response cache keyed by (model, prompt version, image hash or text, question id, condition, attempt index), stored in DB or on disk. *Done when:* second identical call makes no HTTP request.
@@ -215,36 +215,36 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 **Decided 5 Dec (spec D24): build only `containment` and `count_shape`.** Skip 7.12–7.14 and the `overlap`, `closer_to` and `direction` templates in 7.20; the `distance_ratio` staircase knob goes with them.
 
 ### 7A. Generation and rendering
-- [ ] **7.1** Colour palette constants (10 nameable colours) + adjacent-hue set (red/orange/pink). *Done when:* defined with RGB values.
-- [ ] **7.2** Shape primitives with Shapely polygons for circle, rectangle, triangle. *Done when:* each yields a valid polygon.
-- [ ] **7.3** Placement sampler: random non-overlapping placement on 640×640 with min gaps (unless the relation demands overlap). *Done when:* test shows no unintended overlap.
-- [ ] **7.4** Unique-referent guarantee (colour+shape unique except for counting). *Done when:* test over 500 seeds.
-- [ ] **7.5** Pillow renderer: white background, solid fill, 2 px dark outline. *Done when:* image saves cleanly.
-- [ ] **7.6** Factor `distractors` (0 / 8 extra shapes, still unique referents). *Done when:* variant differs only by extras.
-- [ ] **7.7** Factor `color_similarity` (wide / adjacent hues). *Done when:* palettes apply.
-- [ ] **7.8** Factor `background_noise` (speckle + faint texture). *Done when:* noise visible but shapes still segmentable.
-- [ ] **7.9** Factor `degrade`. *Done when:* same as charts.
+- [x] **7.1** Colour palette constants (10 nameable colours) + adjacent-hue set (red/orange/pink). *Done when:* defined with RGB values.
+- [x] **7.2** Shape primitives with Shapely polygons for circle, rectangle, triangle. *Done when:* each yields a valid polygon.
+- [x] **7.3** Placement sampler: random non-overlapping placement on 640×640 with min gaps (unless the relation demands overlap). *Done when:* test shows no unintended overlap.
+- [x] **7.4** Unique-referent guarantee (colour+shape unique except for counting). *Done when:* test over 500 seeds.
+- [x] **7.5** Pillow renderer: white background, solid fill, 2 px dark outline. *Done when:* image saves cleanly.
+- [x] **7.6** Factor `distractors` (0 / 8 extra shapes, still unique referents). *Done when:* variant differs only by extras.
+- [x] **7.7** Factor `color_similarity` (wide / adjacent hues). *Done when:* palettes apply.
+- [x] **7.8** Factor `background_noise` (speckle + faint texture). *Done when:* noise visible but shapes still segmentable.
+- [x] **7.9** Factor `degrade`. *Done when:* same as charts.
 
 ### 7B. Relation scene builders with margin rules (spec §5.1.4)
-- [ ] **7.10** Containment yes-case: inner clearance ≥ 8 px. *Done when:* Shapely check passes.
-- [ ] **7.11** Containment no-case: disjoint or protruding ≥ 8 px (alternate 50/50). *Done when:* Shapely check passes.
-- [ ] **7.12** Overlap yes-case: intersection ≥ 5% of smaller area; no-case: gap ≥ 8 px. *Done when:* checks pass.
-- [ ] **7.13** Closer-to: relative distance difference ≥ 0.20; accept `distance_ratio` knob override. *Done when:* check passes.
-- [ ] **7.14** Direction (left/right/above/below): |Δ| ≥ 24 px, balanced yes/no. *Done when:* check passes.
-- [ ] **7.15** Counting: 1–15 shapes, each ≥ 70% visible, no occlusion beyond that. *Done when:* check passes.
-- [ ] **7.16** Knob override `containment_margin_px`. *Done when:* generated clearance equals the level.
+- [x] **7.10** Containment yes-case: inner clearance ≥ 8 px. *Done when:* Shapely check passes.
+- [x] **7.11** Containment no-case: disjoint or protruding ≥ 8 px (alternate 50/50). *Done when:* Shapely check passes.
+- [ ] **7.12** (Skipped, D24) Overlap yes-case: intersection ≥ 5% of smaller area; no-case: gap ≥ 8 px. *Done when:* checks pass.
+- [ ] **7.13** (Skipped, D24) Closer-to: relative distance difference ≥ 0.20; accept `distance_ratio` knob override. *Done when:* check passes.
+- [ ] **7.14** (Skipped, D24) Direction (left/right/above/below): |Δ| ≥ 24 px, balanced yes/no. *Done when:* check passes.
+- [x] **7.15** Counting: 1–15 shapes, each ≥ 70% visible, no occlusion beyond that. *Done when:* check passes.
+- [x] **7.16** Knob override `containment_margin_px`. *Done when:* generated clearance equals the level.
 
 ### 7C. Spatial fidelity, questions, GT
-- [ ] **7.17** Segment shapes by fill colour (OpenCV), compute centroids/areas/bboxes. *Done when:* detected count equals spec.
-- [ ] **7.18** Compare with spec (2 px centroid, 3% area). *Done when:* clean renders pass.
-- [ ] **7.19** Verify pairwise relations in pixels (overlap, containment). *Done when:* matches Shapely truth.
-- [ ] **7.20** M2 templates for `containment`, `overlap`, `closer_to`, `direction`, `count_shape`, plus unanswerable ("the purple hexagon") and control. *Done when:* produced for each.
-- [ ] **7.21** M3 answers via Shapely/counting. *Done when:* returns expected answers.
-- [ ] **7.22** Second independent reference implementation + 1,000-spec cross-check test. *Done when:* green.
-- [ ] **7.23** Spatial `serialize_for_text` as JSON object list (shape, colour, centroid, size). *Done when:* output valid JSON.
-- [ ] **7.24** Yes/No 50/50 balance test per type per difficulty. *Done when:* green.
-- [ ] **7.25** Run `vtf generate --family spatial --n 30` then `vtf questions`. *Done when:* ≈ 150 scenes + extras accepted.
-- [ ] **7.26** Eyeball 10 spatial images. *Done when:* no defects.
+- [x] **7.17** Segment shapes by fill colour (OpenCV), compute centroids/areas/bboxes. *Done when:* detected count equals spec.
+- [x] **7.18** Compare with spec (2 px centroid, 3% area). *Done when:* clean renders pass.
+- [x] **7.19** Verify pairwise relations in pixels (overlap, containment). *Done when:* matches Shapely truth.
+- [x] **7.20** M2 templates for `containment`, `overlap`, `closer_to`, `direction`, `count_shape`, plus unanswerable ("the purple hexagon") and control. *Done when:* produced for each.
+- [x] **7.21** M3 answers via Shapely/counting. *Done when:* returns expected answers.
+- [x] **7.22** Second independent reference implementation + 1,000-spec cross-check test. *Done when:* green.
+- [x] **7.23** Spatial `serialize_for_text` as JSON object list (shape, colour, centroid, size). *Done when:* output valid JSON.
+- [x] **7.24** Yes/No 50/50 balance test per type per difficulty. *Done when:* green.
+- [x] **7.25** Run `vtf generate --family spatial --n 30` then `vtf questions`. *Done when:* ≈ 150 scenes + extras accepted.
+- [x] **7.26** Eyeball 10 spatial images. *Done when:* no defects.
 - [ ] **7.27** (User, manual) Commit: "spatial plugin".
 
 ---
