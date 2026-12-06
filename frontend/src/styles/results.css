@@ -89,3 +89,5 @@ a.fail-seg { text-decoration: none; }
 .replay-foot { margin: 8px 0 0; color: var(--muted); }
 .replay-foot a { color: var(--ink); font-weight: 600; }
 @media (max-width: 900px) { .replay-body { grid-template-columns: 1fr; } }
+
+.tab-about { margin: 12px 0 14px; max-width: 80ch; line-height: 1.5; }

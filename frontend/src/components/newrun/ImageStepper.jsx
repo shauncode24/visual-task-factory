@@ -32,7 +32,7 @@ export default function ImageStepper({ images }) {
         {SUBTYPE[shown.subtype] ?? shown.subtype} · {FACTOR[shown.factor] ?? shown.factor}
       </p>
       <p className="cap muted step-count">
-        Image {at + 1} of {images.length}{at === 0 ? " (newest)" : ""}
+        Image {images.length - at} of {images.length}{at === 0 ? " (newest)" : ""}
         {at > 0 && <button type="button" className="linklike" onClick={() => setPinned(null)}>Back to newest</button>}
       </p>
     </div>
