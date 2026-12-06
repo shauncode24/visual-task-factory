@@ -32,6 +32,7 @@ DATABASE_URL: str = normalize_database_url(
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
 GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
 OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
+NVIDIA_API_KEY: str = os.getenv("NVIDIA_API_KEY", "")
 OLLAMA_HOST: str = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
 MODELS_RAW: str = os.getenv("MODELS", "")

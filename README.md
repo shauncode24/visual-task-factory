@@ -91,7 +91,7 @@ seed, spec and versions give the same pixels.
 | Key | Purpose |
 |---|---|
 | `DATABASE_URL` | Default `sqlite:///./vtf.sqlite` (local file). A `postgresql://…` URL also works |
-| `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` | Free-tier keys, only for the models you call |
+| `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY` | Free-tier keys, only for the models you call |
 | `OLLAMA_HOST` | Local Ollama server, default `http://localhost:11434` |
 | `MODELS` | Comma-separated `provider/model-id` list, e.g. `gemini/gemini-3.1-flash-lite,ollama/gemma3:4b` |
 

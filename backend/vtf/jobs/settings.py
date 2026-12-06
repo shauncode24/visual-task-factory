@@ -54,7 +54,8 @@ KNOB_LABELS = {
 
 # requests per day allowed by the free tier (docs/MODEL_REGISTRY.md); a warning only
 DAILY_CALLS = {"gemini": 500, "groq": 85}
-DEFAULT_LATENCY_S = {"gemini": 3.0, "groq": 3.0, "openrouter": 5.0, "ollama": 20.0}
+DEFAULT_LATENCY_S = {"gemini": 3.0, "groq": 3.0, "openrouter": 5.0, "nvidia": 8.0,
+                     "ollama": 20.0}
 SECONDS_PER_IMAGE = 0.6  # render plus fidelity check
 
 PRESETS = {

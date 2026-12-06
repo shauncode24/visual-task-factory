@@ -169,6 +169,14 @@ class OpenRouterAdapter(OpenAIStyleAdapter):
     key_name = "OPENROUTER_API_KEY"
 
 
+class NvidiaAdapter(OpenAIStyleAdapter):
+    """NVIDIA's hosted catalog (build.nvidia.com): same request format, free rate-limited key."""
+
+    provider = "nvidia"
+    url = "https://integrate.api.nvidia.com/v1/chat/completions"
+    key_name = "NVIDIA_API_KEY"
+
+
 class OllamaAdapter(ProviderAdapter):
     provider = "ollama"
 
@@ -203,9 +211,11 @@ ADAPTERS: dict[str, type[ProviderAdapter]] = {
     "gemini": GeminiAdapter,
     "groq": GroqAdapter,
     "openrouter": OpenRouterAdapter,
+    "nvidia": NvidiaAdapter,
     "ollama": OllamaAdapter,
 }
-API_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+API_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
+            "nvidia": "NVIDIA_API_KEY"}
 
 
 def split_model_id(full_id: str) -> tuple[str, str]:

@@ -18,6 +18,8 @@ MAIN_NAME = "Main results (5 Dec 2026)"
 MAIN_EVAL_RUNS = (
     "RUN-charts-gemini-1", "RUN-charts-ollama-1", "RUN-charts-groq-1",
     "RUN-spatial-gemini-1", "RUN-spatial-ollama-1",
+    # added when they exist (a run that is not stored yet is skipped)
+    "RUN-charts-nvidia-1", "RUN-spatial-nvidia-1",
 )
 MAIN_STAIR_RUNS = ("RUN-staircase-1",)
 
