@@ -19,7 +19,7 @@ to a model. Built for the Innodata AI Hackathon, Track 2.
 |---|---|
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | Results, each number traced to a file in `results/` |
 | [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) | Architecture, design decisions, assumptions, model choices, limitations |
-| [`SPECIFICATIONS.md`](SPECIFICATIONS.md) | The full specification and decisions log (D1–D33) |
+| [`SPECIFICATIONS.md`](SPECIFICATIONS.md) | The full specification and decisions log (D1–D37) |
 | [`docs/MANUAL_FIXES.md`](docs/MANUAL_FIXES.md) | Every audit decision with its reason |
 | [`docs/MODEL_REGISTRY.md`](docs/MODEL_REGISTRY.md) | Exact model ids, dates and observed free-tier limits |
 | [`data/samples/`](data/samples/README.md) | Sample images with their questions and ground truth |
@@ -28,11 +28,13 @@ to a model. Built for the Innodata AI Hackathon, Track 2.
 
 From `docs/FINDINGS.md` (data of 5 Dec 2026; 95% intervals; Holm-corrected exact McNemar tests):
 
-- **Gemini 3.1 Flash-Lite beats local Gemma 3 4B on the same images:** charts 40/50 = 80% vs
-  19/50 = 38% (difference 42 points, 28–56); shape scenes 24/30 = 80% vs 14/30 = 47%
+- **Three models were fully compared on the same images.** Charts: NVIDIA Nemotron 45/50 = 90%,
+  Gemini 3.1 Flash-Lite 40/50 = 80%, local Gemma 3 4B 19/50 = 38%. Shape scenes: 30/30, 24/30,
+  14/30. Both hosted models beat Gemma clearly (Holm p ≤ 0.012); Nemotron's lead over Gemini is
+  **not** significant after correction (charts p = 0.91, spatial p = 0.16)
   (`accuracy.csv`, `model_comparison.csv`).
 - **Gemini's chart errors are mostly errors of seeing:** from the same data as text it scores
-  48/50 = 96% against 40/50 = 80% from the image (Holm p = 0.031); 8 of its 10 image failures
+  48/50 = 96% against 40/50 = 80% from the image (Holm p = 0.047); 8 of its 10 image failures
   were answered correctly from text (`image_vs_text.csv`).
 - **Counting shapes is the weak spot:** Gemini 6/12, Gemma 1/12 on clean counting scenes, against
   18/18 and 13/18 on containment (`accuracy.csv`).
@@ -40,10 +42,14 @@ From `docs/FINDINGS.md` (data of 5 Dec 2026; 95% intervals; Holm-corrected exact
   (`difficulty.csv`).
 - **No single visual factor had a significant effect after Holm correction** with 20–30 pairs
   each (`factor_effects.csv`).
-- All 535 generated images passed the render-fidelity check; 13 of 1,126 model calls failed and
-  are reported apart, never counted as wrong (`metrics.json`).
+- **Hiding the printed value labels did not change the breakpoints:** Gemini still never failed at
+  a 1% gap between bars (30/30), and Gemma's thresholds were about the same (8.8% against 8.5%)
+  (`breakpoints.csv`).
+- All 638 generated images passed the render-fidelity check; 13 of 1,731 stored model calls failed
+  and are reported apart, never counted as wrong (`metrics.json`).
 
-Only two models finished the full set: Groq's free daily limit stopped the third after 28 calls.
+Three models finished the full set; Groq's free daily limit stopped a fourth after 28 calls, so it
+is not compared.
 See the limitations in `docs/FINDINGS.md`.
 
 ## Quick start: the dashboard with the stored results (Docker)
@@ -60,7 +66,7 @@ docker compose up --build
 Open **http://localhost:8090** (the API and its docs are at http://localhost:8000/docs).
 
 On first start the API loads `results/db_snapshot/` into its own Postgres container: every
-dataset, question, answer, failure label, breakpoint trial and audit decision, and the 553 scene
+dataset, question, answer, failure label, breakpoint trial and audit decision, and the 656 scene
 images (each checked against its SHA-256). Later starts keep the data. `docker compose down -v`
 deletes it.
 
@@ -88,7 +94,7 @@ seed, spec and versions give the same pixels.
 | Key | Purpose |
 |---|---|
 | `DATABASE_URL` | Default `sqlite:///./vtf.sqlite` (local file). A `postgresql://…` URL also works |
-| `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` | Free-tier keys, only for the models you call |
+| `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY` | Free-tier keys, only for the models you call |
 | `OLLAMA_HOST` | Local Ollama server, default `http://localhost:11434` |
 | `MODELS` | Comma-separated `provider/model-id` list, e.g. `gemini/gemini-3.1-flash-lite,ollama/gemma3:4b` |
 
@@ -116,6 +122,7 @@ vtf validate  --dataset charts-n30-s42              # re-run the fidelity check 
 vtf questions --dataset charts-n30-s42              # questions, ground truth, text-twins
 vtf evaluate  --dataset charts-n30-s42 --models gemini/gemini-3.1-flash-lite --conditions image,text_twin --run RUN-charts-gemini-1
 vtf staircase --models gemini/gemini-3.1-flash-lite,ollama/gemma3:4b --knobs top2_gap_pct,category_load,containment_margin_px
+vtf harden    --model ollama/gemma3:4b --run main   # verified hard set aimed at a model's weak spots -> data/hardened/ (no model calls)
 vtf analyze   --run all                             # statistics, failure labels -> results/
 vtf audit     --queue all_fail                      # items every model failed -> results/audit_queue.csv
 vtf export    --run all --format csv                # responses -> results/responses.csv (csv | json)

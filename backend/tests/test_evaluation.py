@@ -84,7 +84,7 @@ def test_gemini_adapter_sends_temperature_zero_and_reads_text() -> None:
     assert seen["contents"][0]["parts"][0]["inline_data"]["mime_type"] == "image/png"
 
 
-@pytest.mark.parametrize("cls", [ad.GroqAdapter, ad.OpenRouterAdapter])
+@pytest.mark.parametrize("cls", [ad.GroqAdapter, ad.OpenRouterAdapter, ad.NvidiaAdapter])
 def test_openai_style_adapters(cls) -> None:
     seen = {}
 
@@ -371,3 +371,26 @@ def test_ollama_in_docker_names_the_host_not_the_container(
     message = ad.ollama_problem("gemma3:4b", host="http://127.0.0.1:9", which=lambda name: None)
     assert "from the container" in message and "ollama pull gemma3:4b" in message
     assert "command not found" not in message
+
+
+def test_nvidia_uses_the_hosted_catalog_and_needs_its_own_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert ad.NvidiaAdapter.url == "https://integrate.api.nvidia.com/v1/chat/completions"
+    assert ad.split_model_id("nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b") == (
+        "nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+    monkeypatch.setattr(config, "NVIDIA_API_KEY", "")
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    with pytest.raises(ad.ModelUnavailable, match="NVIDIA_API_KEY"):
+        ad.preflight("nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b")
+
+
+def test_only_the_reasoning_model_gets_a_larger_output_cap() -> None:
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]})
+
+    _run(ad.NvidiaAdapter("m", _client(handler)).ask("q", None))
+    assert seen["max_tokens"] == 16384 and seen["temperature"] == 0
+    _run(ad.GroqAdapter("m", _client(handler)).ask("q", None))
+    assert seen["max_tokens"] == ad.MAX_OUTPUT_TOKENS == 2048

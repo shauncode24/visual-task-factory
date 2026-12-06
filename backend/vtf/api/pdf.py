@@ -11,7 +11,7 @@ from reportlab.graphics.shapes import Drawing
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
 def _pct(value: float | None) -> str:
@@ -70,7 +70,34 @@ def _section_table(section: dict) -> Table | None:
     return None
 
 
-def write_report(summary: dict, path: Path) -> Path:
+def _card_story(data: dict, styles) -> list:
+    """The reliability cards, one block per model, after the five questions."""
+    body = styles["BodyText"]
+    out: list = [PageBreak(), Paragraph("Model reliability cards", styles["Heading1"]),
+                 Paragraph(escape(data["rules"]["text"]), body)]
+    for card in data["cards"]:
+        partial = " (partial: too few answers to compare)" if card["partial"] else ""
+        out.append(Paragraph(escape(card["label"]) + partial, styles["Heading2"]))
+        for title, key in (("Use it for", "use_for"), ("Avoid", "avoid"), ("Mixed", "mixed"),
+                           ("Not rated (too few questions)", "not_rated")):
+            if card[key]:
+                out.append(Paragraph(f"<b>{title}</b>", body))
+                out += [Paragraph("• " + escape(s["text"]), body) for s in card[key]]
+        if card["seeing"]:
+            out.append(Paragraph("<b>Seeing or thinking</b>: " + escape(card["seeing"]["text"]), body))
+        for b in card["breakpoints"]:
+            note = " Value labels were shown, so it may have read the numbers."                 if b["may_read_numbers"] else ""
+            out.append(Paragraph("• " + escape(b["text"] + "." + note), body))
+        for key, label in (("controls", "Very easy control questions passed"),
+                           ("invents_answers", "Made up an answer to an unanswerable chart question")):
+            if c := card[key]:
+                out.append(Paragraph(f"{label}: {c['k']} of {c['n']} (95% range "
+                                     f"{_pct(c['ci_low'])} to {_pct(c['ci_high'])}).", body))
+        out.append(Paragraph(f"Failed calls, never counted as wrong: {card['failed_calls']}.", body))
+    return out
+
+
+def write_report(summary: dict, path: Path, cards: dict | None = None) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
     story: list = [
@@ -89,5 +116,7 @@ def write_report(summary: dict, path: Path) -> Path:
             story.append(_accuracy_chart(section["rows"]))
         if (table := _section_table(section)) is not None:
             story += [Spacer(1, 6), table]
+    if cards and cards["cards"]:
+        story += _card_story(cards, styles)
     SimpleDocTemplate(str(path), pagesize=A4, title=f"VTF {summary['run']}").build(story)
     return path

@@ -29,7 +29,7 @@ from vtf.jobs.stages import ensure_dataset, generate_dataset, revalidate
 from vtf.jobs.worker import execute
 from vtf.plugins import load_plugins
 from vtf.questions.engine import build_dataset_questions
-from vtf.staircase_run import KNOBS, run_staircases
+from vtf.staircase_run import DEFAULT_KNOBS, KNOBS, run_staircases
 
 app = typer.Typer(help="Visual Task Factory: generate, verify, ask, grade, explain.",
                   no_args_is_help=True)
@@ -150,7 +150,7 @@ def _not_yet(step: str) -> None:
 @app.command()
 def staircase(
     models: str = typer.Option("", help="Comma-separated; default MODELS from .env"),
-    knobs: str = typer.Option("", help=f"Default: {','.join(KNOBS)}"),
+    knobs: str = typer.Option("", help=f"Default: {','.join(DEFAULT_KNOBS)}. Also: {','.join(k for k in KNOBS if k not in DEFAULT_KNOBS)}"),
     trials: int = typer.Option(30, help="Maximum trials per knob and model"),
     seed: int = typer.Option(42),
     run: str = typer.Option("RUN-staircase-1", help="Run id to create or resume"),
@@ -161,11 +161,46 @@ def staircase(
     load_plugins()
     with _session() as session:
         results = run_staircases(
-            session, run_id=run, models=chosen, knobs=_split(knobs) or list(KNOBS),
+            session, run_id=run, models=chosen, knobs=_split(knobs) or DEFAULT_KNOBS,
             seed=seed, max_trials=trials, report=typer.echo)
-    expected = len(chosen) * len(_split(knobs) or list(KNOBS))
+    expected = len(chosen) * len(_split(knobs) or DEFAULT_KNOBS)
     if len(results) < expected:
         typer.echo(f"{expected - len(results)} staircases unfinished; re-run to resume", err=True)
+        raise typer.Exit(1)
+
+
+@app.command()
+def harden(
+    model: str = typer.Option(..., help="Model whose weak spots to target, e.g. ollama/gemma3:4b"),
+    run: str = typer.Option("main", help="Stored run to read: main, or a run id"),
+    per_target: int = typer.Option(6, help="Scenes per breakpoint level and per weak skill"),
+    seed: int = typer.Option(42),
+    out: Path = typer.Option(config.DATA_DIR / "hardened", help="Folder; the set goes in <out>/<id>"),
+) -> None:
+    """Build a verified hard set aimed at one model's breakpoints and unreliable skills.
+
+    Reads stored results only: it makes no model calls, so no API key or Ollama is needed.
+    """
+    from fastapi import HTTPException
+
+    from vtf.api.runs import resolve
+    from vtf.harden_run import NothingToHarden
+    from vtf.harden_run import harden as build_hard_set
+
+    load_plugins()
+    with _session() as session:
+        try:
+            ref = resolve(session, run)
+            result = build_hard_set(
+                session, model=model, eval_runs=ref.eval_runs, stair_runs=ref.stair_runs,
+                out=out, seed=seed, per_target=per_target, source=ref.id, report=typer.echo)
+        except (HTTPException, NothingToHarden) as exc:
+            typer.echo(getattr(exc, "detail", None) or str(exc), err=True)
+            raise typer.Exit(1) from exc
+    typer.echo(f"{result.items} items, {result.rejected} scene attempts rejected "
+               f"(stored with their reasons). Answers are in {result.folder / 'answer_key.jsonl'}; "
+               "never send that file to a model.")
+    if not result.items:
         raise typer.Exit(1)
 
 

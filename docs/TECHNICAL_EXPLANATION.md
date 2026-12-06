@@ -100,7 +100,7 @@ prove the check rejects them.
 All models receive the identical image, question and prompt template (`p1`) at temperature 0.
 The prompt asks for JSON and tells the model to answer `NOT_ANSWERABLE` when the image lacks the
 information. Seeds, configs and expected answers are never sent; images are named by their
-SHA-256 with metadata stripped. Adapters exist for the Gemini API, Groq, OpenRouter and Ollama,
+SHA-256 with metadata stripped. Adapters exist for the Gemini API, Groq, OpenRouter, NVIDIA's hosted catalog and Ollama,
 with per-provider rate limits, retries with backoff, and a response cache so that repeating a
 call never reaches the API again. Raw replies are stored unmodified. Runs are resumable.
 
@@ -116,7 +116,17 @@ call never reaches the API again. Raw replies are stored unmodified. Runs are re
   Anything no rule explains is `unattributed` (D25).
 - **Staircase** (E4): 2-down/1-up, at most 30 trials, stop at 8 reversals; the threshold is the
   mean of the last 6 reversals, cross-checked by a logistic fit of accuracy against level.
-  Thresholds near chance are reported as "indistinguishable from chance".
+  Thresholds near chance are reported as "indistinguishable from chance". Each bar staircase
+  also runs with the value labels hidden (D34), on the same levels and scene data, to test
+  whether a model is reading the printed numbers instead of comparing heights.
+- **Reliability cards** (D35): per model, each scene type and chart question type is rated from
+  the 95% interval of its accuracy: reliable (at least 10 questions and the interval starts at
+  70% or higher), unreliable (the interval ends below 60%), mixed, or not rated (fewer than 10
+  questions). The card sets these beside the breakpoints, the seeing-or-thinking split and the
+  control and unanswerable rates. Fixed rules, no model involved.
+- **Hard sets** (D36): `vtf harden` aims a verified set at one model's breakpoints and unreliable
+  skills, using only stored results. The set goes through the same validation as every other image.
+  The export keeps the model-facing items (`items.jsonl`) apart from the answer key.
 
 All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
 
@@ -130,7 +140,8 @@ All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
   host names and refuses state-changing requests from other web origins.
 - **Dashboard:** React with hand-drawn SVG charts, four screens (New Run, Results, Explore,
   History) plus an Item view (D33). Every chart opens Explore filtered to exactly the items behind
-  its number. Bars start at zero, every percentage shows its count and 95% range, samples under 20
+  its number. The Breakpoints tab can replay a staircase trial by trial, and the Reliability
+  cards tab builds a hard set from a model's weak spots. Bars start at zero, every percentage shows its count and 95% range, samples under 20
   are tagged, and failed calls are shown apart.
 - **Packaging:** `docker compose up` starts Postgres, the API and the dashboard. On first start
   the API loads `results/db_snapshot/`, a complete copy of the database plus the scene images,
@@ -156,10 +167,13 @@ All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
 | D30 | The pipeline can be started, watched and controlled from the dashboard; those runs stay apart from the reported results | The reported numbers cannot change by accident |
 | D32 | Seed the Docker database from a full snapshot and ship the images | Re-renders match pixel for pixel but not byte for byte across operating systems |
 | D33 | Dashboard follows the design brief: four screens, hand-drawn charts, click-through everywhere | One question per view, and every number leads to its items |
+| D34 | Label-free staircases on the same levels and scene data as the labelled ones | Tests whether a model reads the printed numbers; hiding them changed nothing (see the findings) |
+| D35 | Reliability cards rated from the 95% interval, with thresholds shown on the page | A small sample cannot earn a strong rating; the thresholds are fixed rules, not judgement |
+| D36 | Hard sets from stored results; answers kept in a separate file from what a model may see | Turns a diagnosis into a reproducible set without leaking answers (rule 5) |
 
 ## 4. Validation and audit
 
-- **Image checks:** 535 of 535 generated images passed the fidelity check; none was rejected in
+- **Image checks:** 638 of 638 generated images passed the fidelity check; none was rejected in
   the reported datasets (`results/metrics.json`). Rejection is tested with corrupted renders.
 - **Audit:** every item that all models failed, and every control failure, was reviewed (68
   decisions, all "keep", with reasons in `docs/MANUAL_FIXES.md`). Reviews are made with
@@ -189,16 +203,17 @@ All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
 
 | Model | Provider | Why | What happened |
 |---|---|---|---|
-| `gemini-3.1-flash-lite` | Google Gemini API, free tier | A capable hosted vision model whose free limits allowed the full set | Full set; 3 of 553 calls failed |
-| `gemma3:4b` | Ollama, local | A small local model with no quota, giving a spread of capability | Full set; 0 of 545 calls failed |
-| `qwen/qwen3.8-27b` | Groq, free tier | A third model from a third provider | Stopped by its daily token limit after 28 calls (18 answered); shown as partial and not compared |
+| `gemini-3.1-flash-lite` | Google Gemini API, free tier | A capable hosted vision model whose free limits allowed the full set | Full set; 3 of 613 calls failed |
+| `gemma3:4b` | Ollama, local | A small local model with no quota, giving a spread of capability | Full set; 0 of 602 calls failed |
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | NVIDIA hosted catalog, free key | A large reasoning vision model from a fourth provider | Full set; 0 of 488 stored calls failed; needs a 16,384-token output cap (D37) |
+| `qwen/qwen3.8-27b` | Groq, free tier | Another provider | Stopped by its daily token limit after 28 calls (18 answered); shown as partial and not compared |
 
 The first choices, `gemini-3.6-flash` and OpenRouter's free Nemotron model, allowed only 20 and
 50 requests a day; details and dates are in `docs/MODEL_REGISTRY.md`.
 
 ## 7. Limitations
 
-- **Two fully evaluated models,** where the specification asks for three.
+- **Three fully evaluated models** (Groq is partial). Nemotron's lead over Gemini is not significant after Holm correction, and its ceiling is not found.
 - **Small samples,** particularly per question type (2–18 items), so per-type results are
   indicative. Minimal-pair tests have 20–30 pairs each, too few to detect small effects; none was
   significant after Holm correction.

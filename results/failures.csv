@@ -44,6 +44,7 @@ R-19646edf568fbd1a6ce8,ollama/gemma3:4b,image,charts,grouped_bar,difference,main
 R-197813d23a5081eeb875,ollama/gemma3:4b,image,charts,line,percent_change,main,hard,clean,clean,3.3735,19.3,completed,reasoning,value_misread,Q-1bbcafe7cec19a19,S-961e9c975c7ce429
 R-19dd52fc1d79ee3efeb5,ollama/gemma3:4b,image,charts,bar,difference,main,hard,value_labels,hidden,35,130,completed,reasoning,value_misread,Q-72be56c4489f2319,S-00f14cd2107689a9
 R-1a46e244e05583804356,gemini/gemini-3.1-flash-lite,image,charts,grouped_bar,rank_k,main,hard,color_similarity,similar,Phone,Server,completed,perception,adjacent_confusion,Q-b6fa842d6a1c0a4e,S-59f67d0270305929
+R-1a5a8fced53f96ce85fc,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,bar,difference,main,hard,degrade,downscale_jpeg,35,30,completed,perception,value_misread,Q-293f5acae668ea5e,S-59b405de95c44c87
 R-1b34917631a61ce34ab9,gemini/gemini-3.1-flash-lite,image,charts,pie,argmin,main,medium,clean,clean,London,Austin,completed,perception,adjacent_confusion,Q-6191000842db9c24,S-a11260cd3a8baa27
 R-1b642def5c278e56abbf,gemini/gemini-3.1-flash-lite,image,charts,grouped_bar,count_above,main,hard,gridlines,off,5,4,completed,perception,value_misread,Q-9fabb5a9517d2152,S-f6197d549406ab77
 R-1be222211fbf65094923,gemini/gemini-3.1-flash-lite,image,spatial,containment,unanswerable,unanswerable,medium,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-d27948946cc3cfed,S-2989b26892b1a17f
@@ -82,6 +83,7 @@ R-330ace580b69a8773acf,ollama/gemma3:4b,image,charts,grouped_bar,argmax,main,eas
 R-332be71c35327e5cc3d2,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,hard,background_noise,noisy,10,8,completed,reasoning,value_misread,Q-d17218b1089fa7bd,S-0770a7e89e969767
 R-341ab027dfb9c0520bfc,ollama/gemma3:4b,image,spatial,containment,containment,main,easy,clean,clean,yes,yes,completed,anomaly,,Q-47be4769cba7d1e3,S-7e8fc9d72e941376
 R-3479d9498c427bf29680,ollama/gemma3:4b,image,spatial,containment,containment,main,medium,degrade,downscale_jpeg,no,yes,completed,perception,,Q-2711375f390f8e29,S-fde0a14acc96148b
+R-34f697b9e2278c90b848,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,pie,rank_k,main,easy,clean,clean,Charger,Keyboard,completed,perception,adjacent_confusion,Q-eb433a1b66d0df86,S-7319c3e258327228
 R-3776541625266964d3a5,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,medium,degrade,downscale_jpeg,7,6,completed,reasoning,value_misread,Q-b209040c7d5a22eb,S-074ec1c4df1abed8
 R-3789a3763077c8d2cf96,gemini/gemini-3.1-flash-lite,image,charts,pie,argmax,main,hard,clean,clean,QA,Planning,completed,perception,adjacent_confusion,Q-14745c3f384509aa,S-210bd904d9ff41c3
 R-37dd7010544cbf7843b6,gemini/gemini-3.1-flash-lite,image,spatial,count_shape,count_shape,main,medium,clean,clean,7,6,completed,perception,value_misread,Q-a266a3b56572384a,S-6dd50d8fd84ba0a3
@@ -95,12 +97,14 @@ R-3e8399906ad153e07a2e,ollama/gemma3:4b,image,charts,grouped_bar,difference,main
 R-3eefaf7ff9a59358a919,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,easy,clean,clean,1,3,completed,perception,value_misread,Q-167930fe2c4f3570,S-feeff76acfd09727
 R-4043f9e459cf45c87fd2,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,medium,background_noise,noisy,5,6,completed,reasoning,value_misread,Q-2c4546182e05824c,S-ddb3618d6493596c
 R-4104fbffda50a97e69a4,ollama/gemma3:4b,image,charts,line,read_value,main,hard,color_similarity,similar,91,328,completed,perception,value_misread,Q-bafed460e804ef9b,S-5072217d82b7eaf9
+R-4185d5f6f16093b265c4,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,spatial,containment,containment,main,hard,background_noise,noisy,yes,no,completed,perception,,Q-7d7ff34a9db1af50,S-bfa5feb4c7b52067
 R-41e735e23b0ee4055eb5,ollama/gemma3:4b,text_twin,charts,grouped_bar,difference,main,medium,clean,clean,47,53,completed,value_misread,,Q-f8596d81375c9992,S-568f6d135a6ca6eb
 R-42c8cb4958c86d344904,ollama/gemma3:4b,image,charts,bar,difference,main,hard,gridlines,off,35,113,completed,reasoning,value_misread,Q-50976dc6fe8c05dc,S-0024623ba9827697
 R-448b69b02cdae894f302,ollama/gemma3:4b,image,charts,bar,difference,main,easy,degrade,downscale_jpeg,44,52,completed,reasoning,value_misread,Q-399877b16e43c5cb,S-8b8e3fdc88531546
 R-46ae5cbe97c627eda289,ollama/gemma3:4b,text_twin,charts,line,percent_change,main,hard,clean,clean,3.3735,8.73,completed,value_misread,,Q-1bbcafe7cec19a19,S-961e9c975c7ce429
 R-470b86a800ee010767e2,ollama/gemma3:4b,image,spatial,containment,unanswerable,unanswerable,medium,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-d27948946cc3cfed,S-2989b26892b1a17f
 R-477b5ccfd3b41bf28db9,ollama/gemma3:4b,text_twin,spatial,count_shape,count_shape,main,easy,clean,clean,4,5,completed,value_misread,,Q-0fd59f8e614474c4,S-975523e43927e90c
+R-4859ebc3826cc1fccb91,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,line,percent_change,main,medium,degrade,downscale_jpeg,253.5714,255.36,completed,perception,value_misread,Q-7d7d3da2e7471b6c,S-2acc44309bbda1c2
 R-485a1bbc800e862789b8,ollama/gemma3:4b,image,spatial,containment,containment,main,hard,distractors,extra,yes,no,completed,reasoning,,Q-00be2bb57faa9360,S-e3690631207ee0c8
 R-48a36a18d78013cf8e74,groq/qwen/qwen3.8-27b,image,charts,line,argmin,main,easy,degrade,downscale_jpeg,Dec '24,,api_error,api_error,,Q-59bf8add5aea77bf,S-40f1147a31d38d9f
 R-48a9db96bca5fe39f35a,gemini/gemini-3.1-flash-lite,image,spatial,count_shape,count_shape,main,medium,color_similarity,adjacent,7,6,completed,perception,value_misread,Q-a78a7082b51fd033,S-b2ef827fde396b39
@@ -122,6 +126,7 @@ R-4f34708656295d3fb26c,ollama/gemma3:4b,image,charts,grouped_bar,count_above,mai
 R-50f1a0ccab89426f2bb7,gemini/gemini-3.1-flash-lite,image,spatial,containment,unanswerable,unanswerable,easy,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-b91d63f83b2a8fc1,S-18f3ad91c883c865
 R-511412134913c7169f72,gemini/gemini-3.1-flash-lite,text_twin,spatial,count_shape,count_shape,main,medium,clean,clean,5,4,completed,value_misread,,Q-df15a023a6a84122,S-14982cfbe60584b1
 R-51a46ae12a7420c53e99,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,easy,color_similarity,adjacent,1,3,completed,perception,value_misread,Q-198dc2163f71d371,S-3a6a595f250e9470
+R-51ad46ad37beb4575f6d,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,pie,argmax,main,medium,clean,clean,Atlanta,Portland,completed,perception,adjacent_confusion,Q-fca1c85b42f251f2,S-22d12a4bbc01cc5b
 R-51d0ef2ac48462bab72a,ollama/gemma3:4b,text_twin,charts,pie,argmax,main,hard,clean,clean,Speaker,Server,completed,adjacent_confusion,,Q-fdec4c76b15a4f9a,S-7413e585bc6521c4
 R-53d09c70aeb7ca1a5ce2,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,hard,degrade,downscale_jpeg,15,20,completed,reasoning,value_misread,Q-ebf37da0ed2a1bdc,S-d19a79fafed6a322
 R-54c2960c7b5258346520,ollama/gemma3:4b,image,charts,pie,rank_k,main,hard,clean,clean,Logistics,Support,completed,reasoning,,Q-161c589c2097b42e,S-b3d2eb1fee5b9513
@@ -161,6 +166,7 @@ R-66061fada7f83b6f2aa5,ollama/gemma3:4b,image,spatial,count_shape,count_shape,ma
 R-672883980896de5b0ccb,gemini/gemini-3.1-flash-lite,image,spatial,containment,containment,main,hard,distractors,extra,yes,yes,completed,anomaly,,Q-00be2bb57faa9360,S-e3690631207ee0c8
 R-677b298efba9b237cfd9,ollama/gemma3:4b,image,charts,line,count_above,main,medium,gridlines,off,5,6,completed,reasoning,value_misread,Q-fb89aa47d2d94cd1,S-f3fe2e6fabde3ec1
 R-679cd7504b058d2f03a5,ollama/gemma3:4b,text_twin,spatial,count_shape,count_shape,main,hard,clean,clean,15,13,completed,value_misread,,Q-ce9fd01328c16bfe,S-aa9c04226377e9c7
+R-67c9270c8d2e80c28d62,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,spatial,containment,unanswerable,unanswerable,hard,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-254df14a72a25577,S-ea913b6e35d85003
 R-68d04b8863982e8f365f,gemini/gemini-3.1-flash-lite,image,spatial,containment,unanswerable,unanswerable,hard,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-fba25741da22146a,S-99ea248c778d8c20
 R-6a757010912eddc6cb05,gemini/gemini-3.1-flash-lite,image,spatial,containment,containment,main,hard,color_similarity,adjacent,yes,yes,completed,anomaly,,Q-4c3b33a0e3c76c07,S-8b0312972cb8d703
 R-6ad223d3b12327e0376e,ollama/gemma3:4b,image,spatial,containment,containment,main,medium,background_noise,noisy,yes,yes,completed,anomaly,,Q-a037f510c6044393,S-4cb0e2e1963951a7
@@ -176,10 +182,12 @@ R-6dbf5d94df53f8d25270,ollama/gemma3:4b,image,spatial,containment,containment,ma
 R-6e26155ccf6616512c83,ollama/gemma3:4b,image,charts,grouped_bar,count_above,main,hard,gridlines,off,5,3,completed,perception,value_misread,Q-9fabb5a9517d2152,S-f6197d549406ab77
 R-6fcfd6ad05b3ddc02204,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,easy,color_similarity,adjacent,4,5,completed,reasoning,value_misread,Q-ef80c38092179179,S-e12818b8642153e0
 R-7044f918f332143b6990,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,hard,distractors,extra,10,7,completed,reasoning,value_misread,Q-e7ac4c2e68fa8ebf,S-38e2d933ee104e1f
+R-7061620dbfab22f89015,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,pie,argmax,main,hard,clean,clean,QA,Planning,completed,perception,adjacent_confusion,Q-14745c3f384509aa,S-210bd904d9ff41c3
 R-712c70af8451f02688fb,ollama/gemma3:4b,image,spatial,containment,containment,main,hard,background_noise,noisy,yes,yes,completed,anomaly,,Q-7d7ff34a9db1af50,S-bfa5feb4c7b52067
 R-716523cfc5bbda0f3139,gemini/gemini-3.1-flash-lite,image,spatial,count_shape,count_shape,main,hard,background_noise,noisy,10,11,completed,reasoning,value_misread,Q-d17218b1089fa7bd,S-0770a7e89e969767
 R-73ef93ebfa313de01219,ollama/gemma3:4b,image,charts,pie,rank_k,main,hard,clean,clean,Mouse,Speaker,completed,perception,,Q-4d0845cc33097bf9,S-3846ad6d462ce14c
 R-73f276f7e08c71d0cc3d,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,easy,distractors,extra,4,4,completed,anomaly,,Q-bae4c4b87c2318fe,S-659ecd5842f848bb
+R-7533475d77ddbbcd5d38,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,pie,rank_k,main,medium,clean,clean,Camera,Console,completed,perception,adjacent_confusion,Q-42bd699bd52de0e7,S-1be207b7924eaa9d
 R-759486a3159e5dd9c7c5,gemini/gemini-3.1-flash-lite,text_twin,charts,pie,rank_k,main,hard,clean,clean,Mouse,Server,completed,adjacent_confusion,,Q-4d0845cc33097bf9,S-3846ad6d462ce14c
 R-76f055970d3a5f1b54e5,gemini/gemini-3.1-flash-lite,image,spatial,containment,containment,main,medium,color_similarity,adjacent,yes,yes,completed,anomaly,,Q-6d04e8af4e2d2d90,S-b28ad082a075b22d
 R-78350bac6e00181db5ed,ollama/gemma3:4b,image,spatial,containment,containment,main,hard,clean,clean,yes,no,completed,reasoning,,Q-cfea27eff96d10f3,S-f969e53bd59f8e13
@@ -210,6 +218,7 @@ R-83f229e182672380a4c7,ollama/gemma3:4b,image,spatial,containment,containment,ma
 R-84cec4f952eb85a076b3,ollama/gemma3:4b,image,charts,grouped_bar,difference,main,medium,clean,clean,40,96,completed,reasoning,value_misread,Q-c41b220f18a8c5bb,S-d3ac12b3f279e52b
 R-85103b6b588c2d2200a7,gemini/gemini-3.1-flash-lite,image,spatial,count_shape,count_shape,main,hard,background_noise,noisy,11,11,completed,anomaly,,Q-56ec1e95c25f08df,S-ed30d9c2142f7e68
 R-85b4564d9e4f6df84d9f,ollama/gemma3:4b,image,charts,line,percent_change,main,hard,degrade,downscale_jpeg,3.3735,33.33,completed,reasoning,value_misread,Q-b15416240065ce14,S-8c2b36f1f84c5a7d
+R-86b0c6f252f00717373c,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,spatial,containment,unanswerable,unanswerable,medium,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-d27948946cc3cfed,S-2989b26892b1a17f
 R-880bc9eb42b1887b7f8d,ollama/gemma3:4b,text_twin,spatial,containment,containment,main,easy,clean,clean,yes,no,completed,unattributed,,Q-4f7a2f2f9d73db5e,S-745934d61f5bb95a
 R-884be7e998405dabce1b,ollama/gemma3:4b,image,charts,grouped_bar,rank_k,main,hard,value_labels,hidden,Phone,Server,completed,reasoning,adjacent_confusion,Q-4efcfc91e4bc69a4,S-416ab37af2430cf0
 R-88d586c3471d604fa28f,gemini/gemini-3.1-flash-lite,image,spatial,containment,containment,main,medium,degrade,downscale_jpeg,yes,yes,completed,anomaly,,Q-c748aa4de4cf24fd,S-6a7aaba1ebcb4088
@@ -237,6 +246,7 @@ R-9868a67a03268e1377e5,ollama/gemma3:4b,image,charts,line,percent_change,main,me
 R-99080883bc6295b68c7c,gemini/gemini-3.1-flash-lite,image,charts,line,count_above,main,medium,value_labels,hidden,5,6,completed,perception,value_misread,Q-e601d9798ab8d58e,S-6cbdf9c228d1457c
 R-994538c6cd56e7380a1f,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,medium,distractors,extra,7,6,completed,reasoning,value_misread,Q-41593715611deca4,S-a545e1d5c483dfe0
 R-9a8318abc5324a2bed9e,ollama/gemma3:4b,image,charts,bar,difference,main,hard,gridlines,off,27,56,completed,reasoning,value_misread,Q-7181b337bf2781a3,S-323063c5bb6e2340
+R-9ab06b6740dee6bf0f0e,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,spatial,containment,unanswerable,unanswerable,hard,clean,clean,NOT_ANSWERABLE,no,completed,hallucination,,Q-480dab9fc02e9f06,S-86361c3492f17628
 R-9c099be0ab85ad524b8b,ollama/gemma3:4b,image,charts,grouped_bar,count_above,main,hard,color_similarity,similar,5,3,completed,perception,value_misread,Q-9ff41b93f90ce74e,S-a8a48a41ab42a6b2
 R-9c293770f3f9f8d7a588,gemini/gemini-3.1-flash-lite,image,charts,grouped_bar,count_above,main,hard,color_similarity,similar,5,4,completed,perception,value_misread,Q-9ff41b93f90ce74e,S-a8a48a41ab42a6b2
 R-9ce5e104e8a7edd2b71f,ollama/gemma3:4b,image,spatial,containment,containment,main,medium,clean,clean,yes,no,completed,reasoning,,Q-3c436e43ed5c077d,S-44e8bca6f194c037
@@ -368,6 +378,7 @@ R-dc2ab9ce9171e8295f2f,ollama/gemma3:4b,image,charts,pie,argmin,main,easy,clean,
 R-dc54a5faf40636baf9dd,gemini/gemini-3.1-flash-lite,image,spatial,count_shape,count_shape,main,hard,color_similarity,adjacent,15,16,completed,perception,value_misread,Q-0a48ec119165a200,S-2a42cba6cccccecd
 R-dccfe6002a01f31f2c84,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,medium,color_similarity,adjacent,5,6,completed,reasoning,value_misread,Q-66d0ffe56dca4e3c,S-ffa89280538dbcde
 R-de4b377143ef9e477956,gemini/gemini-3.1-flash-lite,image,charts,line,count_above,main,medium,clean,clean,5,6,completed,perception,value_misread,Q-5675119b67ff42fb,S-63283fa96f014874
+R-de4f4b8e8297ac47ee11,nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,image,charts,pie,argmin,main,easy,clean,clean,Phone,Monitor,completed,perception,adjacent_confusion,Q-58768c837c66ec0d,S-8f24d6dd01ddc9b6
 R-df1c2346c5082f28ef10,ollama/gemma3:4b,text_twin,charts,pie,rank_k,main,easy,clean,clean,Audit,Planning,completed,unattributed,,Q-9ac71bb05958ad4c,S-d3a31c34291f06a2
 R-dffc51632532d2da0321,ollama/gemma3:4b,text_twin,charts,pie,rank_k,main,medium,clean,clean,Camera,Speaker,completed,adjacent_confusion,,Q-42bd699bd52de0e7,S-1be207b7924eaa9d
 R-e2f7672e49c4c0a90ff8,ollama/gemma3:4b,image,spatial,count_shape,count_shape,main,hard,distractors,extra,11,7,completed,reasoning,value_misread,Q-ce223234841481a9,S-a35f5d4b3ee7d214

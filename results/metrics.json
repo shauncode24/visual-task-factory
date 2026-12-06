@@ -17,27 +17,27 @@
       "fidelity_passed": 170
     },
     "staircase-s42": {
-      "generated": 155,
-      "accepted": 155,
+      "generated": 258,
+      "accepted": 258,
       "rejected": 0,
       "reject_reasons": {},
-      "fidelity_checked": 155,
-      "fidelity_passed": 155
+      "fidelity_checked": 258,
+      "fidelity_passed": 258
     }
   },
   "models": {
     "gemini/gemini-3.1-flash-lite": {
-      "stored_calls": 553,
+      "stored_calls": 613,
       "api_errors": 3,
-      "api_failure_rate": 0.0054249547920434,
+      "api_failure_rate": 0.004893964110929853,
       "statuses": {
-        "completed": 550,
+        "completed": 610,
         "api_error": 3
       },
-      "latency_ms_median": 2409.5,
+      "latency_ms_median": 2446.0,
       "latency_ms_p95": 9540.25,
-      "input_tokens": 590965,
-      "output_tokens": 3728
+      "input_tokens": 663037,
+      "output_tokens": 4093
     },
     "groq/qwen/qwen3.8-27b": {
       "stored_calls": 28,
@@ -52,17 +52,30 @@
       "input_tokens": 34703,
       "output_tokens": 153
     },
-    "ollama/gemma3:4b": {
-      "stored_calls": 545,
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "stored_calls": 488,
       "api_errors": 0,
       "api_failure_rate": 0.0,
       "statuses": {
-        "completed": 545
+        "completed": 470,
+        "unparseable": 18
       },
-      "latency_ms_median": 2804.0,
-      "latency_ms_p95": 10030.599999999962,
-      "input_tokens": 215624,
-      "output_tokens": 5532
+      "latency_ms_median": 3145.0,
+      "latency_ms_p95": 25311.44999999999,
+      "input_tokens": 265896,
+      "output_tokens": 361618
+    },
+    "ollama/gemma3:4b": {
+      "stored_calls": 602,
+      "api_errors": 0,
+      "api_failure_rate": 0.0,
+      "statuses": {
+        "completed": 602
+      },
+      "latency_ms_median": 2807.0,
+      "latency_ms_p95": 7427.29999999995,
+      "input_tokens": 238850,
+      "output_tokens": 6100
     }
   },
   "audit": {

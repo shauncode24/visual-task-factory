@@ -29,6 +29,7 @@ export const useAccuracy = (run, group_by) => read(["acc", run, group_by], `/api
 export const useDecomposition = (run) => read(["decomp", run], `/api/experiments/decomposition${qs({ run })}`);
 export const useFactors = (run) => read(["factors", run], `/api/experiments/factor-effects${qs({ run })}`);
 export const useBreakpoints = (run) => read(["bp", run], `/api/experiments/breakpoints${qs({ run })}`);
+export const useReliability = (run) => read(["reliability", run], `/api/results/reliability${qs({ run })}`);
 export const useControls = (run) => read(["controls", run], `/api/experiments/controls${qs({ run })}`);
 export const useOverview = (run) => read(["overview", run], `/api/overview${qs({ run })}`, { staleTime: 30000 });
 export const useAudit = (run) => read(["audit", run], `/api/audit${qs({ run })}`);
@@ -43,6 +44,16 @@ export function useModelLabels() {
   const map = Object.fromEntries((q.data ?? []).map((m) => [m.id, m.label]));
   return (id) => map[id] ?? (id.split("/").slice(1).join("/") || id);
 }
+
+export function useStartHardSet() {
+  return useMutation({ mutationFn: (b) => api("/api/harden", { method: "POST", body: JSON.stringify(b) }) });
+}
+export const useHardSet = (id) =>
+  useQuery({
+    queryKey: ["hard-set", id], enabled: !!id,
+    queryFn: () => api(`/api/harden/${id}`),
+    refetchInterval: (q) => (q.state.data?.status === "running" ? 2000 : false),
+  });
 
 export function useStartRun() {
   const qc = useQueryClient();

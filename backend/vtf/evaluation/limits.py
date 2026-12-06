@@ -19,6 +19,7 @@ DEFAULT_LIMITS: dict[str, tuple[float, int]] = {
     "gemini": (10, 2),
     "groq": (4, 1),  # the free tier allows 8000 tokens per minute
     "openrouter": (10, 1),
+    "nvidia": (20, 2),  # limits are not published; override with VTF_RPM_NVIDIA
     "ollama": (600, 1),  # local; one request at a time
 }
 

@@ -18,7 +18,7 @@ from vtf.core.schemas import Difficulty, Family, QuestionRole
 from vtf.evaluation.adapters import split_model_id
 from vtf.evaluation.limits import limits_for
 from vtf.plugins import load_plugins
-from vtf.staircase_run import KNOBS
+from vtf.staircase_run import DEFAULT_KNOBS, KNOBS, plugin_knob
 
 STAGES = ("generate", "validate", "questions", "evaluate", "staircase", "analyze")
 STAGE_LABELS = {
@@ -47,12 +47,15 @@ FACTOR_LABELS = {
 KNOB_LABELS = {
     "top2_gap_pct": "Gap between the top two bars",
     "category_load": "Number of bars",
+    "top2_gap_pct_nolabels": "Gap between the top two bars, value labels hidden",
+    "category_load_nolabels": "Number of bars, value labels hidden",
     "containment_margin_px": "Containment margin",
 }
 
 # requests per day allowed by the free tier (docs/MODEL_REGISTRY.md); a warning only
 DAILY_CALLS = {"gemini": 500, "groq": 85}
-DEFAULT_LATENCY_S = {"gemini": 3.0, "groq": 3.0, "openrouter": 5.0, "ollama": 20.0}
+DEFAULT_LATENCY_S = {"gemini": 3.0, "groq": 3.0, "openrouter": 5.0, "nvidia": 8.0,
+                     "ollama": 20.0}
 SECONDS_PER_IMAGE = 0.6  # render plus fidelity check
 
 PRESETS = {
@@ -115,7 +118,7 @@ class RunSettings(BaseModel):
         return [name for name, knob in KNOBS.items() if knob.family.value in families]
 
     def active_knobs(self) -> list[str]:
-        return self.knobs or self.available_knobs()
+        return self.knobs or [k for k in self.available_knobs() if k in DEFAULT_KNOBS]
 
     def active_stages(self) -> list[str]:
         """The stages to run, in pipeline order."""
@@ -193,8 +196,9 @@ def pipeline_options() -> dict:
                          for s in plugin.subtypes],
             "factors": [{"id": f, "label": FACTOR_LABELS.get(f, f), "levels": list(levels)}
                         for f, levels in plugin.factors.items()],
-            "knobs": [{"id": name, "label": KNOB_LABELS[name], "unit": plugin.knobs[name].unit,
-                       "levels": plugin.knobs[name].levels}
+            "knobs": [{"id": name, "label": KNOB_LABELS[name], "unit": plugin.knobs[plugin_knob(name)].unit,
+                       "default": name in DEFAULT_KNOBS,
+                       "levels": plugin.knobs[plugin_knob(name)].levels}
                       for name, knob in KNOBS.items() if knob.family is family],
         })
     return {

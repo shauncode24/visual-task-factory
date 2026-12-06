@@ -2,16 +2,16 @@
   "tables": {
     "audit_log": 68,
     "datasets": 5,
-    "models": 3,
-    "eval_runs": 8,
-    "scenes": 559,
-    "questions": 559,
-    "responses": 1232,
-    "failures": 436,
-    "staircase_trials": 175
+    "models": 4,
+    "eval_runs": 11,
+    "scenes": 662,
+    "questions": 662,
+    "responses": 1837,
+    "failures": 447,
+    "staircase_trials": 292
   },
   "images": {
-    "stored": 553,
+    "stored": 656,
     "missing": 0
   }
 }

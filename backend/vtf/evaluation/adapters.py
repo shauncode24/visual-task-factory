@@ -127,6 +127,7 @@ class GeminiAdapter(ProviderAdapter):
 class OpenAIStyleAdapter(ProviderAdapter):
     url: str
     key_name: str
+    max_output_tokens = MAX_OUTPUT_TOKENS
 
     async def _ask(self, prompt: str, image_png: bytes | None) -> RawResult:
         content: list[dict] = [{"type": "text", "text": prompt}]
@@ -139,7 +140,7 @@ class OpenAIStyleAdapter(ProviderAdapter):
                 "model": self.model,
                 "messages": [{"role": "user", "content": content}],
                 "temperature": TEMPERATURE,
-                "max_tokens": MAX_OUTPUT_TOKENS,
+                "max_tokens": self.max_output_tokens,
             },
         )
         if response.is_error:
@@ -167,6 +168,18 @@ class OpenRouterAdapter(OpenAIStyleAdapter):
     provider = "openrouter"
     url = "https://openrouter.ai/api/v1/chat/completions"
     key_name = "OPENROUTER_API_KEY"
+
+
+class NvidiaAdapter(OpenAIStyleAdapter):
+    """NVIDIA's hosted catalog (build.nvidia.com): same request format, free rate-limited key."""
+
+    provider = "nvidia"
+    url = "https://integrate.api.nvidia.com/v1/chat/completions"
+    key_name = "NVIDIA_API_KEY"
+    # Nemotron reasons before it answers: 14 of 260 chart answers used all 2,048 tokens on
+    # reasoning and returned an empty reply, and 4 of those needed more than 8,192 (D37).
+    # 16,384 is the cap in NVIDIA's own example. Temperature and prompt stay the same.
+    max_output_tokens = 16384
 
 
 class OllamaAdapter(ProviderAdapter):
@@ -203,9 +216,11 @@ ADAPTERS: dict[str, type[ProviderAdapter]] = {
     "gemini": GeminiAdapter,
     "groq": GroqAdapter,
     "openrouter": OpenRouterAdapter,
+    "nvidia": NvidiaAdapter,
     "ollama": OllamaAdapter,
 }
-API_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+API_KEYS = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
+            "nvidia": "NVIDIA_API_KEY"}
 
 
 def split_model_id(full_id: str) -> tuple[str, str]:
