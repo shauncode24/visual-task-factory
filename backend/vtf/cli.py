@@ -29,7 +29,7 @@ from vtf.jobs.stages import ensure_dataset, generate_dataset, revalidate
 from vtf.jobs.worker import execute
 from vtf.plugins import load_plugins
 from vtf.questions.engine import build_dataset_questions
-from vtf.staircase_run import KNOBS, run_staircases
+from vtf.staircase_run import DEFAULT_KNOBS, KNOBS, run_staircases
 
 app = typer.Typer(help="Visual Task Factory: generate, verify, ask, grade, explain.",
                   no_args_is_help=True)
@@ -150,7 +150,7 @@ def _not_yet(step: str) -> None:
 @app.command()
 def staircase(
     models: str = typer.Option("", help="Comma-separated; default MODELS from .env"),
-    knobs: str = typer.Option("", help=f"Default: {','.join(KNOBS)}"),
+    knobs: str = typer.Option("", help=f"Default: {','.join(DEFAULT_KNOBS)}. Also: {','.join(k for k in KNOBS if k not in DEFAULT_KNOBS)}"),
     trials: int = typer.Option(30, help="Maximum trials per knob and model"),
     seed: int = typer.Option(42),
     run: str = typer.Option("RUN-staircase-1", help="Run id to create or resume"),
@@ -161,9 +161,9 @@ def staircase(
     load_plugins()
     with _session() as session:
         results = run_staircases(
-            session, run_id=run, models=chosen, knobs=_split(knobs) or list(KNOBS),
+            session, run_id=run, models=chosen, knobs=_split(knobs) or DEFAULT_KNOBS,
             seed=seed, max_trials=trials, report=typer.echo)
-    expected = len(chosen) * len(_split(knobs) or list(KNOBS))
+    expected = len(chosen) * len(_split(knobs) or DEFAULT_KNOBS)
     if len(results) < expected:
         typer.echo(f"{expected - len(results)} staircases unfinished; re-run to resume", err=True)
         raise typer.Exit(1)

@@ -10,8 +10,14 @@ export const FACTOR = {
   color_similarity: "Similar colours", degrade: "Blur and compression",
   distractors: "Extra shapes", background_noise: "Image noise",
 };
-export const KNOB = { top2_gap_pct: "Top-two bar gap", category_load: "Number of bars", containment_margin_px: "Containment margin" };
-export const KNOB_CHANCE = { top2_gap_pct: 1 / 6, category_load: 0, containment_margin_px: 0.5 };
+export const KNOB = {
+  top2_gap_pct: "Top-two bar gap", category_load: "Number of bars", containment_margin_px: "Containment margin",
+  top2_gap_pct_nolabels: "Top-two bar gap, no value labels", category_load_nolabels: "Number of bars, no value labels",
+};
+export const KNOB_CHANCE = {
+  top2_gap_pct: 1 / 6, category_load: 0, containment_margin_px: 0.5,
+  top2_gap_pct_nolabels: 1 / 6, category_load_nolabels: 0,
+};
 export const STAGE = {
   generate: "Create images", validate: "Check images", questions: "Write questions",
   evaluate: "Ask models", staircase: "Find breakpoints", analyze: "Analyse",

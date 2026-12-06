@@ -16,6 +16,7 @@ function build(o, f, randomSeed) {
   const subs = f.subtypes.filter((s) => availSub.includes(s));
   const availKnobs = fams.flatMap((x) => x.knobs.map((k) => k.id));
   const knobs = f.knobs.filter((k) => availKnobs.includes(k));
+  const defaults = fams.flatMap((x) => x.knobs.filter((k) => k.default !== false).map((k) => k.id));
   const preset = o.presets[f.preset];
   return {
     families, models: f.models,
@@ -28,7 +29,7 @@ function build(o, f, randomSeed) {
     include_checks: f.control || f.unanswerable,
     text_twin: f.twin,
     staircase: f.preset === "full",
-    knobs: knobs.length === availKnobs.length ? [] : knobs,
+    knobs: knobs.length === defaults.length && defaults.every((k) => knobs.includes(k)) ? [] : knobs,
     trials: f.trials ? Number(f.trials) : 30,
     stages: f.stages.length === ALL_STAGES.length ? [] : f.stages,
     name: f.name,
@@ -47,7 +48,7 @@ export function useRunForm(options, models) {
     if (options && f.subtypes === null) {
       set({
         subtypes: options.families.flatMap((x) => x.subtypes.map((s) => s.id)),
-        knobs: options.families.flatMap((x) => x.knobs.map((k) => k.id)),
+        knobs: options.families.flatMap((x) => x.knobs.filter((k) => k.default !== false).map((k) => k.id)),
       });
     }
   }, [options]); // eslint-disable-line react-hooks/exhaustive-deps

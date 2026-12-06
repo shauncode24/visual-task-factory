@@ -23,7 +23,7 @@ from vtf.api.runs import MAIN_ID, resolve
 from vtf.core import config, db
 from vtf.core.registry import get_plugin
 from vtf.jobs.settings import KNOB_LABELS
-from vtf.staircase_run import KNOBS
+from vtf.staircase_run import KNOBS, plugin_knob
 
 router = APIRouter(prefix="/api")
 GROUPS = ("model", "condition", "family", "subtype", "question_type", "difficulty", "role",
@@ -132,7 +132,7 @@ def breakpoints(run: str = MAIN_ID, session: Session = Depends(get_session)) -> 
                    model_label=model_label(row["model"]))
     knobs = []
     for name in sorted({r["knob"] for r in rows}):
-        spec = get_plugin(KNOBS[name].family.value).knobs[name]
+        spec = get_plugin(KNOBS[name].family.value).knobs[plugin_knob(name)]
         knobs.append({"id": name, "label": KNOB_LABELS[name], "unit": spec.unit,
                       "levels_easy_to_hard": spec.levels})
     return {"run": ref.id, "rows": records(table), "trials": clean(rows), "knobs": knobs}

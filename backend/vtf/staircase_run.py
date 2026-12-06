@@ -44,13 +44,32 @@ class Knob:
     family: Family
     subtype: str
     question_type: str
+    # A variant reuses the plug-in knob `base` (its levels and its scene data) and
+    # changes one visual factor, so it is a minimal pair of the base staircase.
+    base: str | None = None
+    factor: tuple[str, str] | None = None
 
 
 KNOBS: dict[str, Knob] = {
     "top2_gap_pct": Knob(Family.CHARTS, "bar", "argmax"),
     "category_load": Knob(Family.CHARTS, "bar", "argmax"),
+    # Same scenes as the two knobs above with the value labels hidden, so a model has
+    # to compare bar heights instead of reading the printed numbers.
+    "top2_gap_pct_nolabels": Knob(
+        Family.CHARTS, "bar", "argmax", "top2_gap_pct", ("value_labels", "hidden")),
+    "category_load_nolabels": Knob(
+        Family.CHARTS, "bar", "argmax", "category_load", ("value_labels", "hidden")),
     "containment_margin_px": Knob(Family.SPATIAL, "containment", "containment"),
 }
+
+
+# What runs when no knob is named: the variants are opt-in, as they double the calls.
+DEFAULT_KNOBS: list[str] = [name for name, knob in KNOBS.items() if knob.base is None]
+
+
+def plugin_knob(name: str) -> str:
+    """The plug-in knob whose levels and scene data this staircase uses."""
+    return KNOBS[name].base or name
 
 
 class ModelStopped(RuntimeError):
@@ -74,19 +93,20 @@ def _scene(
     knob = KNOBS[name]
     plugin = get_plugin(knob.family.value)
     group = group_id_for(f"{dataset_id}|{name}|{level}", trial)
-    stored = session.get(db.Scene, scene_id(dataset_id, group, None))
+    stored = session.get(db.Scene, scene_id(dataset_id, group, knob.factor))
     if stored is not None and stored.accepted:
         return stored
     reason = ""
     for attempt in range(SCENE_TRIES):
-        scene_seed = derive_seed(seed, name, str(level), trial, attempt)
+        scene_seed = derive_seed(seed, plugin_knob(name), str(level), trial, attempt)
         if knob.subtype == "containment":
             scene_seed = scene_seed - scene_seed % 4 + containment_residue(seed, trial)
         request = SceneRequest(
             family=knob.family, subtype=knob.subtype, difficulty=Difficulty.MEDIUM,
-            seed=scene_seed, knobs={name: level}, role=QuestionRole.STAIRCASE,
+            seed=scene_seed, knobs={plugin_knob(name): level}, role=QuestionRole.STAIRCASE,
         )
-        row = validate_and_store_scene(session, plugin, dataset_id, request, group_id=group)
+        row = validate_and_store_scene(
+            session, plugin, dataset_id, request, group_id=group, factor=knob.factor)
         if row.accepted:
             return row
         reason = row.reject_reason or ""
@@ -119,7 +139,7 @@ def run_knob(
 ) -> StaircaseResult:
     """One staircase for one model and knob."""
     knob = KNOBS[name]
-    levels = get_plugin(knob.family.value).knobs[name].levels
+    levels = get_plugin(knob.family.value).knobs[plugin_knob(name)].levels
 
     def ask_and_grade(level: float, trial: int) -> bool:
         scene = _scene(session, dataset_id, name, level, trial, seed)

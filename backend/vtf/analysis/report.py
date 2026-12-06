@@ -36,11 +36,13 @@ from vtf.core.registry import get_plugin
 
 STAIRCASE_ROLE = "staircase"
 DIFFICULTY_ORDER = ("easy", "medium", "hard")
-# knob -> (family, chance, transform of the level for the logistic fit)
+# knob -> (family, chance, transform of the level for the logistic fit, plug-in knob)
 KNOB_INFO = {
-    "top2_gap_pct": ("charts", 1 / 6, math.log),
-    "category_load": ("charts", 0.0, math.log),
-    "containment_margin_px": ("spatial", 0.5, math.log),
+    "top2_gap_pct": ("charts", 1 / 6, math.log, "top2_gap_pct"),
+    "category_load": ("charts", 0.0, math.log, "category_load"),
+    "containment_margin_px": ("spatial", 0.5, math.log, "containment_margin_px"),
+    "top2_gap_pct_nolabels": ("charts", 1 / 6, math.log, "top2_gap_pct"),
+    "category_load_nolabels": ("charts", 0.0, math.log, "category_load"),
 }
 _ACCOUNT_ID = re.compile(r"\borg_[A-Za-z0-9]+")
 
@@ -234,8 +236,8 @@ def breakpoint_tables(
         series.setdefault((t.model_id, t.knob), []).append(t)
     summary = []
     for (model, knob), items in series.items():
-        family, chance, transform = KNOB_INFO[knob]
-        levels = get_plugin(family).knobs[knob].levels
+        family, chance, transform, plugin_knob = KNOB_INFO[knob]
+        levels = get_plugin(family).knobs[plugin_knob].levels
         answers = [t.correct for t in items]
         replay = run_staircase(levels, lambda level, i: answers[i - 1], max_trials=len(answers))
         fit = fit_psychometric([t.level for t in items], answers, chance=chance,

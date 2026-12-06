@@ -35,7 +35,9 @@ def _family(name: str) -> str:
 
 
 KNOB_UNITS = {"top2_gap_pct": "% of the tallest bar", "category_load": "bars",
-              "containment_margin_px": "pixels"}
+              "containment_margin_px": "pixels",
+              "top2_gap_pct_nolabels": "% of the tallest bar", "category_load_nolabels": "bars"}
+LABELLED_KNOBS = ("top2_gap_pct", "category_load")
 NOUNS = {"charts": "chart", "spatial": "shape-scene"}
 
 
@@ -156,8 +158,10 @@ def breakpoint_section(session: Session, ref: RunRef) -> dict:
             answers.append(start + f"stops being reliable at {value}{weak}.")
     return {"id": "breakpoints", "title": "Where does it stop being reliable?",
             "answers": answers or ["This run did not look for breakpoints."],
-            "notes": ["Bar charts in the search show value labels, so a model may read the "
-                      "numbers instead of comparing heights."] if rows else [],
+            "notes": ["Bar charts in this search show value labels, so a model may read the "
+                      "numbers instead of comparing heights. The “value labels hidden” "
+                      "searches use the same data without them."]
+            if any(r["knob"] in LABELLED_KNOBS for r in rows) else [],
             "rows": rows, "examples": {"role": "staircase"}}
 
 
