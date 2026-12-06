@@ -87,7 +87,8 @@ def containment_residue(seed: int, trial: int) -> int:
 
 
 def _scene(
-    session: Session, dataset_id: str, name: str, level: float, trial: int, seed: int
+    session: Session, dataset_id: str, name: str, level: float, trial: int, seed: int,
+    role: QuestionRole = QuestionRole.STAIRCASE,
 ) -> db.Scene:
     """The accepted scene of this (knob, level, trial), generated on first use."""
     knob = KNOBS[name]
@@ -103,7 +104,7 @@ def _scene(
             scene_seed = scene_seed - scene_seed % 4 + containment_residue(seed, trial)
         request = SceneRequest(
             family=knob.family, subtype=knob.subtype, difficulty=Difficulty.MEDIUM,
-            seed=scene_seed, knobs={plugin_knob(name): level}, role=QuestionRole.STAIRCASE,
+            seed=scene_seed, knobs={plugin_knob(name): level}, role=role,
         )
         row = validate_and_store_scene(
             session, plugin, dataset_id, request, group_id=group, factor=knob.factor)
@@ -113,10 +114,13 @@ def _scene(
     raise ValueError(f"{name} level {level} could not be rendered: {reason}")
 
 
-def _question(session: Session, dataset_id: str, name: str, scene: db.Scene) -> db.Question:
+def _question(
+    session: Session, dataset_id: str, name: str, scene: db.Scene,
+    role: QuestionRole = QuestionRole.STAIRCASE,
+) -> db.Question:
     knob = KNOBS[name]
     plugin = get_plugin(knob.family.value)
-    question = add_question(session, plugin, scene, knob.question_type, QuestionRole.STAIRCASE)
+    question = add_question(session, plugin, scene, knob.question_type, role)
     if question.answer_hash is None:
         fill_ground_truth(session, plugin, dataset_id)
         session.refresh(question)

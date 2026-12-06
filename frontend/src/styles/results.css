@@ -68,3 +68,9 @@ a.fail-seg { text-decoration: none; }
 .rc-partial { color: var(--muted); }
 .rc-rules { margin: 0 0 8px; }
 @media (max-width: 900px) { .rc-cols, .rc-facts { grid-template-columns: 1fr; } }
+.rc-hard { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); display: grid; gap: 10px; }
+.rc-hard-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rc-hard-msg { margin: 0; }
+.rc-hard-msg.bad { color: var(--bad); }
+.rc-hard-msg a { color: var(--ink); font-weight: 600; }
+.rc-hard-log { color: var(--muted); }

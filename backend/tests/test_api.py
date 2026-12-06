@@ -203,6 +203,42 @@ def test_reliability_cards(world):
         assert card["failed_calls"] >= 0
 
 
+def test_hard_set_endpoints(world, monkeypatch: pytest.MonkeyPatch):
+    from vtf.analysis.harden import KnobTarget
+    from vtf.api import routes_harden
+    from vtf.harden_run import HardenResult
+
+    client = world["client"]
+    body = {"run": world["job"], "model": "ollama/nobody"}
+    refused = client.post("/api/harden", json=body)
+    assert refused.status_code == 409 and "nothing to build from" in refused.json()["detail"]
+    assert client.get("/api/harden/H-000000000000").status_code == 404
+    assert client.get("/api/harden/..%2Fsecret").status_code == 404
+
+    folder = world["root"] / "hard"
+
+    def build(session, **kw):  # stands in for the rendering, which the pipeline tests cover
+        folder.mkdir(exist_ok=True)
+        (folder / "items.jsonl").write_text("")
+        kw["report"]("aiming")
+        return HardenResult("hardened-x", folder, items=3, targets=["a"])
+
+    monkeypatch.setattr(routes_harden.harden_run, "plan", lambda *a: (
+        [KnobTarget("top2_gap_pct", (8,), "a")], [], []))
+    monkeypatch.setattr(routes_harden.harden_run, "harden", build)
+    started = client.post("/api/harden", json=body)
+    assert started.status_code == 202
+    job = started.json()["id"]
+    for thread in __import__("threading").enumerate():
+        if thread is not __import__("threading").main_thread() and thread.daemon:
+            thread.join(timeout=20)
+    state = get(world, f"/api/harden/{job}")
+    assert state["status"] == "done" and state["items"] == 3 and state["log"] == ["aiming"]
+    assert "folder" not in state  # a server path is not shown
+    zipped = client.get(state["download"])
+    assert zipped.status_code == 200 and zipped.content.startswith(b"PK")
+
+
 def test_exports_and_pdf_download(world):
     for path in (f"/api/export/{world['job']}.csv", f"/api/export/{world['job']}.json"):
         assert world["client"].get(path).status_code == 200

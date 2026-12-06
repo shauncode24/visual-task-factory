@@ -128,3 +128,43 @@ def test_label_free_scene_has_the_data_of_its_labelled_twin(
 def test_label_free_knobs_are_opt_in() -> None:
     assert not [k for k in DEFAULT_KNOBS if k.endswith("_nolabels")]
     assert {"top2_gap_pct_nolabels", "category_load_nolabels"} <= set(KNOBS)
+
+
+def test_harden_builds_a_verified_set_below_the_breakpoint(
+    db_session: Session, tmp_path: Path, plugins: None
+) -> None:
+    """Aim at the model's breakpoint: verified scenes, answers kept out of items.jsonl."""
+    import json
+
+    from vtf.harden_run import NothingToHarden, harden
+
+    run(db_session, tmp_path, Observer(db_session, 12), "top2_gap_pct")
+    out = tmp_path / "hard"
+    result = harden(db_session, model=MODEL, eval_runs=[], stair_runs=["RUN-s"], out=out,
+                    per_target=2, report=lambda _: None)
+    assert result.items > 0 and result.rejected == 0
+    items = [json.loads(l) for l in (result.folder / "items.jsonl").read_text().splitlines()]
+    keys = [json.loads(l) for l in (result.folder / "answer_key.jsonl").read_text().splitlines()]
+    assert len(items) == len(keys) == result.items
+    assert set(items[0]) == {"item_id", "image", "question", "answer_format", "options"}
+    for item, key in zip(items, keys):
+        assert item["item_id"] == key["item_id"]
+        assert key["expected_answer"] is not None and key["fidelity"] == "passed"
+        assert key["target"]["kind"] == "breakpoint" and key["target"]["knob"] == "top2_gap_pct"
+        assert (result.folder / item["image"]).name == f"{key['image_sha256']}.png"
+        assert (result.folder / item["image"]).exists()
+    # aimed at and below the breakpoint (about 12), not at the easy end
+    assert max(k["target"]["level"] for k in keys) <= 18
+    assert min(k["target"]["level"] for k in keys) <= 8
+    # a hard set is its own dataset: none of the staircase's own scenes
+    staircase_hashes = set(db_session.scalars(select(db.Scene.image_sha256).where(
+        db.Scene.dataset_id == "staircase-s42")))
+    assert not staircase_hashes & {k["image_sha256"] for k in keys}
+    # running again reuses the stored scenes and gives the same set
+    again = harden(db_session, model=MODEL, eval_runs=[], stair_runs=["RUN-s"], out=tmp_path / "b",
+                   per_target=2, report=lambda _: None)
+    assert [json.loads(l)["item_id"] for l in (again.folder / "items.jsonl").read_text()
+            .splitlines()] == [i["item_id"] for i in items]
+    with pytest.raises(NothingToHarden):
+        harden(db_session, model="ollama/unknown", eval_runs=[], stair_runs=["RUN-s"],
+               out=tmp_path / "c", report=lambda _: None)

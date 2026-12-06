@@ -3,6 +3,7 @@ import { useReliability } from "../../api/hooks";
 import Card from "../ui/Card";
 import Swatch from "../ui/Swatch";
 import Tag from "../ui/Tag";
+import HardSetPanel from "./HardSetPanel";
 import { Async, Empty } from "../ui/States";
 import { modelColor } from "../../lib/color";
 import { pct, range } from "../../lib/format";
@@ -83,6 +84,7 @@ function CardFor({ c, run }) {
         {checks.length > 0 && <div><h4>Honesty checks</h4><ul className="rc-plain">{checks.map((t) => <li key={t}>{t}</li>)}</ul></div>}
         {c.clear_factors.length > 0 && <div><h4>Clear visual effects</h4><ul className="rc-plain">{c.clear_factors.map((f) => <li key={f.factor + f.family}>{f.text}</li>)}</ul></div>}
       </div>
+      {!c.partial && <HardSetPanel run={run} model={c.model} />}
     </section>
   );
 }

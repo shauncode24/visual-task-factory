@@ -169,6 +169,41 @@ def staircase(
         raise typer.Exit(1)
 
 
+@app.command()
+def harden(
+    model: str = typer.Option(..., help="Model whose weak spots to target, e.g. ollama/gemma3:4b"),
+    run: str = typer.Option("main", help="Stored run to read: main, or a run id"),
+    per_target: int = typer.Option(6, help="Scenes per breakpoint level and per weak skill"),
+    seed: int = typer.Option(42),
+    out: Path = typer.Option(config.DATA_DIR / "hardened", help="Folder; the set goes in <out>/<id>"),
+) -> None:
+    """Build a verified hard set aimed at one model's breakpoints and unreliable skills.
+
+    Reads stored results only: it makes no model calls, so no API key or Ollama is needed.
+    """
+    from fastapi import HTTPException
+
+    from vtf.api.runs import resolve
+    from vtf.harden_run import NothingToHarden
+    from vtf.harden_run import harden as build_hard_set
+
+    load_plugins()
+    with _session() as session:
+        try:
+            ref = resolve(session, run)
+            result = build_hard_set(
+                session, model=model, eval_runs=ref.eval_runs, stair_runs=ref.stair_runs,
+                out=out, seed=seed, per_target=per_target, source=ref.id, report=typer.echo)
+        except (HTTPException, NothingToHarden) as exc:
+            typer.echo(getattr(exc, "detail", None) or str(exc), err=True)
+            raise typer.Exit(1) from exc
+    typer.echo(f"{result.items} items, {result.rejected} scene attempts rejected "
+               f"(stored with their reasons). Answers are in {result.folder / 'answer_key.jsonl'}; "
+               "never send that file to a model.")
+    if not result.items:
+        raise typer.Exit(1)
+
+
 def _runs(session: Session, run: str) -> list[str]:
     """The named runs, or for "all" every stored run except pipeline runs."""
     if run == "all":

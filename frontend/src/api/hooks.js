@@ -45,6 +45,16 @@ export function useModelLabels() {
   return (id) => map[id] ?? (id.split("/").slice(1).join("/") || id);
 }
 
+export function useStartHardSet() {
+  return useMutation({ mutationFn: (b) => api("/api/harden", { method: "POST", body: JSON.stringify(b) }) });
+}
+export const useHardSet = (id) =>
+  useQuery({
+    queryKey: ["hard-set", id], enabled: !!id,
+    queryFn: () => api(`/api/harden/${id}`),
+    refetchInterval: (q) => (q.state.data?.status === "running" ? 2000 : false),
+  });
+
 export function useStartRun() {
   const qc = useQueryClient();
   return useMutation({

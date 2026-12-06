@@ -116,6 +116,7 @@ vtf validate  --dataset charts-n30-s42              # re-run the fidelity check 
 vtf questions --dataset charts-n30-s42              # questions, ground truth, text-twins
 vtf evaluate  --dataset charts-n30-s42 --models gemini/gemini-3.1-flash-lite --conditions image,text_twin --run RUN-charts-gemini-1
 vtf staircase --models gemini/gemini-3.1-flash-lite,ollama/gemma3:4b --knobs top2_gap_pct,category_load,containment_margin_px
+vtf harden    --model ollama/gemma3:4b --run main   # verified hard set aimed at a model's weak spots -> data/hardened/ (no model calls)
 vtf analyze   --run all                             # statistics, failure labels -> results/
 vtf audit     --queue all_fail                      # items every model failed -> results/audit_queue.csv
 vtf export    --run all --format csv                # responses -> results/responses.csv (csv | json)

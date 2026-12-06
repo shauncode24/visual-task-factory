@@ -18,7 +18,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from vtf.api import routes_explore, routes_pipeline, routes_results, schemas
+from vtf.api import routes_explore, routes_harden, routes_pipeline, routes_results, schemas
 from vtf.api.deps import get_session
 
 
@@ -77,3 +77,4 @@ def health(session: Session = Depends(get_session)):
 app.include_router(routes_pipeline.router)
 app.include_router(routes_results.router)
 app.include_router(routes_explore.router)
+app.include_router(routes_harden.router)
