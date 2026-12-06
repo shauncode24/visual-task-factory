@@ -9,11 +9,12 @@ import PerceptionTab from "../components/results/PerceptionTab";
 import FactorsTab from "../components/results/FactorsTab";
 import BreakpointsTab from "../components/results/BreakpointsTab";
 import HallucinationTab from "../components/results/HallucinationTab";
+import ReliabilityTab from "../components/results/ReliabilityTab";
 
 const TABS = [
   { id: "scores", label: "Scores" }, { id: "perception", label: "Perception vs reasoning" },
   { id: "factors", label: "Visual factors" }, { id: "breakpoints", label: "Breakpoints" },
-  { id: "hallucination", label: "Hallucination" },
+  { id: "hallucination", label: "Hallucination" }, { id: "reliability", label: "Reliability cards" },
 ];
 
 export default function ResultsPage() {
@@ -42,6 +43,7 @@ export default function ResultsPage() {
             {tab === "factors" && <FactorsTab {...ctx} />}
             {tab === "breakpoints" && <BreakpointsTab {...ctx} />}
             {tab === "hallucination" && <HallucinationTab {...ctx} />}
+            {tab === "reliability" && <ReliabilityTab {...ctx} />}
           </>
         );
       }}</Async>

@@ -17,7 +17,7 @@ from vtf.analysis.report import (
     metrics,
 )
 from vtf.analysis.stats import grouped_accuracy
-from vtf.api import pdf, schemas, story
+from vtf.api import card, pdf, schemas, story
 from vtf.api.deps import clean, get_session, image_url, model_label, records, responses
 from vtf.api.runs import MAIN_ID, resolve
 from vtf.core import config, db
@@ -56,6 +56,12 @@ def overview(run: str = MAIN_ID, session: Session = Depends(get_session)) -> dic
 @router.get("/results/summary", response_model=schemas.Summary)
 def summary(run: str = MAIN_ID, session: Session = Depends(get_session)):
     return clean(story.summary(session, resolve(session, run)))
+
+
+@router.get("/results/reliability")
+def reliability(run: str = MAIN_ID, session: Session = Depends(get_session)) -> dict:
+    """One card per model: what to use it for, what to avoid, and where it stops being reliable."""
+    return clean(card.reliability(session, resolve(session, run)))
 
 
 @router.get("/results/accuracy")
@@ -156,5 +162,5 @@ def report(run_id: str, session: Session = Depends(get_session)):
     if not ref.eval_runs:
         raise HTTPException(409, "This run has no answers to report yet.")
     path = config.DATA_DIR / "exports" / ref.id / "report.pdf"
-    pdf.write_report(story.summary(session, ref), path)
+    pdf.write_report(story.summary(session, ref), path, card.reliability(session, ref))
     return FileResponse(path, filename=f"vtf-{ref.id}.pdf", media_type="application/pdf")

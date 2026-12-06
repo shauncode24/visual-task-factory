@@ -193,6 +193,16 @@ def test_review_decision_is_logged(world):
     assert (world["root"] / "docs" / "MANUAL_FIXES.md").exists()
 
 
+def test_reliability_cards(world):
+    data = get(world, "/api/results/reliability", run=world["job"])
+    assert {c["model"] for c in data["cards"]} == {GOOD, FLAKY}
+    assert data["rules"]["min_n"] > 0 and data["sources"]
+    for card in data["cards"]:
+        rated = [*card["use_for"], *card["avoid"], *card["mixed"], *card["not_rated"]]
+        assert all(s["n"] > 0 and s["ci_low"] <= s["accuracy"] <= s["ci_high"] for s in rated)
+        assert card["failed_calls"] >= 0
+
+
 def test_exports_and_pdf_download(world):
     for path in (f"/api/export/{world['job']}.csv", f"/api/export/{world['job']}.json"):
         assert world["client"].get(path).status_code == 200

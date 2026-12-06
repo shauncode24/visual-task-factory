@@ -29,6 +29,7 @@ export const useAccuracy = (run, group_by) => read(["acc", run, group_by], `/api
 export const useDecomposition = (run) => read(["decomp", run], `/api/experiments/decomposition${qs({ run })}`);
 export const useFactors = (run) => read(["factors", run], `/api/experiments/factor-effects${qs({ run })}`);
 export const useBreakpoints = (run) => read(["bp", run], `/api/experiments/breakpoints${qs({ run })}`);
+export const useReliability = (run) => read(["reliability", run], `/api/results/reliability${qs({ run })}`);
 export const useControls = (run) => read(["controls", run], `/api/experiments/controls${qs({ run })}`);
 export const useOverview = (run) => read(["overview", run], `/api/overview${qs({ run })}`, { staleTime: 30000 });
 export const useAudit = (run) => read(["audit", run], `/api/audit${qs({ run })}`);
