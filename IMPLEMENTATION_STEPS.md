@@ -336,11 +336,11 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 ## PHASE 13 — Packaging, docs, video, submit (Sun)
 
 ### 13A. Packaging
-- [ ] **13.1** Backend `Dockerfile`. *Done when:* image builds.
-- [ ] **13.2** Frontend `Dockerfile` (build + serve). *Done when:* image builds.
-- [ ] **13.3** `docker-compose.yml` (postgres + api + web), env from `.env`. *Done when:* `docker-compose up` starts all three.
-- [ ] **13.4** Seed command to load `results/` into the DB on first start. *Done when:* dashboard shows data after fresh compose.
-- [ ] **13.5** Verify SQLite fallback via `DATABASE_URL`. *Done when:* runs without Postgres.
+- [x] **13.1** Backend `Dockerfile`. *Done when:* image builds.
+- [x] **13.2** Frontend `Dockerfile` (build + serve). *Done when:* image builds.
+- [x] **13.3** `docker-compose.yml` (postgres + api + web), env from `.env`. *Done when:* `docker-compose up` starts all three.
+- [x] **13.4** Seed command to load `results/` into the DB on first start. *Done when:* dashboard shows data after fresh compose.
+- [x] **13.5** Verify SQLite fallback via `DATABASE_URL`. *Done when:* runs without Postgres.
 - [x] **13.6** [P3] ReportLab PDF report. *Done when:* PDF opens with tables and key charts.
 
 ### 13B. Docs

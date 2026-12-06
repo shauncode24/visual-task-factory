@@ -1,0 +1,58 @@
+# One command for the full stack: docker-compose up --build
+# Dashboard: http://localhost:8090   API: http://localhost:8000/docs
+# API keys come from .env (optional: the stored results need none).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vtf
+      POSTGRES_PASSWORD: vtf
+      POSTGRES_DB: vtf
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vtf -d vtf"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Overrides any DATABASE_URL in .env: the stack uses its own Postgres.
+      DATABASE_URL: postgresql+psycopg://vtf:vtf@postgres:5432/vtf
+      # Ollama running on the host machine, not in the container.
+      OLLAMA_HOST: ${DOCKER_OLLAMA_HOST:-http://host.docker.internal:11434}
+      VTF_ORIGINS: http://localhost:${WEB_PORT:-8090},http://127.0.0.1:${WEB_PORT:-8090}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - vtfdata:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  web:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8090}:80"
+
+volumes:
+  pgdata:
+  vtfdata:

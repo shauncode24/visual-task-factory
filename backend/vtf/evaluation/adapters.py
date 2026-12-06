@@ -234,6 +234,14 @@ def ollama_problem(model: str, host: str | None = None, which=shutil.which) -> s
         response.raise_for_status()
         names = {m.get("name") for m in response.json().get("models", [])}
     except (httpx.HTTPError, ValueError):
+        if os.getenv("VTF_IN_DOCKER"):
+            # Inside the container the `ollama` command says nothing about the host.
+            return (
+                f"Ollama is not reachable from the container at OLLAMA_HOST={host}. On the "
+                "host machine: install it from https://ollama.com/download if needed, start "
+                f"the Ollama app (or `ollama serve`), and run `ollama pull {model}`. If it "
+                "runs elsewhere, set DOCKER_OLLAMA_HOST in .env."
+            )
         if which("ollama") is None:
             return (
                 "Ollama is not installed (`ollama` command not found). Install it from "

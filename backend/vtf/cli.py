@@ -16,6 +16,7 @@ from vtf.analysis.audit import audit_queue, manual_fixes_markdown, record_decisi
 from vtf.analysis.report import analyze as write_results
 from vtf.analysis.report import export_responses
 from vtf.core import config, db
+from vtf.core.logging import log_event
 from vtf.core.pipeline import PIPELINE_PREFIX
 from vtf.core.registry import get_plugin
 from vtf.core.schemas import Condition
@@ -224,6 +225,58 @@ def export(run: str = typer.Option("all"), format: str = typer.Option("csv")) ->
         _not_yet("IMPLEMENTATION_STEPS 13.6")
     with _session() as session:
         typer.echo(export_responses(session, _runs(session, run), format, config.RESULTS_DIR))
+
+
+@app.command()
+def snapshot(out: Path = typer.Option(None, help="Folder (default results/db_snapshot)")) -> None:
+    """Copy every database table to gzipped JSONL, for `vtf seed` on another machine."""
+    from vtf.core.snapshot import DEFAULT_DIR, write_snapshot
+
+    target = out or DEFAULT_DIR
+    counts = write_snapshot(db.make_engine(), target)
+    log_event("seed", action="snapshot", out=target, tables=counts)
+    for name, n in counts.items():
+        typer.echo(f"{n:6}  {name}")
+    typer.echo(f"-> {target}")
+
+
+@app.command()
+def seed(
+    source: Path = typer.Option(None, help="Snapshot folder (default results/db_snapshot)"),
+    if_empty: bool = typer.Option(False, "--if-empty",
+                                  help="Skip loading, without error, when data already exists"),
+    images: bool = typer.Option(True, help="Render missing images again from their specs"),
+) -> None:
+    """Load a stored snapshot into an empty database, then restore the images."""
+    from vtf.core.snapshot import DEFAULT_DIR, is_empty, load_snapshot, restore_images
+
+    source = source or DEFAULT_DIR
+    engine = db.make_engine()
+    db.init_db(engine)
+    factory = db.make_session_factory(engine)
+    with factory() as session:
+        empty = is_empty(session)
+    if not empty and not if_empty:
+        raise typer.BadParameter("the database already holds datasets; seed only an empty one")
+    if empty:
+        counts = load_snapshot(engine, source)
+        log_event("seed", action="load", source=source, tables=counts)
+        typer.echo("loaded: " + ", ".join(f"{t} {n}" for t, n in counts.items()))
+    else:
+        typer.echo("database already holds data: snapshot not loaded")
+    if images:
+        with factory() as session:
+            report = restore_images(session, source=source)
+        log_event("seed", action="images", present=report.present, copied=report.copied,
+                  rendered=report.rendered,
+                  mismatched=report.mismatched)
+        typer.echo(f"images: {report.present} present, {report.copied} copied, "
+                   f"{report.rendered} rendered, {len(report.mismatched)} hash mismatches")
+        if report.mismatched:
+            typer.echo("Rendered bytes differ from the stored hashes for: "
+                       + ", ".join(report.mismatched[:10])
+                       + ". Those images are left out: the snapshot has no matching copy, and a "
+                       "new render gives other PNG bytes here (versions or OS differ).", err=True)
 
 
 @app.command()

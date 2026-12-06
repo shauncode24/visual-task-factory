@@ -1,0 +1,17 @@
+{
+  "tables": {
+    "audit_log": 68,
+    "datasets": 5,
+    "models": 3,
+    "eval_runs": 8,
+    "scenes": 559,
+    "questions": 559,
+    "responses": 1232,
+    "failures": 436,
+    "staircase_trials": 175
+  },
+  "images": {
+    "stored": 553,
+    "missing": 0
+  }
+}

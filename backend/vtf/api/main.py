@@ -7,6 +7,8 @@ state-changing requests from other web origins are refused.
 
 from __future__ import annotations
 
+import os
+
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,9 +21,15 @@ from sqlalchemy.orm import Session
 from vtf.api import routes_explore, routes_pipeline, routes_results, schemas
 from vtf.api.deps import get_session
 
-ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]  # the Vite dev server
+
+def _env_list(name: str) -> list[str]:
+    return [item.strip() for item in os.getenv(name, "").split(",") if item.strip()]
+
+
+# The Vite dev server, plus any set in VTF_ORIGINS (the docker-compose web page).
+ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173", *_env_list("VTF_ORIGINS")]
 OWN_ORIGINS = {*ORIGINS, "http://localhost:8000", "http://127.0.0.1:8000"}
-HOSTS = ["localhost", "127.0.0.1", "testserver"]
+HOSTS = ["localhost", "127.0.0.1", "testserver", *_env_list("VTF_HOSTS")]
 
 app = FastAPI(title="Visual Task Factory", version="1.0",
               description="Set up, run, read and inspect experiments on vision models.")

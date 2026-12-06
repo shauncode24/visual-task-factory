@@ -362,3 +362,12 @@ def test_api_errors_are_never_graded(graded: Session, tmp_path: Path) -> None:
     assert {r.status for r in rows} == {"api_error"}
     assert all(r.is_correct is None and r.error_message for r in rows)
     assert not list((tmp_path / "cache").rglob("*.json"))  # failures are not cached
+
+
+def test_ollama_in_docker_names_the_host_not_the_container(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("VTF_IN_DOCKER", "1")
+    message = ad.ollama_problem("gemma3:4b", host="http://127.0.0.1:9", which=lambda name: None)
+    assert "from the container" in message and "ollama pull gemma3:4b" in message
+    assert "command not found" not in message
