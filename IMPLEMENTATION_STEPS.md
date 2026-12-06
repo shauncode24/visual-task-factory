@@ -314,22 +314,22 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **12.1** Scaffold Vite + React + JS; install Tailwind, Recharts, TanStack Query, React Router. *Done when:* dev server runs.
 - [x] **12.2** API client + query hooks. *Done when:* `/api/health` fetched.
 - [x] **12.3** App shell: nav, routes, loading/empty/error components. *Done when:* all routes render placeholders.
-- [ ] **12.4** `MetricCard` (value + CI + n). *Done when:* renders with props.
-- [ ] **12.5** Overview view. *Done when:* real data shown.
-- [ ] **12.6** `AccuracyBarChart` (zero baseline, CI whiskers, chance line, consistent model colours). *Done when:* renders.
-- [ ] **12.7** Model Comparison view with grouping selector. *Done when:* group_by switches data.
-- [ ] **12.8** `FactorEffectChart` (Δ with error bars, p-values). *Done when:* renders.
-- [ ] **12.9** `DecompositionStackedBar`. *Done when:* renders.
-- [ ] **12.10** `BreakpointCurve` (accuracy vs level + threshold marker). *Done when:* renders.
-- [ ] **12.11** Experiments view combining 12.8–12.10. *Done when:* three tabs work.
-- [ ] **12.12** `FailureTable` + `FailureDetail` + `SceneViewer`. *Done when:* clicking a row shows the image and expected vs actual.
-- [ ] **12.13** Failure Explorer view with filters. *Done when:* filters apply.
-- [ ] **12.14** Click-through: every metric links to underlying records. *Done when:* tested for each view.
-- [ ] **12.15** [P2] Global filter bar via context + URL params. *Done when:* shareable URL reproduces view.
-- [ ] **12.16** [P2] Datasets and Questions browsers. *Done when:* paginated.
-- [ ] **12.17** [P2] `AuditPanel`. *Done when:* can record a decision.
-- [ ] **12.18** [P3] Evaluations and History & Reports views. *Done when:* list + export links.
-- [ ] **12.19** Integrity pass: no truncated axes, `n` beside every %, API failures separate. *Done when:* checked on every chart.
+- [x] **12.4** `MetricCard` (value + CI + n). *Done when:* renders with props. — Covered by the Scores bars and summary line (D33).
+- [x] **12.5** Overview view. *Done when:* real data shown. — Results › Scores (D33).
+- [x] **12.6** `AccuracyBarChart` (zero baseline, CI whiskers, chance line, consistent model colours). *Done when:* renders. — `BarChart`: zero baseline, CI whiskers, guessing line, model colours.
+- [x] **12.7** Model Comparison view with grouping selector. *Done when:* group_by switches data. — Scores breakdown: Overall / Scene type / Difficulty.
+- [x] **12.8** `FactorEffectChart` (Δ with error bars, p-values). *Done when:* renders. — `ForestPlot` (Visual factors): Δ with 95% range, Holm p.
+- [x] **12.9** `DecompositionStackedBar`. *Done when:* renders. — Perception vs reasoning tab.
+- [x] **12.10** `BreakpointCurve` (accuracy vs level + threshold marker). *Done when:* renders. — `LineChart` (Breakpoints): threshold marker, chance line, trials per model.
+- [x] **12.11** Experiments view combining 12.8–12.10. *Done when:* three tabs work. — Results tabs (D33).
+- [x] **12.12** `FailureTable` + `FailureDetail` + `SceneViewer`. *Done when:* clicking a row shows the image and expected vs actual. — Explore table/grid + Item view (image, expected vs actual, source data, fidelity).
+- [x] **12.13** Failure Explorer view with filters. *Done when:* filters apply. — Explore filters.
+- [x] **12.14** Click-through: every metric links to underlying records. *Done when:* tested for each view. — Every Results chart opens Explore with exactly its items; counts checked against the API for each tab.
+- [x] **12.15** [P2] Global filter bar via context + URL params. *Done when:* shareable URL reproduces view. — Explore filters, run, tab, breakdown and knob are URL params.
+- [x] **12.16** [P2] Datasets and Questions browsers. *Done when:* paginated. — Explore, paged (D33).
+- [x] **12.17** [P2] `AuditPanel`. *Done when:* can record a decision. — Item view › Review.
+- [x] **12.18** [P3] Evaluations and History & Reports views. *Done when:* list + export links. — History: list, export CSV/JSON/PDF, compare.
+- [x] **12.19** Integrity pass: no truncated axes, `n` beside every %, API failures separate. *Done when:* checked on every chart. — Checked on every chart, incl. compare table.
 
 ---
 

@@ -35,4 +35,9 @@
 .lchart text { font-size: 14px; fill: var(--muted); }
 .lchart .note { font-weight: 600; fill: var(--ink); font-size: 15px; }
 .lchart .xtitle { font-weight: 600; fill: var(--ink); }
-.lchart .ytick { font-size: 13px; }
+.lchart .ytick { font-size: 13px; }.forest-result { display: grid; gap: 4px; justify-items: start; }
+.forest-row .who a { color: inherit; }
+.bar-link { cursor: pointer; }
+.bar-link:hover rect, .bar-link:focus rect { opacity: 0.85; }
+.bgroup a.n { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+a.fail-seg { text-decoration: none; }

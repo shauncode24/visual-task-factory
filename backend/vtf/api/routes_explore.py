@@ -71,6 +71,7 @@ def explore(
     factor: str | None = Query(None, description="A visual change, 'clean', or 'changed'"),
     role: str | None = None,
     label: str | None = Query(None, description="A failure label, such as perception"),
+    knob: str | None = Query(None, description="A breakpoint knob (with role=staircase)"),
     needs_review: bool = False,
     condition: Condition = Condition.IMAGE,
     page: int = Query(1, ge=1),
@@ -98,7 +99,7 @@ def explore(
             labelled = {by_response[i] for i, result in label_failures(frame)
                         if i in frame_ids and label in (result.primary, *result.secondary)}
     cards, facets = [], {"family": set(), "subtype": set(), "question_type": set(),
-                         "difficulty": set(), "factor": set(), "role": set()}
+                         "difficulty": set(), "factor": set(), "role": set(), "knob": set()}
     for scene, question in _scene_rows(session, datasets):
         scene_role = question.role if question else items.role_of(scene)
         card = {
@@ -117,12 +118,13 @@ def explore(
             "needs_review": bool(question and question.id in queue
                                  and question.audit_status == "unreviewed"),
             "audit_status": question.audit_status if question else None,
+            "knob": next(iter((scene.config_json or {}).get("knobs") or {}), None),
         }
         for name, values in facets.items():
             if card[name]:
                 values.add(card[name])
         wanted = {"family": family, "subtype": subtype, "question_type": question_type,
-                  "difficulty": difficulty, "role": role}
+                  "difficulty": difficulty, "role": role, "knob": knob}
         if any(value and card[name] != value for name, value in wanted.items()):
             continue
         if factor == "changed" and card["factor"] == "clean":
@@ -134,6 +136,9 @@ def explore(
         if label and card["question_id"] not in labelled:
             continue
         if outcome and not _matches_outcome(card, outcome, model):
+            continue
+        # Each model has its own breakpoint images: keep only the ones it was asked.
+        if stairs and model and not any(a["model"] == model for a in card["answers"]):
             continue
         cards.append(card)
     start = (page - 1) * page_size

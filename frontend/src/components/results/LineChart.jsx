@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { useWidth } from "../../lib/useWidth";
 
 const PAD = { l: 62, r: 22, t: 30, b: 62 }, H = 320;
 
 export default function LineChart({ series, count, notes, chance, easy, hard, title }) {
   const [ref, w] = useWidth();
+  const go = useNavigate();
   const x = (i) => PAD.l + (i / Math.max(count - 1, 1)) * (w - PAD.l - PAD.r);
   const y = (v) => PAD.t + (1 - v) * H;
   return (
@@ -26,13 +28,18 @@ export default function LineChart({ series, count, notes, chance, easy, hard, ti
             <line key={i} x1={x(n.frac)} x2={x(n.frac)} y1={y(1)} y2={y(0)} stroke="#161614" strokeWidth="2" strokeDasharray={n.dotted ? "2 4" : undefined} />
           ))}
           {series.map((s) => {
-            const pts = s.points.map((v, i) => (v == null ? null : [x(i), y(v)])).filter(Boolean);
+            const pts = s.points.map((p, i) => (p == null ? null : [x(i), y(p.v), p])).filter(Boolean);
             return (
-              <g key={s.id}>
-                <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={s.color} strokeWidth="3" />
-                {pts.map(([px, py], i) => s.shape === "square"
-                  ? <rect key={i} x={px - 5.5} y={py - 5.5} width="11" height="11" fill={s.color} />
-                  : <circle key={i} cx={px} cy={py} r="5.5" fill={s.color} />)}
+              <g key={s.id} className={s.to ? "bar-link" : undefined} onClick={s.to ? () => go(s.to) : undefined}>
+                <polyline points={pts.map(([px, py]) => `${px},${py}`).join(" ")} fill="none" stroke={s.color} strokeWidth="3" />
+                {pts.map(([px, py, p], i) => (
+                  <g key={i}>
+                    <title>{`${s.label ?? s.id}: ${p.k}/${p.n} correct`}</title>
+                    {s.shape === "square"
+                      ? <rect x={px - 5.5} y={py - 5.5} width="11" height="11" fill={s.color} />
+                      : <circle cx={px} cy={py} r="5.5" fill={s.color} />}
+                  </g>
+                ))}
               </g>
             );
           })}

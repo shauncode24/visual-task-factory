@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useBreakpoints } from "../../api/hooks";
 import Card from "../ui/Card";
 import Segmented from "../ui/Segmented";
@@ -8,6 +7,8 @@ import ModelLegend from "./ModelLegend";
 import { modelColor } from "../../lib/color";
 import { short } from "../../lib/format";
 import { KNOB, KNOB_CHANCE } from "../../lib/labels";
+import { exploreLink } from "../../lib/links";
+import { useParam } from "../../lib/useParam";
 
 const round1 = (v) => Math.round(v * 10) / 10;
 const fmt = (unit, v) => (unit.startsWith("%") ? `${round1(v)}%` : `${round1(v)} ${unit}`);
@@ -21,6 +22,12 @@ function fraction(levels, v) {
 }
 
 function note(row, label, unit) {
+  const out = note1(row, label, unit);
+  // "never failed" already states its count; the others get the number of trials.
+  return row.status.startsWith("never failed") ? out : { ...out, text: `${out.text} (${row.trials} trials)` };
+}
+
+function note1(row, label, unit) {
   if (row.status.startsWith("never failed")) return { text: `${label} ${row.correct}/${row.trials}, never failed` };
   if (row.status.startsWith("indistinguishable")) return { text: `${label} near chance, no threshold` };
   if (row.threshold == null) return { text: `${label}: no threshold found` };
@@ -30,7 +37,7 @@ function note(row, label, unit) {
 
 export default function BreakpointsTab({ run, models }) {
   const q = useBreakpoints(run);
-  const [knob, setKnob] = useState("");
+  const [knob, setKnob] = useParam("knob");
   return (
     <Async q={q}>{(bp) => {
       const cur = bp.knobs.find((k) => k.id === knob) ?? bp.knobs[0];
@@ -40,10 +47,11 @@ export default function BreakpointsTab({ run, models }) {
       const ids = [...new Set(trials.map((t) => t.model))];
       const labelOf = (id) => short(models.find((m) => m.model === id)?.label ?? id);
       const series = ids.map((id, i) => ({
-        id, color: modelColor(id), shape: i % 2 ? "square" : "circle",
+        id, color: modelColor(id), shape: i % 2 ? "square" : "circle", label: labelOf(id),
+        to: exploreLink(run, { model: id, role: "staircase", knob: cur.id }),
         points: levels.map((l) => {
           const at = trials.filter((t) => t.model === id && t.level === l);
-          return at.length ? at.filter((t) => t.correct).length / at.length : null;
+          return at.length ? { v: at.filter((t) => t.correct).length / at.length, k: at.filter((t) => t.correct).length, n: at.length } : null;
         }),
       }));
       const notes = ids.map((id) => {

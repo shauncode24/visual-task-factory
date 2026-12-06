@@ -114,6 +114,7 @@ class Card(BaseModel):
     reject_reason: str | None
     needs_review: bool
     audit_status: str | None
+    knob: str | None = None
 
 
 class ExplorePage(BaseModel):

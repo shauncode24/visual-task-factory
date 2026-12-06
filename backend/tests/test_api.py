@@ -140,6 +140,13 @@ def test_history_overview_and_results(world):
         get(world, f"/api/experiments/{name}", run=job)
     breakpoints = get(world, "/api/experiments/breakpoints", run=job)
     assert breakpoints["trials"][0]["image_url"]
+    stairs = get(world, "/api/explore", run=job, role="staircase", knob="category_load",
+                 model=GOOD, page_size=200)
+    trials = [t for t in breakpoints["trials"] if t["knob"] == "category_load"
+              and t["model"] == GOOD]
+    assert {c["question_id"] for c in stairs["items"]} == {t["question_id"] for t in trials}
+    assert stairs["total"] == len({t["question_id"] for t in trials})
+    assert get(world, "/api/explore", run=job, role="staircase", knob="other")["total"] == 0
     compared = get(world, "/api/eval-runs/compare", a=job, b=job)
     assert compared["rows"] and compared["settings_that_differ"] == {}
 

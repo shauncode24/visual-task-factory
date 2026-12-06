@@ -1,7 +1,10 @@
 import { useCompare } from "../../api/hooks";
 import Card from "../ui/Card";
 import { Async } from "../ui/States";
-import { pct } from "../../lib/format";
+import { pct, range } from "../../lib/format";
+import { wilson } from "../../lib/stats";
+
+const cell = (x) => (x ? <>{`${x.k}/${x.n} = ${pct(x.accuracy)}`} <span className="muted small">({range(...wilson(x.k, x.n))})</span></> : "–");
 
 export default function ComparePanel({ a, b }) {
   const q = useCompare(a, b);
@@ -16,8 +19,8 @@ export default function ComparePanel({ a, b }) {
               {c.rows.map((r) => (
                 <tr key={r.model + r.family}>
                   <td>{r.model_label}</td><td>{r.family}</td>
-                  <td>{r.a ? `${r.a.k}/${r.a.n} = ${pct(r.a.accuracy)}` : "–"}</td>
-                  <td>{r.b ? `${r.b.k}/${r.b.n} = ${pct(r.b.accuracy)}` : "–"}</td>
+                  <td>{cell(r.a)}</td>
+                  <td>{cell(r.b)}</td>
                 </tr>
               ))}
             </tbody>
