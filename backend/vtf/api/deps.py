@@ -22,6 +22,7 @@ MODEL_LABELS = {
     "gemini/gemini-3.1-flash-lite": "Gemini 3.1 Flash-Lite",
     "ollama/gemma3:4b": "Gemma 3 4B",
     "groq/qwen/qwen3.8-27b": "Groq Qwen 3.8 27B",
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": "NVIDIA Nemotron 3.5 VL",
 }
 
 

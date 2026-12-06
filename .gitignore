@@ -24,3 +24,9 @@ frontend/dist/
 # Generated data (keep samples)
 data/*
 !data/samples/
+
+# Pitch material
+*.pptx
+*.mp4
+*.pdf
+demo/

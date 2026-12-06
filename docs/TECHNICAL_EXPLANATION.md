@@ -1,7 +1,7 @@
 # Technical explanation
 
 This document explains how Visual Task Factory (VTF) is built and why. The full specification is
-`SPECIFICATIONS.md`; numbered decisions (D1–D33) refer to its §18 decisions log. Results are in
+`SPECIFICATIONS.md`; numbered decisions (D1–D37) refer to its §18 decisions log. Results are in
 `docs/FINDINGS.md`.
 
 ## 1. The problem and the approach
@@ -20,6 +20,33 @@ attributed by controlled experiments:
 | E4 Breakpoints | At what difficulty does a model stop being reliable? | Adaptive 2-down/1-up staircase plus a logistic fit |
 | E5 Controls and unanswerable | Is the model sane, and does it invent answers? | Trivially easy items; questions about things not in the image |
 | E7 Cross-family | Do chart skills predict spatial skills? | Per-model gap between families |
+
+### Application and why errors matter
+
+**Chosen problem.** Reading quantitative information from business charts (bar, line, pie, grouped
+and stacked), plus basic spatial reasoning about shape scenes (is one shape inside another, how
+many shapes of a kind). The application is an assistant that answers questions about a report,
+dashboard or diagram: "which region sold most?", "by how much did revenue change?", "is the part
+inside the boundary?".
+
+**Why errors matter.** A person who asks such an assistant usually does not recheck the chart.
+A misread bar, a wrong ranking or a miscounted category flows straight into a decision, and the
+answer sounds equally confident when it is wrong. Two error types are worse than the rest:
+inventing a number when the chart does not contain the answer, and a failure that only appears
+when a chart is drawn a little differently (no printed labels, a truncated axis, compression).
+VTF measures both: unanswerable control questions, and minimal pairs that change one visual factor.
+
+**How the synthetic images represent the challenge.** Each chart carries the challenges of real
+reports in controlled amounts: bars that differ by a few percent, many categories, pies with close
+slices, missing value labels, truncated axes, gridlines, compression, distractor shapes. Because
+we generate the data, we know the exact answer and can turn each challenge up or down, which real
+screenshots cannot offer. The limit is realism: our charts are clean and synthetic, and line series
+are kept in separate bands (see Limitations).
+
+**Why the tasks need the image and are answerable.** Every question is about a value or relation
+that exists only in the picture. The fidelity check re-measures the rendered image with computer
+vision and rejects any image whose measured data differs from the spec, so the evidence is
+verifiably there. Answers are computed from the spec and never from the image or a model.
 
 ## 2. Architecture
 
@@ -213,6 +240,7 @@ The first choices, `gemini-3.6-flash` and OpenRouter's free Nemotron model, allo
 
 ## 7. Limitations
 
+- **Free-tier models, not frontier ones.** The pipeline is model-agnostic: another model needs one adapter and one key, and every stored result stays comparable (same images, prompt and settings).
 - **Three fully evaluated models** (Groq is partial). Nemotron's lead over Gemini is not significant after Holm correction, and its ceiling is not found.
 - **Small samples,** particularly per question type (2–18 items), so per-type results are
   indicative. Minimal-pair tests have 20–30 pairs each, too few to detect small effects; none was

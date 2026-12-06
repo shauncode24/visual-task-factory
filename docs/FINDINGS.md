@@ -167,6 +167,7 @@ Per-type samples are small (2–18), so treat single types as indicative (`accur
   size.
 - **Nemotron has attempts under different output caps.** The latest attempt per question is
   analysed; 18 superseded unparseable attempt rows remain stored.
+- **Free-tier models, not frontier ones.** Results describe these three models only; the pipeline can evaluate any model with one adapter.
 - **Free-tier models and small samples**, particularly per question type.
 - **Synthetic images.** Results may not carry over to real charts or photographs.
 - **Text-twin confound.** Clean charts show value labels, so the image condition partly tests

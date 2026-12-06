@@ -12,6 +12,12 @@ answers with fixed code, and explains *why* models fail:
 - **Breakpoint staircases:** an adaptive 2-down/1-up search for the difficulty at which a model
   stops being reliable.
 
+**Why it matters.** People ask AI assistants about reports, dashboards and diagrams and rarely
+recheck the answer, so a misread bar or an invented number becomes a decision. VTF tests exactly
+that on charts (ranking, differences, percentage change, unanswerable questions) and on shape
+scenes (containment, counting), where it can control the difficulty and know the right answer.
+See "Application and why errors matter" in `docs/TECHNICAL_EXPLANATION.md`.
+
 No AI writes questions, computes answers or grades. Correct answers and settings are never sent
 to a model. Built for the Innodata AI Hackathon, Track 2.
 
