@@ -381,3 +381,16 @@ def test_nvidia_uses_the_hosted_catalog_and_needs_its_own_key(monkeypatch: pytes
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     with pytest.raises(ad.ModelUnavailable, match="NVIDIA_API_KEY"):
         ad.preflight("nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b")
+
+
+def test_only_the_reasoning_model_gets_a_larger_output_cap() -> None:
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]})
+
+    _run(ad.NvidiaAdapter("m", _client(handler)).ask("q", None))
+    assert seen["max_tokens"] == 16384 and seen["temperature"] == 0
+    _run(ad.GroqAdapter("m", _client(handler)).ask("q", None))
+    assert seen["max_tokens"] == ad.MAX_OUTPUT_TOKENS == 2048

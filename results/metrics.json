@@ -52,6 +52,19 @@
       "input_tokens": 34703,
       "output_tokens": 153
     },
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "stored_calls": 488,
+      "api_errors": 0,
+      "api_failure_rate": 0.0,
+      "statuses": {
+        "completed": 470,
+        "unparseable": 18
+      },
+      "latency_ms_median": 3145.0,
+      "latency_ms_p95": 25311.44999999999,
+      "input_tokens": 265896,
+      "output_tokens": 361618
+    },
     "ollama/gemma3:4b": {
       "stored_calls": 602,
       "api_errors": 0,

@@ -127,6 +127,7 @@ class GeminiAdapter(ProviderAdapter):
 class OpenAIStyleAdapter(ProviderAdapter):
     url: str
     key_name: str
+    max_output_tokens = MAX_OUTPUT_TOKENS
 
     async def _ask(self, prompt: str, image_png: bytes | None) -> RawResult:
         content: list[dict] = [{"type": "text", "text": prompt}]
@@ -139,7 +140,7 @@ class OpenAIStyleAdapter(ProviderAdapter):
                 "model": self.model,
                 "messages": [{"role": "user", "content": content}],
                 "temperature": TEMPERATURE,
-                "max_tokens": MAX_OUTPUT_TOKENS,
+                "max_tokens": self.max_output_tokens,
             },
         )
         if response.is_error:
@@ -175,6 +176,10 @@ class NvidiaAdapter(OpenAIStyleAdapter):
     provider = "nvidia"
     url = "https://integrate.api.nvidia.com/v1/chat/completions"
     key_name = "NVIDIA_API_KEY"
+    # Nemotron reasons before it answers: 14 of 260 chart answers used all 2,048 tokens on
+    # reasoning and returned an empty reply, and 4 of those needed more than 8,192 (D37).
+    # 16,384 is the cap in NVIDIA's own example. Temperature and prompt stay the same.
+    max_output_tokens = 16384
 
 
 class OllamaAdapter(ProviderAdapter):

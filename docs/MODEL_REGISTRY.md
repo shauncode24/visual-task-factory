@@ -15,6 +15,19 @@ Requirements (spec §7): at least 3 models, at least 2 distinct providers, at le
 | 3 | OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | Yes | `:free` model, free-tier key | 2026-12-04 | 2.1 s. Tight daily cap |
 | 4 | Ollama (local) | `gemma3:4b` (digest `a2af6cc3eb7f`, Ollama 0.40.21) | Yes | Local | 2026-12-04 | Small/local model. 83 s cold load, 3.1 s warm |
 
+Added 2026-12-06: **NVIDIA `nvidia/nemotron-3.5-super-vl-120b-a12b`** (hosted catalog at
+`https://integrate.api.nvidia.com/v1`, free key, "Up to 40 rpm" on the account page; run with
+`VTF_RPM_NVIDIA=30`). Model id in `MODELS`: `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`
+(provider `nvidia`, then NVIDIA's own id). It is a reasoning model: a 10-item test used 314 to
+1,574 output tokens for a one-word answer, and 14 of the first 234 chart answers used the whole
+2,048-token cap and came back empty. Its adapter therefore asks for up to 16,384 output tokens
+(D37); temperature 0, prompt `p1` and the images are unchanged. Cap history: chart attempt 0 ran
+at 2,048 tokens for the first 234 items and 8,192 for the rest; the cut-off answers were asked
+again as attempt 1 (8,192) and, for 4 still cut off, attempt 2 (16,384). Spatial attempt 0 ran at
+8,192 and every answer completed. The newest attempt is the one analysed; earlier attempts stay
+stored (18 superseded unparseable rows). Result: 260 chart and 200 spatial items, all completed,
+0 API errors.
+
 Evaluation set from 2026-12-05 (see change log): `gemini/gemini-3.1-flash-lite` (replaces #1; probed 2026-12-04 and again 2026-12-05, daily limit unknown), `groq/qwen/qwen3.8-27b` and `ollama/gemma3:4b`. #3 (OpenRouter) is not in the full runs.
 
 ## Observed limits
