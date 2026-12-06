@@ -303,3 +303,19 @@ def test_indistinguishable_from_chance() -> None:
     assert indistinguishable_from_chance(11, 20, 0.5)
     assert not indistinguishable_from_chance(19, 20, 0.5)
     assert indistinguishable_from_chance(0, 0, 0.5)
+
+
+def test_factor_effects_do_not_depend_on_row_order() -> None:
+    """Postgres and SQLite return rows in different orders; the bootstrap CI must not change."""
+    rows = []
+    for g in range(30):
+        clean_ok, variant_ok = g % 3 != 0, g % 4 != 0
+        for factor, ok in (("clean", clean_ok), ("gridlines", variant_ok)):
+            rows.append({"model": "m/x", "condition": "image", "role": "main", "status": "completed",
+                         "factor_name": factor, "factor_level": "clean" if factor == "clean" else "off",
+                         "group_id": f"G-{g:02d}", "question_id": f"Q-{g:02d}", "is_correct": ok})
+    frame = pd.DataFrame(rows)
+    expected = factor_effects(frame)
+    for state in range(20):
+        shuffled = frame.sample(frac=1, random_state=state).reset_index(drop=True)
+        pd.testing.assert_frame_equal(factor_effects(shuffled), expected)

@@ -89,6 +89,11 @@ def decomposition_table(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _sorted(table: pd.DataFrame, column: str) -> pd.DataFrame:
+    """Stable file order whatever order the database returned the rows in."""
+    return table if table.empty else table.sort_values(column, kind="stable", ignore_index=True)
+
+
 def _paired(rows: pd.DataFrame, column: str, first: str, second: str) -> dict | None:
     """Paired accuracy of two values of `column` on the same questions."""
     graded = rows[rows["status"] != "api_error"]
@@ -349,7 +354,7 @@ def analyze(
         "model_comparison.csv": model_comparison_table(frame),
         "image_vs_text.csv": image_vs_text_table(frame),
         "difficulty.csv": difficulty_table(frame),
-        "failures.csv": failure_table(frame),
+        "failures.csv": _sorted(failure_table(frame), "response_id"),
     }
     out.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():

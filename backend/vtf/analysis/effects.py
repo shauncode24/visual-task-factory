@@ -18,7 +18,8 @@ def factor_effects(frame: pd.DataFrame, *, seed: int = 0) -> pd.DataFrame:
     graded = image[image["status"] != ResponseStatus.API_ERROR.value]
     clean = graded[graded["factor_name"] == "clean"].set_index(["model", "group_id"])
     rows = []
-    variants = graded[graded["factor_name"] != "clean"]
+    # Sorted by group so the seeded bootstrap does not depend on database row order.
+    variants = graded[graded["factor_name"] != "clean"].sort_values(["group_id", "question_id"])
     for (model, factor, level), group in variants.groupby(["model", "factor_name", "factor_level"]):
         pairs = [
             (bool(clean.loc[(model, g), "is_correct"]), bool(v))

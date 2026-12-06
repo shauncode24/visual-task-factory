@@ -344,10 +344,10 @@ Legend: `[P0]` must ship · `[P1]` core story · `[P2]` convenience · `[P3]` ni
 - [x] **13.6** [P3] ReportLab PDF report. *Done when:* PDF opens with tables and key charts.
 
 ### 13B. Docs
-- [ ] **13.7** `README.md`: what it is, setup steps, run commands, expected run time, how to reproduce from seeds, results summary. *Done when:* a teammate can follow it.
-- [ ] **13.8** `docs/TECHNICAL_EXPLANATION.md`: architecture, design decisions (D1–D12), assumptions, model choices, limitations. *Done when:* written.
-- [ ] **13.9** Copy sample outputs into `data/samples/` (images, questions, ground truth). *Done when:* committed.
-- [ ] **13.10** Fresh-clone test on a clean directory/machine: clone → setup → `vtf` pipeline on tiny seed → dashboard. *Done when:* works, README fixed where it didn't.
+- [x] **13.7** `README.md`: what it is, setup steps, run commands, expected run time, how to reproduce from seeds, results summary. *Done when:* a teammate can follow it. — Docker quick start, local setup, every command, measured run times, seed reproduction, results summary.
+- [x] **13.8** `docs/TECHNICAL_EXPLANATION.md`: architecture, design decisions (D1–D12), assumptions, model choices, limitations. *Done when:* written. — Architecture, decisions D1–D33, assumptions, model choices, limitations.
+- [ ] **13.9** Copy sample outputs into `data/samples/` (images, questions, ground truth). *Done when:* committed. — 13 samples (`scripts/make_samples.py`): one clean image per scene type, a full minimal pair, control, unanswerable, staircase.
+- [x] **13.10** Fresh-clone test on a clean directory/machine: clone → setup → `vtf` pipeline on tiny seed → dashboard. *Done when:* works, README fixed where it didn't. — Clean clone: install, `vtf seed`, `vtf analyze`, `vtf pipeline` with one model, API and dashboard build all work. Found and fixed a row-order dependence in the factor-effect bootstrap; README timings corrected.
 
 ### 13C. Video (3–4 min, spec §16.1)
 - [ ] **13.11** Write `docs/VIDEO_SCRIPT.md` with the six sections and timings. *Done when:* approx. 3:30 total.
