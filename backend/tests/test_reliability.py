@@ -72,3 +72,16 @@ def test_a_partial_model_gets_no_ratings_and_cards_list_every_model() -> None:
 
 def test_no_answers_gives_no_cards() -> None:
     assert build(pd.DataFrame(), pd.DataFrame(), set()) == []
+
+
+def test_the_read_the_numbers_caveat_goes_when_a_hidden_label_twin_was_run() -> None:
+    rows = frame([("a", "charts", "bar", "argmax", True)] * 10)
+    def stairs(*knobs: str) -> pd.DataFrame:
+        return pd.DataFrame([{
+            "model": "a", "knob": k, "trials": 30, "correct": 30, "threshold": None,
+            "status": "never failed: beyond the hardest level", "hardest_level": 1.0}
+            for k in knobs])
+    only = build(rows, stairs("top2_gap_pct"), set())[0]["breakpoints"]
+    both = build(rows, stairs("top2_gap_pct", "top2_gap_pct_nolabels"), set())[0]["breakpoints"]
+    assert [b["may_read_numbers"] for b in only] == [True]
+    assert [b["may_read_numbers"] for b in both] == [False, False]

@@ -78,7 +78,8 @@ def _seeing(row: dict | None) -> dict | None:
             "n_pairs": row["n_pairs"], "clear": clear, "text": text}
 
 
-def _breakpoint(row: dict) -> dict:
+def _breakpoint(row: dict, hidden_twin: bool) -> dict:
+    """`hidden_twin`: the same search was also run with the value labels hidden."""
     knob = row["knob"]
     unit = KNOB_UNITS.get(knob, "")
     name = KNOB_LABELS.get(knob, knob)
@@ -98,7 +99,7 @@ def _breakpoint(row: dict) -> dict:
     return {"knob": knob, "label": name, "text": f"{name}: {text} ({row['correct']} of "
             f"{row['trials']} right)", "threshold": threshold, "status": status,
             "trials": row["trials"], "correct": row["correct"], "weak": status != "ok",
-            "may_read_numbers": knob in LABELLED_KNOBS}
+            "may_read_numbers": knob in LABELLED_KNOBS and not hidden_twin}
 
 
 def _check(rows: list[dict], metric: str, family: str | None) -> dict | None:
@@ -133,6 +134,7 @@ def build(frame: pd.DataFrame, breakpoints: pd.DataFrame, partial: set[str]) -> 
     checks = records(controls_table(frame))
     factors = records(factor_table(frame))
     stairs = records(breakpoints) if not breakpoints.empty else []
+    ran = {m: {r["knob"] for r in stairs if r["model"] == m} for m in frame["model"].unique()}
     cards = []
     for model, group in frame.groupby("model"):
         failed = int((group["status"] == "api_error").sum())
@@ -149,7 +151,8 @@ def build(frame: pd.DataFrame, breakpoints: pd.DataFrame, partial: set[str]) -> 
             "use_for": by_verdict["reliable"], "avoid": by_verdict["unreliable"],
             "mixed": by_verdict["mixed"], "not_rated": by_verdict["too_few"],
             "seeing": _seeing(chart_seeing),
-            "breakpoints": [_breakpoint(r) for r in stairs if r["model"] == model],
+            "breakpoints": [_breakpoint(r, f"{r['knob']}_nolabels" in ran[model])
+                            for r in stairs if r["model"] == model],
             "controls": _check(mine_checks, "control_pass_rate", None),
             "invents_answers": _check(mine_checks, "hallucination_rate", "charts"),
             "clear_factors": _factors([r for r in factors if r["model"] == model]),

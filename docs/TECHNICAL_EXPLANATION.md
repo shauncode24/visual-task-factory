@@ -159,7 +159,7 @@ All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
 
 ## 4. Validation and audit
 
-- **Image checks:** 535 of 535 generated images passed the fidelity check; none was rejected in
+- **Image checks:** 638 of 638 generated images passed the fidelity check; none was rejected in
   the reported datasets (`results/metrics.json`). Rejection is tested with corrupted renders.
 - **Audit:** every item that all models failed, and every control failure, was reviewed (68
   decisions, all "keep", with reasons in `docs/MANUAL_FIXES.md`). Reviews are made with
@@ -189,8 +189,8 @@ All outputs are files in `results/`, rebuilt by `vtf analyze --run all`.
 
 | Model | Provider | Why | What happened |
 |---|---|---|---|
-| `gemini-3.1-flash-lite` | Google Gemini API, free tier | A capable hosted vision model whose free limits allowed the full set | Full set; 3 of 553 calls failed |
-| `gemma3:4b` | Ollama, local | A small local model with no quota, giving a spread of capability | Full set; 0 of 545 calls failed |
+| `gemini-3.1-flash-lite` | Google Gemini API, free tier | A capable hosted vision model whose free limits allowed the full set | Full set; 3 of 613 calls failed |
+| `gemma3:4b` | Ollama, local | A small local model with no quota, giving a spread of capability | Full set; 0 of 602 calls failed |
 | `qwen/qwen3.8-27b` | Groq, free tier | A third model from a third provider | Stopped by its daily token limit after 28 calls (18 answered); shown as partial and not compared |
 
 The first choices, `gemini-3.6-flash` and OpenRouter's free Nemotron model, allowed only 20 and

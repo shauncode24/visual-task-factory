@@ -159,9 +159,11 @@ def breakpoint_section(session: Session, ref: RunRef) -> dict:
     return {"id": "breakpoints", "title": "Where does it stop being reliable?",
             "answers": answers or ["This run did not look for breakpoints."],
             "notes": ["Bar charts in this search show value labels, so a model may read the "
-                      "numbers instead of comparing heights. The “value labels hidden” "
-                      "searches use the same data without them."]
-            if any(r["knob"] in LABELLED_KNOBS for r in rows) else [],
+                      "numbers instead of comparing heights. A “value labels hidden” search "
+                      "uses the same data without them."]
+            if any(r["knob"] in LABELLED_KNOBS
+                   and not any(o["model"] == r["model"] and o["knob"] == f"{r['knob']}_nolabels"
+                               for o in rows) for r in rows) else [],
             "rows": rows, "examples": {"role": "staircase"}}
 
 

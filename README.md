@@ -40,7 +40,10 @@ From `docs/FINDINGS.md` (data of 5 Dec 2026; 95% intervals; Holm-corrected exact
   (`difficulty.csv`).
 - **No single visual factor had a significant effect after Holm correction** with 20–30 pairs
   each (`factor_effects.csv`).
-- All 535 generated images passed the render-fidelity check; 13 of 1,126 model calls failed and
+- **Hiding the printed value labels did not change the breakpoints:** Gemini still never failed at
+  a 1% gap between bars (30/30), and Gemma's thresholds were about the same (8.8% against 8.5%)
+  (`breakpoints.csv`).
+- All 638 generated images passed the render-fidelity check; 13 of 1,243 model calls failed and
   are reported apart, never counted as wrong (`metrics.json`).
 
 Only two models finished the full set: Groq's free daily limit stopped the third after 28 calls.
@@ -60,7 +63,7 @@ docker compose up --build
 Open **http://localhost:8090** (the API and its docs are at http://localhost:8000/docs).
 
 On first start the API loads `results/db_snapshot/` into its own Postgres container: every
-dataset, question, answer, failure label, breakpoint trial and audit decision, and the 553 scene
+dataset, question, answer, failure label, breakpoint trial and audit decision, and the 656 scene
 images (each checked against its SHA-256). Later starts keep the data. `docker compose down -v`
 deletes it.
 

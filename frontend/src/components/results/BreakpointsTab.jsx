@@ -7,33 +7,10 @@ import ModelLegend from "./ModelLegend";
 import { modelColor } from "../../lib/color";
 import { short } from "../../lib/format";
 import { KNOB, KNOB_CHANCE } from "../../lib/labels";
+import { fmt, fraction, note } from "../../lib/breakpoints";
+import BreakpointReplay from "./BreakpointReplay";
 import { exploreLink } from "../../lib/links";
 import { useParam } from "../../lib/useParam";
-
-const round1 = (v) => Math.round(v * 10) / 10;
-const fmt = (unit, v) => (unit.startsWith("%") ? `${round1(v)}%` : `${round1(v)} ${unit}`);
-
-function fraction(levels, v) {
-  for (let i = 0; i < levels.length - 1; i++) {
-    const a = levels[i], b = levels[i + 1];
-    if ((v - a) * (v - b) <= 0) return i + (v - a) / (b - a);
-  }
-  return null;
-}
-
-function note(row, label, unit) {
-  const out = note1(row, label, unit);
-  // "never failed" already states its count; the others get the number of trials.
-  return row.status.startsWith("never failed") ? out : { ...out, text: `${out.text} (${row.trials} trials)` };
-}
-
-function note1(row, label, unit) {
-  if (row.status.startsWith("never failed")) return { text: `${label} ${row.correct}/${row.trials}, never failed` };
-  if (row.status.startsWith("indistinguishable")) return { text: `${label} near chance, no threshold` };
-  if (row.threshold == null) return { text: `${label}: no threshold found` };
-  const weak = row.status.startsWith("weak");
-  return { text: weak ? `${label} ${fmt(unit, row.threshold)}, weak evidence` : `${label} threshold ${fmt(unit, row.threshold)}`, dotted: weak, at: row.threshold };
-}
 
 export default function BreakpointsTab({ run, models }) {
   const q = useBreakpoints(run);
@@ -73,6 +50,7 @@ export default function BreakpointsTab({ run, models }) {
               easy={`${fmt(cur.unit, levels[0])} (easy)`} hard={`${fmt(cur.unit, levels[levels.length - 1])} (hard)`}
               title={KNOB[cur.id] ?? cur.label} />
           </div>
+          <BreakpointReplay key={cur.id} run={run} knob={cur} trials={trials} rows={bp.rows} ids={ids} labelOf={labelOf} />
         </Card>
       );
     }}</Async>

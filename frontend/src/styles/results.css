@@ -74,3 +74,18 @@ a.fail-seg { text-decoration: none; }
 .rc-hard-msg.bad { color: var(--bad); }
 .rc-hard-msg a { color: var(--ink); font-weight: 600; }
 .rc-hard-log { color: var(--muted); }
+
+.replay { border-top: 1px solid var(--line); padding: 20px 28px 28px; }
+.replay-head { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-bottom: 16px; }
+.replay-head h3 { font-size: 18px; margin-right: auto; }
+.replay-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.replay-body { display: grid; grid-template-columns: minmax(280px, 5fr) 6fr; gap: 28px; align-items: start; }
+.replay-shot { margin: 0; border: 1px solid var(--line); background: #fff; min-height: 260px; display: grid; place-items: center; }
+.replay-shot img { width: 100%; display: block; }
+.replay-blank { padding: 28px; color: var(--muted); text-align: center; }
+.replay-status { margin: 0 0 8px; min-height: 3.2em; }
+.replay-status .ok { color: var(--accent); font-weight: 600; }
+.replay-status .bad { color: var(--bad); font-weight: 600; }
+.replay-foot { margin: 8px 0 0; color: var(--muted); }
+.replay-foot a { color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) { .replay-body { grid-template-columns: 1fr; } }

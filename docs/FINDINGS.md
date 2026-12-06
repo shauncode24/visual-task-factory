@@ -8,9 +8,9 @@ Data snapshot: 5 Dec 2026, about 14:45 IST. Every number below comes from a file
 - **Models:** `gemini-3.1-flash-lite` (called Gemini below) and local `gemma3:4b` (Gemma), both on
   the full set. Groq `qwen/qwen3.8-27b` answered only 18 questions before its daily token limit,
   so it is not compared (`accuracy.csv`).
-- **Images:** 380 evaluation scenes (210 charts, 170 spatial) and 155 staircase scenes. All 535
+- **Images:** 380 evaluation scenes (210 charts, 170 spatial) and 258 staircase scenes. All 638
   passed the render-fidelity check; none was rejected (`metrics.json`).
-- **API failures:** Gemini 3 of 553 stored calls, Gemma 0 of 545, Groq 10 of 28. They are never
+- **API failures:** Gemini 3 of 613 stored calls, Gemma 0 of 602, Groq 10 of 28. They are never
   counted as wrong answers (`metrics.json`).
 - **Scoring:** deterministic; unparseable answers count as wrong. Intervals are 95% (Wilson for a
   proportion, paired bootstrap for a paired difference). p-values are exact McNemar, Holm-adjusted.
@@ -76,14 +76,32 @@ These are leads for a larger study, not established effects.
 
 (`breakpoints.csv`, `staircase_trials.csv`)
 
-| Knob | Gemini | Gemma |
+| Knob | Gemini, labels shown | Gemini, labels hidden | Gemma, labels shown | Gemma, labels hidden |
+|---|---|---|---|---|
+| Gap between the top two bars (% of max) | 30/30; never failed, even at 1% | 30/30; never failed, even at 1% | Threshold 8.8% (fit 6.4%), 25/30 | Threshold 8.5% (fit 4.4%), 23/27 |
+| Number of bars | 30/30; never failed, even at 20 | 30/30; never failed, even at 20 | Threshold 10.3 bars (fit 10.8), 19/25 | Threshold 10.3 bars (fit 10.2), 22/30 |
+
+| Knob (no labelled version) | Gemini | Gemma |
 |---|---|---|
-| Gap between the top two bars (% of max) | 30/30 correct; never failed, even at 1% | Threshold 8.8% (logistic fit 6.4%), 25/30 correct |
-| Number of bars | 30/30 correct; never failed, even at 20 | Threshold 10.3 bars (fit 10.8), 19/25 correct |
 | Containment margin (px) | 28/30 correct; 4 px from only 4 reversals (weak) | 18/30 correct: indistinguishable from chance, no usable threshold |
 
-The bar staircases show value labels, so a model can answer by reading the numbers. Gemini's
-perfect score there is not evidence that it can judge a 1% height difference.
+**Hiding the value labels did not change the picture.** Each hidden-label staircase uses the same
+levels and the same scene data as its labelled twin, with only the printed numbers removed. Gemini
+still never failed, even at a 1% gap between bars and with 20 bars, so its perfect score was not
+explained by reading the numbers. Gemma's thresholds are about the same with and without labels
+(gap 8.8% against 8.5%, bars 10.3 against 10.3), and their accuracies overlap (25/30 = 83%, 66–93,
+against 23/27 = 85%, 68–94). The logistic fits for the gap differ more (6.4% against 4.4%), but a
+fit from 27–30 trials is imprecise, so we do not read anything into that difference
+(`breakpoints.csv`, `staircase_trials.csv`).
+
+Limits of this result:
+
+- **Gemini's limit was not found.** "Never failed" means the search stayed at its hardest level.
+  A 1% gap is already near the render resolution (the generator needs the two tallest bars at
+  least 2 pixels apart), so a lower limit would need larger images.
+- **Labels hidden removes the printed numbers only.** The axis stays, so a model can still read
+  values from it.
+- **One staircase per model and knob**, with 27–30 trials each.
 
 ## Controls and unanswerable questions
 
